@@ -1315,11 +1315,46 @@
       }
     }
 
-    // Strictly exclude harsh/robotic/synthetic voices and prioritize soft, warm, natural human voices
+    // Clean up Bangla phrases so TTS speaks real Bangla words clearly instead of awkward punctuation or letter-name glitches
+    const BN_PRONUNCIATION_FIXES = [
+      [/\bস্বরে অ\b/g, "অ"],
+      [/\bস্বরে আ\b/g, "আ"],
+      [/\bহ্রস্ব ই\b/g, "ই"],
+      [/\bদীর্ঘ ঈ\b/g, "ঈ"],
+      [/\bহ্রস্ব উ\b/g, "উ"],
+      [/\bদীর্ঘ ঊ\b/g, "ঊ"],
+      [/\bবর্গীয় জ\b/g, "জ"],
+      [/\bমূর্ধন্য ণ\b/g, "ণ"],
+      [/\bদন্ত্য ন\b/g, "ন"],
+      [/\bতালব্য শ\b/g, "শ"],
+      [/\bমূর্ধন্য ষ\b/g, "ষ"],
+      [/\bদন্ত্য স\b/g, "স"],
+      [/\bডয় শূন্য ড়\b/g, "ড়"],
+      [/\bঢয় শূন্য ঢ়\b/g, "ঢ়"],
+      [/\bঅন্তস্থ য\b/g, "য"],
+      [/\bঅন্তস্থ য়\b/g, "য়"],
+      [/\bখণ্ড ত\b/g, "ৎ"],
+      [/\bঅনুস্বার\b/g, "অনুস্বার"],
+      [/\bবিসর্গ\b/g, "বিসর্গ"],
+      [/\bচন্দ্রবিন্দু\b/g, "চন্দ্রবিন্দু"],
+      [/!/g, "।"]
+    ];
+
+    function normalizeBanglaSpeech(raw) {
+      let s = String(raw || "").trim();
+      s = s.replace(/\s*\([^)]*\)/g, "");
+      for (const [pat, rep] of BN_PRONUNCIATION_FIXES) {
+        s = s.replace(pat, rep);
+      }
+      return s.replace(/\s+/g, " ").trim();
+    }
+
+    // Strictly reject harsh/robotic/alien/metallic engines and pick soft, warm, natural voices
     const roboticPenalty = (v) =>
-      /espeak|festival|robot|compact|eloquence|mbrola|zarvox|trinoids|whisper|synth|flite|pico|microsoft david|microsoft mark|microsoft zira/i.test(v.name || "");
-    const softHumanHint = (v) =>
-      /natural|neural|online|siri|aria|jenny|ava|samantha|libby|sonia|nisha|tanishaa|prabhat|bangla|bengali/i.test(v.name || "");
+      /espeak|festival|robot|alien|compact|eloquence|mbrola|zarvox|trinoids|whisper|synth|flite|pico|microsoft david|microsoft mark|microsoft zira|microsoft guy|google uk english male|daniel|fred|ralph|albert|bad news|good news|bahh|bells|boing|bubbles|cellos|deranged|hysterical|pipe organ|superstar|wobble/i.test(v.name || "");
+
+    const softKidsVoiceHint = (v) =>
+      /natural|neural|online|siri|aria|jenny|ava|samantha|libby|sonia|nisha|tanishaa|prabhat|bangla|bengali|female|woman|girl|soft/i.test(v.name || "");
 
     function pickSoftVoice(lang) {
       if (!cachedVoices.length) refreshVoices();
@@ -1332,8 +1367,8 @@
           (v.name && /bangla|bengali/i.test(v.name))) && !roboticPenalty(v)
         );
         return (
-          bnMatches.find(v => softHumanHint(v) && v.lang && v.lang.toLowerCase() === "bn-bd") ||
-          bnMatches.find(softHumanHint) ||
+          bnMatches.find(v => softKidsVoiceHint(v) && v.lang && v.lang.toLowerCase() === "bn-bd") ||
+          bnMatches.find(softKidsVoiceHint) ||
           bnMatches.find(v => v.lang && v.lang.toLowerCase() === "bn-bd") ||
           bnMatches[0] ||
           null
@@ -1345,7 +1380,7 @@
         (v.lang && v.lang.toLowerCase().startsWith(prefix))) && !roboticPenalty(v)
       );
       return (
-        enMatches.find(softHumanHint) ||
+        enMatches.find(softKidsVoiceHint) ||
         enMatches[0] ||
         null
       );
@@ -1364,10 +1399,9 @@
         const utter = new SpeechSynthesisUtterance(String(text));
         utter.voice = voice;
         utter.lang = voice.lang || lang;
-        // Slow, gentle, and smooth kid-friendly pacing without robotic distortion
-        utter.rate = Math.max(0.76, Math.min(0.92, rate || 0.82));
-        utter.pitch = 1.04;
-        utter.volume = 0.88;
+        utter.rate = Math.max(0.74, Math.min(0.88, rate || 0.78));
+        utter.pitch = 1.06;
+        utter.volume = 0.85;
 
         let settled = false;
         const finishOnce = () => {
@@ -1380,7 +1414,7 @@
         utter.onend = finishOnce;
         utter.onerror = finishOnce;
 
-        const estimatedMs = Math.max(2500, Math.min(8500, String(text).length * 165));
+        const estimatedMs = Math.max(2800, Math.min(9000, String(text).length * 180));
         speechWatchdog = setTimeout(() => {
           try { window.speechSynthesis.cancel(); } catch (e) {}
           finishOnce();
@@ -1399,9 +1433,9 @@
       const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=${tlCode}&client=tw-ob&q=${encoded}`;
       const audio = new Audio();
       audio.preload = "auto";
-      audio.volume = 0.88;
-      audio.defaultPlaybackRate = 0.84;
-      audio.playbackRate = 0.84;
+      audio.volume = 0.85;
+      audio.defaultPlaybackRate = 0.82;
+      audio.playbackRate = 0.82;
       audio.src = url;
       activeTtsAudio = audio;
 
@@ -1417,9 +1451,9 @@
       audio.onended = finishOnce;
       audio.onerror = finishOnce;
 
-      speechWatchdog = setTimeout(finishOnce, 5800);
+      speechWatchdog = setTimeout(finishOnce, 6200);
 
-      audio.playbackRate = 0.84;
+      audio.playbackRate = 0.82;
       const playPromise = audio.play();
       if (playPromise && typeof playPromise.catch === "function") {
         playPromise.catch(finishOnce);
@@ -1436,18 +1470,20 @@
       const isBangla = (lang || "").toLowerCase().startsWith("bn") || /[\u0980-\u09FF]/.test(String(text));
 
       if (isBangla) {
-        // Soft, slow, clear Bangla speech first; avoid harsh fallback voices
-        playSmoothCloudAudio(String(text), "bn", seq, () => {
+        const cleanBn = normalizeBanglaSpeech(text);
+        playSmoothCloudAudio(cleanBn, "bn", seq, () => {
           if (seq !== speechSeq || !soundEnabled) return;
-          const usedNative = speakWithSoftNativeTTS(String(text), "bn-BD", opts.rate || 0.80, seq, opts.onDone);
-          if (!usedNative && opts.onDone) {
+          const nativeBn = pickSoftVoice("bn-BD");
+          if (nativeBn) {
+            speakWithSoftNativeTTS(cleanBn, "bn-BD", opts.rate || 0.78, seq, opts.onDone);
+          } else if (opts.onDone) {
             opts.onDone();
           }
         });
         return;
       }
 
-      const usedNative = speakWithSoftNativeTTS(String(text), lang, opts.rate || 0.82, seq, opts.onDone);
+      const usedNative = speakWithSoftNativeTTS(String(text), lang, opts.rate || 0.80, seq, opts.onDone);
       if (!usedNative) {
         playSmoothCloudAudio(String(text), "en", seq, opts.onDone);
       }
@@ -1461,35 +1497,33 @@
       const hasEn = Boolean(item.speakEn) || /[A-Za-z]/.test(item.word || "");
 
       if (item.speakBn && item.speakEn) {
-        // Speak one clear phrase first, then gently follow with the second language if still active
         speakText(item.speakBn, "bn-BD", {
           cancelPrev: false,
-          rate: 0.88,
-          phonetic: item.speakPhonetic || item.speakEn,
+          rate: 0.78,
           onDone: () => {
             if (seq === speechSeq && soundEnabled) {
               setTimeout(() => {
                 if (seq === speechSeq && soundEnabled) {
-                  speakText(item.speakEn, "en-US", { cancelPrev: false, rate: 0.90 });
+                  speakText(item.speakEn, "en-US", { cancelPrev: false, rate: 0.80 });
                 }
-              }, 260);
+              }, 340);
             }
           }
         });
       } else if (item.speakBn) {
         speakText(item.speakBn, "bn-BD", {
           cancelPrev: false,
-          rate: 0.88,
-          phonetic: item.speakPhonetic || ""
+          rate: 0.78
         });
       } else if (item.speakEn) {
-        speakText(item.speakEn, "en-US", { cancelPrev: false, rate: 0.90 });
+        speakText(item.speakEn, "en-US", { cancelPrev: false, rate: 0.80 });
       } else if (hasBn) {
-        const phrase = item.char && item.char !== item.word ? `${item.char}! ${item.char} তে ${item.word}` : item.word;
-        speakText(phrase, "bn-BD", { cancelPrev: false, rate: 0.88, phonetic: item.speakPhonetic || "" });
+        const cleanWord = normalizeBanglaSpeech(item.word);
+        const phrase = item.char && item.char !== cleanWord ? `${item.char}। ${item.char} তে ${cleanWord}` : cleanWord;
+        speakText(phrase, "bn-BD", { cancelPrev: false, rate: 0.78 });
       } else if (hasEn) {
         const phrase = item.char && item.char !== item.word ? `${item.char} for ${item.word}` : item.word;
-        speakText(phrase, "en-US", { cancelPrev: false, rate: 0.90 });
+        speakText(phrase, "en-US", { cancelPrev: false, rate: 0.80 });
       }
     }
 
