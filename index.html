@@ -1149,6 +1149,8 @@
       const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=bn&client=tw-ob&q=${encoded}`;
       const audio = new Audio();
       audio.preload = "auto";
+      audio.defaultPlaybackRate = 0.78;
+      audio.playbackRate = 0.78;
       audio.src = url;
       activeTtsAudio = audio;
 
@@ -1161,7 +1163,7 @@
           u.lang = "en-IN";
           const inVoice = pickVoice("en-IN") || pickVoice("en-US");
           if (inVoice) u.voice = inVoice;
-          u.rate = 0.88;
+          u.rate = 0.70;
           u.pitch = 1.1;
           if (onDone) u.onend = onDone;
           try { window.speechSynthesis.speak(u); } catch (e) {}
@@ -1176,6 +1178,7 @@
       };
       audio.onerror = runPhoneticFallback;
 
+      audio.playbackRate = 0.78;
       const playPromise = audio.play();
       if (playPromise && typeof playPromise.catch === "function") {
         playPromise.catch(runPhoneticFallback);
@@ -1196,7 +1199,7 @@
             const utter = new SpeechSynthesisUtterance(String(text));
             utter.voice = bnVoice;
             utter.lang = bnVoice.lang || "bn-BD";
-            utter.rate = opts.rate || 0.88;
+            utter.rate = opts.rate || 0.70;
             utter.pitch = opts.pitch || 1.1;
             utter.volume = 1.0;
             if (opts.onDone) utter.onend = opts.onDone;
@@ -1214,7 +1217,7 @@
       try {
         const utter = new SpeechSynthesisUtterance(String(text));
         utter.lang = lang;
-        utter.rate = opts.rate || 0.88;
+        utter.rate = opts.rate || 0.74;
         utter.pitch = opts.pitch || 1.12;
         utter.volume = 1.0;
         const voice = pickVoice(lang);
@@ -1233,7 +1236,7 @@
       if (item.speakBn && item.speakEn) {
         speakText(item.speakBn, "bn-BD", {
           cancelPrev: false,
-          rate: 0.88,
+          rate: 0.70,
           phonetic: item.speakPhonetic || item.speakEn,
           onDone: () => {
             if (soundEnabled) {
@@ -1246,14 +1249,14 @@
       } else if (item.speakBn) {
         speakText(item.speakBn, "bn-BD", {
           cancelPrev: false,
-          rate: 0.88,
+          rate: 0.70,
           phonetic: item.speakPhonetic || ""
         });
       } else if (item.speakEn) {
         speakText(item.speakEn, "en-US", { cancelPrev: false, rate: 0.9 });
       } else if (hasBn) {
         const phrase = item.char && item.char !== item.word ? `${item.char}! ${item.char} তে ${item.word}` : item.word;
-        speakText(phrase, "bn-BD", { cancelPrev: false, rate: 0.88, phonetic: item.speakPhonetic || "" });
+        speakText(phrase, "bn-BD", { cancelPrev: false, rate: 0.70, phonetic: item.speakPhonetic || "" });
       } else if (hasEn) {
         const phrase = item.char && item.char !== item.word ? `${item.char} for ${item.word}` : item.word;
         speakText(phrase, "en-US", { cancelPrev: false, rate: 0.9 });
@@ -1692,7 +1695,7 @@
         btn.onclick = () => {
           if (quizLocked) return;
           getAudioCtx();
-          speakText(opt.sub, opt.lang, { cancelPrev: true, rate: 0.92 });
+          speakText(opt.sub, opt.lang, { cancelPrev: true, rate: 0.74 });
           if (opt.ans === target.ans) {
             quizLocked = true;
             btn.classList.add("correct");
