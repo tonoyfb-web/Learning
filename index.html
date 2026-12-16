@@ -916,52 +916,52 @@
     ];
 
     const BN_VOWELS = [
-      { char: "অ", word: "অজগর", emoji: "🐍", speakBn: "স্বরে অ! অ তে অজগর", speakPhonetic: "Shore O! O te Ojogor" },
-      { char: "আ", word: "আম", emoji: "🥭", speakBn: "স্বরে আ! আ তে আম", speakPhonetic: "Shore Aa! Aa te Aam" },
-      { char: "ই", word: "ইঁদুর", emoji: "🐭", speakBn: "হ্রস্ব ই! ই তে ইঁদুর", speakPhonetic: "Hrossho I! I te Indur" },
-      { char: "ঈ", word: "ঈগল", emoji: "🦅", speakBn: "দীর্ঘ ঈ! ঈ তে ঈগল", speakPhonetic: "Dirgho Ee! Ee te Eagle" },
-      { char: "উ", word: "উট", emoji: "🐪", speakBn: "হ্রস্ব উ! উ তে উট", speakPhonetic: "Hrossho U! U te Oot" },
+      { char: "অ", word: "অজগর", emoji: "🐍", speakBn: "স্বরে অ! অ তে অজগর", speakPhonetic: "Shore O! O te Ojogor" , altWords: [{"word": "অলংকার", "emoji": "📿", "speakBn": "অ! অ তে অলংকার"}, {"word": "অতিথি", "emoji": "🙋", "speakBn": "অ! অ তে অতিথি"}] },
+      { char: "আ", word: "আম", emoji: "🥭", speakBn: "স্বরে আ! আ তে আম", speakPhonetic: "Shore Aa! Aa te Aam" , altWords: [{"word": "আনারস", "emoji": "🍍", "speakBn": "আ! আ তে আনারস"}, {"word": "আকাশ", "emoji": "🌤️", "speakBn": "আ! আ তে আকাশ"}] },
+      { char: "ই", word: "ইঁদুর", emoji: "🐭", speakBn: "হ্রস্ব ই! ই তে ইঁদুর", speakPhonetic: "Hrossho I! I te Indur" , altWords: [{"word": "ইলিশ", "emoji": "🐟", "speakBn": "ই! ই তে ইলিশ"}, {"word": "ইট", "emoji": "🧱", "speakBn": "ই! ই তে ইট"}] },
+      { char: "ঈ", word: "ঈগল", emoji: "🦅", speakBn: "দীর্ঘ ঈ! ঈ তে ঈগল", speakPhonetic: "Dirgho Ee! Ee te Eagle" , altWords: [{"word": "ঈদ", "emoji": "🌙", "speakBn": "ঈ! ঈ তে ঈদ"}] },
+      { char: "উ", word: "উট", emoji: "🐪", speakBn: "হ্রস্ব উ! উ তে উট", speakPhonetic: "Hrossho U! U te Oot" , altWords: [{"word": "উপহার", "emoji": "🎁", "speakBn": "উ! উ তে উপহার"}, {"word": "উড়োজাহাজ", "emoji": "✈️", "speakBn": "উ! উ তে উড়োজাহাজ"}] },
       { char: "ঊ", word: "ঊষা", emoji: "🌅", speakBn: "দীর্ঘ ঊ! ঊ তে ঊষা", speakPhonetic: "Dirgho Oo! Oo te Usha" },
       { char: "ঋ", word: "ঋষি", emoji: "🧘", speakBn: "ঋ! ঋ তে ঋষি", speakPhonetic: "Ri! Ri te Rishi" },
-      { char: "এ", word: "একতারা", emoji: "🎸", speakBn: "এ! এ তে একতারা", speakPhonetic: "E! E te Ektara" },
+      { char: "এ", word: "একতারা", emoji: "🎸", speakBn: "এ! এ তে একতারা", speakPhonetic: "E! E te Ektara" , altWords: [{"word": "এক", "emoji": "1️⃣", "speakBn": "এ! এ তে এক"}, {"word": "এলিয়েন", "emoji": "👽", "speakBn": "এ! এ তে এলিয়েন"}] },
       { char: "ঐ", word: "ঐরাবত", emoji: "🐘", speakBn: "ঐ! ঐ তে ঐরাবত", speakPhonetic: "Oi! Oi te Oirabot" },
-      { char: "ও", word: "ওলকপি", emoji: "🥬", speakBn: "ও! ও তে ওলকপি", speakPhonetic: "O! O te Olkopi" },
+      { char: "ও", word: "ওলকপি", emoji: "🥬", speakBn: "ও! ও তে ওলকপি", speakPhonetic: "O! O te Olkopi" , altWords: [{"word": "ওজন", "emoji": "⚖️", "speakBn": "ও! ও তে ওজন"}] },
       { char: "ঔ", word: "ঔষধ", emoji: "💊", speakBn: "ঔ! ঔ তে ঔষধ", speakPhonetic: "Ou! Ou te Oushodh" }
     ];
 
     const BN_CONSONANTS = [
-      { char: "ক", word: "কলা", emoji: "🍌", speakBn: "ক! ক তে কলা", speakPhonetic: "Ko! Ko te Kola" },
-      { char: "খ", word: "খরগোশ", emoji: "🐇", speakBn: "খ! খ তে খরগোশ", speakPhonetic: "Kho! Kho te Khorgosh" },
-      { char: "গ", word: "গরু", emoji: "🐄", speakBn: "গ! গ তে গরু", speakPhonetic: "Go! Go te Goru" },
-      { char: "ঘ", word: "ঘর", emoji: "🏠", speakBn: "ঘ! ঘ তে ঘর", speakPhonetic: "Gho! Gho te Ghor" },
+      { char: "ক", word: "কলা", emoji: "🍌", speakBn: "ক! ক তে কলা", speakPhonetic: "Ko! Ko te Kola" , altWords: [{"word": "কুকুর", "emoji": "🐕", "speakBn": "ক! ক তে কুকুর"}, {"word": "কচ্ছপ", "emoji": "🐢", "speakBn": "ক! ক তে কচ্ছপ"}] },
+      { char: "খ", word: "খরগোশ", emoji: "🐇", speakBn: "খ! খ তে খরগোশ", speakPhonetic: "Kho! Kho te Khorgosh" , altWords: [{"word": "খেজুর", "emoji": "🌴", "speakBn": "খ! খ তে খেজুর"}] },
+      { char: "গ", word: "গরু", emoji: "🐄", speakBn: "গ! গ তে গরু", speakPhonetic: "Go! Go te Goru" , altWords: [{"word": "গাজর", "emoji": "🥕", "speakBn": "গ! গ তে গাজর"}, {"word": "গান", "emoji": "🎵", "speakBn": "গ! গ তে গান"}] },
+      { char: "ঘ", word: "ঘর", emoji: "🏠", speakBn: "ঘ! ঘ তে ঘর", speakPhonetic: "Gho! Gho te Ghor" , altWords: [{"word": "ঘড়ি", "emoji": "⏰", "speakBn": "ঘ! ঘ তে ঘড়ি"}] },
       { char: "ঙ", word: "ব্যাঙ", emoji: "🐸", speakBn: "উঁয়ো! ঙ তে ব্যাঙ", speakPhonetic: "Umo! Umo te Byang" },
-      { char: "চ", word: "চাঁদ", emoji: "🌙", speakBn: "চ! চ তে চাঁদ", speakPhonetic: "Cho! Cho te Chaand" },
-      { char: "ছ", word: "ছাতা", emoji: "☂️", speakBn: "ছ! ছ তে ছাতা", speakPhonetic: "Chho! Chho te Chhata" },
-      { char: "জ", word: "জাহাজ", emoji: "🚢", speakBn: "বর্গীয় জ! জ তে জাহাজ", speakPhonetic: "Borgiyo Jo! Jo te Jahaj" },
+      { char: "চ", word: "চাঁদ", emoji: "🌙", speakBn: "চ! চ তে চাঁদ", speakPhonetic: "Cho! Cho te Chaand" , altWords: [{"word": "চশমা", "emoji": "👓", "speakBn": "চ! চ তে চশমা"}, {"word": "চাবি", "emoji": "🔑", "speakBn": "চ! চ তে চাবি"}] },
+      { char: "ছ", word: "ছাতা", emoji: "☂️", speakBn: "ছ! ছ তে ছাতা", speakPhonetic: "Chho! Chho te Chhata" , altWords: [{"word": "ছবি", "emoji": "🖼️", "speakBn": "ছ! ছ তে ছবি"}] },
+      { char: "জ", word: "জাহাজ", emoji: "🚢", speakBn: "বর্গীয় জ! জ তে জাহাজ", speakPhonetic: "Borgiyo Jo! Jo te Jahaj" , altWords: [{"word": "জল", "emoji": "💧", "speakBn": "জ! জ তে জল"}, {"word": "জামা", "emoji": "👕", "speakBn": "জ! জ তে জামা"}] },
       { char: "ঝ", word: "ঝর্ণা", emoji: "⛲", speakBn: "ঝ! ঝ তে ঝর্ণা", speakPhonetic: "Jho! Jho te Jhorna" },
       { char: "ঞ", word: "মিঞা", emoji: "🐱", speakBn: "ইঁয়ো! ঞ তে মিঞা", speakPhonetic: "Niyo! Niyo te Miya" },
-      { char: "ট", word: "টিয়া", emoji: "🦜", speakBn: "ট! ট তে টিয়া", speakPhonetic: "To! To te Tiya" },
+      { char: "ট", word: "টিয়া", emoji: "🦜", speakBn: "ট! ট তে টিয়া", speakPhonetic: "To! To te Tiya" , altWords: [{"word": "টমেটো", "emoji": "🍅", "speakBn": "ট! ট তে টমেটো"}] },
       { char: "ঠ", word: "ঠেলাগাড়ি", emoji: "🛒", speakBn: "ঠ! ঠ তে ঠেলাগাড়ি", speakPhonetic: "Tho! Tho te Thelagari" },
-      { char: "ড", word: "ডিম", emoji: "🥚", speakBn: "ড! ড তে ডিম", speakPhonetic: "Do! Do te Dim" },
+      { char: "ড", word: "ডিম", emoji: "🥚", speakBn: "ড! ড তে ডিম", speakPhonetic: "Do! Do te Dim" , altWords: [{"word": "ডাব", "emoji": "🥥", "speakBn": "ড! ড তে ডাব"}] },
       { char: "ঢ", word: "ঢোল", emoji: "🥁", speakBn: "ঢ! ঢ তে ঢোল", speakPhonetic: "Dho! Dho te Dhol" },
       { char: "ণ", word: "হরিণ", emoji: "🦌", speakBn: "মূর্ধন্য ণ! ণ তে হরিণ", speakPhonetic: "Murdhonno No! No te Horin" },
-      { char: "ত", word: "তারা", emoji: "⭐", speakBn: "ত! ত তে তারা", speakPhonetic: "To! To te Tara" },
+      { char: "ত", word: "তারা", emoji: "⭐", speakBn: "ত! ত তে তারা", speakPhonetic: "To! To te Tara" , altWords: [{"word": "তরমুজ", "emoji": "🍉", "speakBn": "ত! ত তে তরমুজ"}] },
       { char: "থ", word: "থালা", emoji: "🍽️", speakBn: "থ! থ তে থালা", speakPhonetic: "Tho! Tho te Thala" },
-      { char: "দ", word: "দোয়েল", emoji: "🐦", speakBn: "দ! দ তে দোয়েল", speakPhonetic: "Do! Do te Doyel" },
+      { char: "দ", word: "দোয়েল", emoji: "🐦", speakBn: "দ! দ তে দোয়েল", speakPhonetic: "Do! Do te Doyel" , altWords: [{"word": "দরজা", "emoji": "🚪", "speakBn": "দ! দ তে দরজা"}] },
       { char: "ধ", word: "ধান", emoji: "🌾", speakBn: "ধ! ধ তে ধান", speakPhonetic: "Dho! Dho te Dhaan" },
-      { char: "ন", word: "নৌকা", emoji: "⛵", speakBn: "দন্ত্য ন! ন তে নৌকা", speakPhonetic: "Donto No! No te Nouka" },
-      { char: "প", word: "পাখি", emoji: "🕊️", speakBn: "প! প তে পাখি", speakPhonetic: "Po! Po te Pakhi" },
-      { char: "ফ", word: "ফুল", emoji: "🌸", speakBn: "ফ! ফ তে ফুল", speakPhonetic: "Pho! Pho te Phool" },
-      { char: "ব", word: "বল", emoji: "⚽", speakBn: "ব! ব তে বল", speakPhonetic: "Bo! Bo te Ball" },
+      { char: "ন", word: "নৌকা", emoji: "⛵", speakBn: "দন্ত্য ন! ন তে নৌকা", speakPhonetic: "Donto No! No te Nouka" , altWords: [{"word": "নাক", "emoji": "👃", "speakBn": "ন! ন তে নাক"}] },
+      { char: "প", word: "পাখি", emoji: "🕊️", speakBn: "প! প তে পাখি", speakPhonetic: "Po! Po te Pakhi" , altWords: [{"word": "পাতা", "emoji": "🍃", "speakBn": "প! প তে পাতা"}, {"word": "পেন্সিল", "emoji": "✏️", "speakBn": "প! প তে পেন্সিল"}] },
+      { char: "ফ", word: "ফুল", emoji: "🌸", speakBn: "ফ! ফ তে ফুল", speakPhonetic: "Pho! Pho te Phool" , altWords: [{"word": "ফল", "emoji": "🍓", "speakBn": "ফ! ফ তে ফল"}] },
+      { char: "ব", word: "বল", emoji: "⚽", speakBn: "ব! ব তে বল", speakPhonetic: "Bo! Bo te Ball" , altWords: [{"word": "বই", "emoji": "📘", "speakBn": "ব! ব তে বই"}, {"word": "বাঘ", "emoji": "🐯", "speakBn": "ব! ব তে বাঘ"}] },
       { char: "ভ", word: "ভাল্লুক", emoji: "🐻", speakBn: "ভ! ভ তে ভাল্লুক", speakPhonetic: "Bho! Bho te Bhalluk" },
-      { char: "ম", word: "মাছ", emoji: "🐟", speakBn: "ম! ম তে মাছ", speakPhonetic: "Mo! Mo te Machh" },
+      { char: "ম", word: "মাছ", emoji: "🐟", speakBn: "ম! ম তে মাছ", speakPhonetic: "Mo! Mo te Machh" , altWords: [{"word": "ময়ূর", "emoji": "🦚", "speakBn": "ম! ম তে ময়ূর"}, {"word": "মৌমাছি", "emoji": "🐝", "speakBn": "ম! ম তে মৌমাছি"}] },
       { char: "য", word: "যাতা", emoji: "⚙️", speakBn: "অন্তস্থ য! য তে যাতা", speakPhonetic: "Ontostho Jo! Jo te Jata" },
-      { char: "র", word: "রকেট", emoji: "🚀", speakBn: "বয় শূন্য র! র তে রকেট", speakPhonetic: "Roy Shunne Ro! Ro te Rocket" },
-      { char: "ল", word: "লেবু", emoji: "🍋", speakBn: "ল! ল তে লেবু", speakPhonetic: "Lo! Lo te Lebu" },
+      { char: "র", word: "রকেট", emoji: "🚀", speakBn: "বয় শূন্য র! র তে রকেট", speakPhonetic: "Roy Shunne Ro! Ro te Rocket" , altWords: [{"word": "রঙ", "emoji": "🖍️", "speakBn": "র! র তে রঙ"}] },
+      { char: "ল", word: "লেবু", emoji: "🍋", speakBn: "ল! ল তে লেবু", speakPhonetic: "Lo! Lo te Lebu" , altWords: [{"word": "লতা", "emoji": "🌿", "speakBn": "ল! ল তে লতা"}] },
       { char: "শ", word: "শাপলা", emoji: "🪷", speakBn: "তালব্য শ! শ তে শাপলা", speakPhonetic: "Talobbo Sho! Sho te Shapla" },
       { char: "ষ", word: "ষাঁড়", emoji: "🐂", speakBn: "মূর্ধন্য ষ! ষ তে ষাঁড়", speakPhonetic: "Murdhonno Sho! Sho te Shaar" },
-      { char: "স", word: "সূর্য", emoji: "☀️", speakBn: "দন্ত্য স! স তে সূর্য", speakPhonetic: "Donto So! So te Shurjo" },
-      { char: "হ", word: "হাতি", emoji: "🐘", speakBn: "হ! হ তে হাতি", speakPhonetic: "Ho! Ho te Hati" },
+      { char: "স", word: "সূর্য", emoji: "☀️", speakBn: "দন্ত্য স! স তে সূর্য", speakPhonetic: "Donto So! So te Shurjo" , altWords: [{"word": "সাপ", "emoji": "🐍", "speakBn": "স! স তে সাপ"}] },
+      { char: "হ", word: "হাতি", emoji: "🐘", speakBn: "হ! হ তে হাতি", speakPhonetic: "Ho! Ho te Hati" , altWords: [{"word": "হাসি", "emoji": "😄", "speakBn": "হ! হ তে হাসি"}] },
       { char: "ড়", word: "ঘুড়ি", emoji: "🪁", speakBn: "ডয় শূন্য ড়! ড় তে ঘুড়ি", speakPhonetic: "Doy Shunne Ro! Ro te Ghuri" },
       { char: "ঢ়", word: "আষাঢ়", emoji: "🌧️", speakBn: "ঢয় শূন্য ঢ়! ঢ় তে আষাঢ়", speakPhonetic: "Dhoy Shunne Rho! Rho te Asharh" },
       { char: "য়", word: "পায়রা", emoji: "🕊️", speakBn: "অন্তস্থ য়! য় তে পায়রা", speakPhonetic: "Ontostho O! O te Payra" },
@@ -972,29 +972,29 @@
     ];
 
     const EN_ALPHA = [
-      { char: "A", word: "Apple", emoji: "🍎", speakEn: "A for Apple" },
-      { char: "B", word: "Ball", emoji: "⚽", speakEn: "B for Ball" },
-      { char: "C", word: "Cat", emoji: "🐱", speakEn: "C for Cat" },
-      { char: "D", word: "Dog", emoji: "🐶", speakEn: "D for Dog" },
-      { char: "E", word: "Elephant", emoji: "🐘", speakEn: "E for Elephant" },
-      { char: "F", word: "Fish", emoji: "🐟", speakEn: "F for Fish" },
-      { char: "G", word: "Grapes", emoji: "🍇", speakEn: "G for Grapes" },
-      { char: "H", word: "Horse", emoji: "🐴", speakEn: "H for Horse" },
-      { char: "I", word: "Ice Cream", emoji: "🍨", speakEn: "I for Ice Cream" },
-      { char: "J", word: "Juice", emoji: "🧃", speakEn: "J for Juice" },
-      { char: "K", word: "Kite", emoji: "🪁", speakEn: "K for Kite" },
-      { char: "L", word: "Lion", emoji: "🦁", speakEn: "L for Lion" },
-      { char: "M", word: "Mango", emoji: "🥭", speakEn: "M for Mango" },
-      { char: "N", word: "Nest", emoji: "🪺", speakEn: "N for Nest" },
-      { char: "O", word: "Orange", emoji: "🍊", speakEn: "O for Orange" },
-      { char: "P", word: "Parrot", emoji: "🦜", speakEn: "P for Parrot" },
+      { char: "A", word: "Apple", emoji: "🍎", speakEn: "A for Apple" , altWords: [{"word": "Ant", "emoji": "🐜", "speakEn": "A for Ant"}, {"word": "Airplane", "emoji": "✈️", "speakEn": "A for Airplane"}] },
+      { char: "B", word: "Ball", emoji: "⚽", speakEn: "B for Ball" , altWords: [{"word": "Bear", "emoji": "🧸", "speakEn": "B for Bear"}, {"word": "Banana", "emoji": "🍌", "speakEn": "B for Banana"}] },
+      { char: "C", word: "Cat", emoji: "🐱", speakEn: "C for Cat" , altWords: [{"word": "Car", "emoji": "🚗", "speakEn": "C for Car"}, {"word": "Cake", "emoji": "🎂", "speakEn": "C for Cake"}] },
+      { char: "D", word: "Dog", emoji: "🐶", speakEn: "D for Dog" , altWords: [{"word": "Duck", "emoji": "🦆", "speakEn": "D for Duck"}, {"word": "Drum", "emoji": "🥁", "speakEn": "D for Drum"}] },
+      { char: "E", word: "Elephant", emoji: "🐘", speakEn: "E for Elephant" , altWords: [{"word": "Egg", "emoji": "🥚", "speakEn": "E for Egg"}] },
+      { char: "F", word: "Fish", emoji: "🐟", speakEn: "F for Fish" , altWords: [{"word": "Frog", "emoji": "🐸", "speakEn": "F for Frog"}, {"word": "Flower", "emoji": "🌸", "speakEn": "F for Flower"}] },
+      { char: "G", word: "Grapes", emoji: "🍇", speakEn: "G for Grapes" , altWords: [{"word": "Goat", "emoji": "🐐", "speakEn": "G for Goat"}] },
+      { char: "H", word: "Horse", emoji: "🐴", speakEn: "H for Horse" , altWords: [{"word": "Hat", "emoji": "🎩", "speakEn": "H for Hat"}, {"word": "House", "emoji": "🏠", "speakEn": "H for House"}] },
+      { char: "I", word: "Ice Cream", emoji: "🍨", speakEn: "I for Ice Cream" , altWords: [{"word": "Igloo", "emoji": "🏔️", "speakEn": "I for Igloo"}] },
+      { char: "J", word: "Juice", emoji: "🧃", speakEn: "J for Juice" , altWords: [{"word": "Jam", "emoji": "🍓", "speakEn": "J for Jam"}] },
+      { char: "K", word: "Kite", emoji: "🪁", speakEn: "K for Kite" , altWords: [{"word": "Key", "emoji": "🔑", "speakEn": "K for Key"}, {"word": "Koala", "emoji": "🐨", "speakEn": "K for Koala"}] },
+      { char: "L", word: "Lion", emoji: "🦁", speakEn: "L for Lion" , altWords: [{"word": "Leaf", "emoji": "🍃", "speakEn": "L for Leaf"}] },
+      { char: "M", word: "Mango", emoji: "🥭", speakEn: "M for Mango" , altWords: [{"word": "Moon", "emoji": "🌙", "speakEn": "M for Moon"}, {"word": "Monkey", "emoji": "🐒", "speakEn": "M for Monkey"}] },
+      { char: "N", word: "Nest", emoji: "🪺", speakEn: "N for Nest" , altWords: [{"word": "Nose", "emoji": "👃", "speakEn": "N for Nose"}] },
+      { char: "O", word: "Orange", emoji: "🍊", speakEn: "O for Orange" , altWords: [{"word": "Owl", "emoji": "🦉", "speakEn": "O for Owl"}] },
+      { char: "P", word: "Parrot", emoji: "🦜", speakEn: "P for Parrot" , altWords: [{"word": "Panda", "emoji": "🐼", "speakEn": "P for Panda"}, {"word": "Pizza", "emoji": "🍕", "speakEn": "P for Pizza"}] },
       { char: "Q", word: "Queen", emoji: "👑", speakEn: "Q for Queen" },
-      { char: "R", word: "Rabbit", emoji: "🐇", speakEn: "R for Rabbit" },
-      { char: "S", word: "Sun", emoji: "☀️", speakEn: "S for Sun" },
-      { char: "T", word: "Tiger", emoji: "🐯", speakEn: "T for Tiger" },
-      { char: "U", word: "Umbrella", emoji: "☂️", speakEn: "U for Umbrella" },
+      { char: "R", word: "Rabbit", emoji: "🐇", speakEn: "R for Rabbit" , altWords: [{"word": "Rainbow", "emoji": "🌈", "speakEn": "R for Rainbow"}] },
+      { char: "S", word: "Sun", emoji: "☀️", speakEn: "S for Sun" , altWords: [{"word": "Star", "emoji": "⭐", "speakEn": "S for Star"}, {"word": "Ship", "emoji": "🚢", "speakEn": "S for Ship"}] },
+      { char: "T", word: "Tiger", emoji: "🐯", speakEn: "T for Tiger" , altWords: [{"word": "Train", "emoji": "🚂", "speakEn": "T for Train"}, {"word": "Tree", "emoji": "🌳", "speakEn": "T for Tree"}] },
+      { char: "U", word: "Umbrella", emoji: "☂️", speakEn: "U for Umbrella" , altWords: [{"word": "Unicorn", "emoji": "🦄", "speakEn": "U for Unicorn"}] },
       { char: "V", word: "Van", emoji: "🚐", speakEn: "V for Van" },
-      { char: "W", word: "Whale", emoji: "🐳", speakEn: "W for Whale" },
+      { char: "W", word: "Whale", emoji: "🐳", speakEn: "W for Whale" , altWords: [{"word": "Watch", "emoji": "⌚", "speakEn": "W for Watch"}] },
       { char: "X", word: "Xylophone", emoji: "🎹", speakEn: "X for Xylophone" },
       { char: "Y", word: "Yak", emoji: "🦬", speakEn: "Y for Yak" },
       { char: "Z", word: "Zebra", emoji: "🦓", speakEn: "Z for Zebra" }
@@ -1163,20 +1163,23 @@
       }
     }
 
+    // Avoid robotic/metallic speech engines (espeak, festival, compact/robotic voices) when natural voices exist
+    const roboticPenalty = (v) => /espeak|festival|robot|compact|eloquence|mbrola/i.test(v.name || "");
+    const warmHumanHint = (v) => /natural|online|google|siri|aria|jenny|ava|samantha|libby|sonia|nisha|tanishaa|prabhat|bangla|bengali/i.test(v.name || "");
+
     function pickVoice(lang) {
       if (!cachedVoices.length) refreshVoices();
       const target = (lang || "en-US").toLowerCase();
       const prefix = target.slice(0, 2);
-      const naturalHint = (v) => /natural|online|google|siri|aria|jenny|ava|samantha|libby|sonia|nisha|tanishaa|prabhat|bangla|bengali/i.test(v.name || "");
 
       if (prefix === "bn") {
         const bnMatches = cachedVoices.filter(v =>
-          (v.lang && v.lang.toLowerCase().startsWith("bn")) ||
-          (v.name && /bangla|bengali/i.test(v.name))
+          ((v.lang && v.lang.toLowerCase().startsWith("bn")) ||
+          (v.name && /bangla|bengali/i.test(v.name))) && !roboticPenalty(v)
         );
         return (
-          bnMatches.find(v => naturalHint(v) && v.lang && v.lang.toLowerCase() === "bn-bd") ||
-          bnMatches.find(naturalHint) ||
+          bnMatches.find(v => warmHumanHint(v) && v.lang && v.lang.toLowerCase() === "bn-bd") ||
+          bnMatches.find(warmHumanHint) ||
           bnMatches.find(v => v.lang && v.lang.toLowerCase() === "bn-bd") ||
           bnMatches[0] ||
           null
@@ -1184,37 +1187,38 @@
       }
 
       const langMatches = cachedVoices.filter(v =>
-        (v.lang && v.lang.toLowerCase() === target) ||
-        (v.lang && v.lang.toLowerCase().startsWith(prefix))
+        ((v.lang && v.lang.toLowerCase() === target) ||
+        (v.lang && v.lang.toLowerCase().startsWith(prefix))) && !roboticPenalty(v)
       );
       return (
-        langMatches.find(naturalHint) ||
+        langMatches.find(warmHumanHint) ||
         langMatches[0] ||
         null
       );
     }
 
-    function playCloudBanglaTTS(bnText, fallbackPhonetic, onDone) {
-      const encoded = encodeURIComponent(bnText);
-      const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=bn&client=tw-ob&q=${encoded}`;
+    function playCloudTTS(textToSpeak, tlCode, fallbackPhonetic, onDone) {
+      const encoded = encodeURIComponent(textToSpeak);
+      const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=${tlCode}&client=tw-ob&q=${encoded}`;
       const audio = new Audio();
       audio.preload = "auto";
-      audio.defaultPlaybackRate = 0.78;
-      audio.playbackRate = 0.78;
+      audio.defaultPlaybackRate = 0.76;
+      audio.playbackRate = 0.76;
       audio.src = url;
       activeTtsAudio = audio;
 
       let handledFallback = false;
-      const runPhoneticFallback = () => {
+      const runSoftFallback = () => {
         if (handledFallback) return;
         handledFallback = true;
-        if (fallbackPhonetic && "speechSynthesis" in window) {
-          const u = new SpeechSynthesisUtterance(fallbackPhonetic);
-          u.lang = "en-IN";
-          const inVoice = pickVoice("en-IN") || pickVoice("en-US");
-          if (inVoice) u.voice = inVoice;
+        const candidateText = fallbackPhonetic || (tlCode === "en" ? textToSpeak : "");
+        const voice = pickVoice(tlCode === "bn" ? "en-IN" : "en-US");
+        if (candidateText && voice && "speechSynthesis" in window) {
+          const u = new SpeechSynthesisUtterance(candidateText);
+          u.lang = voice.lang || "en-US";
+          u.voice = voice;
           u.rate = 0.70;
-          u.pitch = 1.03;
+          u.pitch = 1.0;
           if (onDone) u.onend = onDone;
           try { window.speechSynthesis.speak(u); } catch (e) {}
         } else if (onDone) {
@@ -1226,12 +1230,12 @@
         if (activeTtsAudio === audio) activeTtsAudio = null;
         if (onDone) onDone();
       };
-      audio.onerror = runPhoneticFallback;
+      audio.onerror = runSoftFallback;
 
-      audio.playbackRate = 0.78;
+      audio.playbackRate = 0.76;
       const playPromise = audio.play();
       if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(runPhoneticFallback);
+        playPromise.catch(runSoftFallback);
       }
     }
 
@@ -1243,38 +1247,45 @@
       const isBangla = (lang || "").toLowerCase().startsWith("bn") || /[\u0980-\u09FF]/.test(String(text));
 
       if (isBangla) {
-        const bnVoice = pickVoice("bn-BD");
-        if (bnVoice && "speechSynthesis" in window) {
-          try {
-            const utter = new SpeechSynthesisUtterance(String(text));
-            utter.voice = bnVoice;
-            utter.lang = bnVoice.lang || "bn-BD";
-            utter.rate = opts.rate || 0.70;
-            utter.pitch = opts.pitch || 1.03;
-            utter.volume = 1.0;
-            if (opts.onDone) utter.onend = opts.onDone;
-            utter.onerror = () => playCloudBanglaTTS(String(text), opts.phonetic || "", opts.onDone);
-            window.speechSynthesis.speak(utter);
+        playCloudTTS(String(text), "bn", opts.phonetic || "", () => {
+          if (!soundEnabled) {
+            if (opts.onDone) opts.onDone();
             return;
-          } catch (e) {}
-        }
-        // Native Bangla voice not installed on device -> use natural Bangla audio + phonetic fallback
-        playCloudBanglaTTS(String(text), opts.phonetic || "", opts.onDone);
+          }
+          const bnVoice = pickVoice("bn-BD");
+          if (bnVoice && "speechSynthesis" in window) {
+            try {
+              const utter = new SpeechSynthesisUtterance(String(text));
+              utter.voice = bnVoice;
+              utter.lang = bnVoice.lang || "bn-BD";
+              utter.rate = opts.rate || 0.70;
+              utter.pitch = 1.0;
+              utter.volume = 0.95;
+              if (opts.onDone) utter.onend = opts.onDone;
+              window.speechSynthesis.speak(utter);
+              return;
+            } catch (e) {}
+          }
+          if (opts.onDone) opts.onDone();
+        });
         return;
       }
 
-      if (!("speechSynthesis" in window)) return;
-      try {
-        const utter = new SpeechSynthesisUtterance(String(text));
-        utter.lang = lang;
-        utter.rate = opts.rate || 0.74;
-        utter.pitch = opts.pitch || 1.04;
-        utter.volume = 1.0;
-        const voice = pickVoice(lang);
-        if (voice) utter.voice = voice;
-        if (opts.onDone) utter.onend = opts.onDone;
-        window.speechSynthesis.speak(utter);
-      } catch (e) {}
+      const voice = pickVoice(lang);
+      if (voice && warmHumanHint(voice) && "speechSynthesis" in window) {
+        try {
+          const utter = new SpeechSynthesisUtterance(String(text));
+          utter.lang = voice.lang || lang;
+          utter.voice = voice;
+          utter.rate = opts.rate || 0.74;
+          utter.pitch = 1.0;
+          utter.volume = 0.95;
+          if (opts.onDone) utter.onend = opts.onDone;
+          window.speechSynthesis.speak(utter);
+          return;
+        } catch (e) {}
+      }
+      playCloudTTS(String(text), "en", "", opts.onDone);
     }
 
     function pronounceItem(item) {
@@ -1343,7 +1354,18 @@
     const spotlightWord = document.getElementById("spotlightWord");
     const timerFill = document.getElementById("timerFill");
 
-    function triggerSpotlight(item, idx = 0) {
+
+    function pickVariedWord(item) {
+      if (!item || !Array.isArray(item.altWords) || !item.altWords.length) return item;
+      if (Math.random() < 0.58) {
+        const alt = item.altWords[Math.floor(Math.random() * item.altWords.length)];
+        return { ...item, ...alt };
+      }
+      return item;
+    }
+
+    function triggerSpotlight(baseItem, idx = 0) {
+      const item = pickVariedWord(baseItem);
       getAudioCtx();
       playChime("pop");
 
@@ -1688,7 +1710,11 @@
     };
     document.getElementById("checkTraceBtn").onclick = () => evaluateTraceMatch(true);
     function announceTraceItem() {
-      const item = TRACE_ITEMS[traceIndex];
+      const base = TRACE_ITEMS[traceIndex];
+      const item = pickVariedWord(base);
+      if (item.word !== base.word) {
+        traceTitle.textContent = `${item.char} — ${item.word}`;
+      }
       playChime("pop");
       pronounceItem(item);
     }

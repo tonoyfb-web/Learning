@@ -1,8 +1,9 @@
-const CACHE_NAME = "kids-learn-pwa-v3";
+const CACHE_NAME = "kids-learn-pwa-v4";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
   "./manifest.json",
+  "./sw.js",
   "./icon-180.png",
   "./icon-192.png",
   "./icon-512.png"
