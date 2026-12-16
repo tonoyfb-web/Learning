@@ -754,23 +754,35 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-badge" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="38" height="38" xmlns="http://www.w3.org/2000/svg">
+        <div class="brand-badge" aria-hidden="true" style="background:transparent;box-shadow:none;width:46px;height:46px;">
+          <svg viewBox="0 0 64 64" width="44" height="44" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="bookLogoGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#FF6B81"/>
-                <stop offset="100%" stop-color="#FBBF24"/>
+              <linearGradient id="kidBadgeGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FF5E7E"/>
+                <stop offset="52%" stop-color="#FF9F1C"/>
+                <stop offset="100%" stop-color="#2EC4B6"/>
+              </linearGradient>
+              <linearGradient id="capGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#3A86FF"/>
+                <stop offset="100%" stop-color="#8338EC"/>
               </linearGradient>
             </defs>
-            <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#bookLogoGrad)"/>
-            <circle cx="46" cy="18" r="7.5" fill="#FFFBEB"/>
-            <polygon points="12,24 32,28.5 32,50 12,45.5" fill="#FFFFFF"/>
-            <polygon points="32,28.5 52,24 52,45.5 32,50" fill="#F0F9FF"/>
-            <line x1="32" y1="28.5" x2="32" y2="50" stroke="#3B82F6" stroke-width="2.2"/>
-            <line x1="16.5" y1="32.5" x2="27.5" y2="35" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/>
-            <line x1="16.5" y1="38" x2="27.5" y2="40.5" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
-            <line x1="36.5" y1="35" x2="47.5" y2="32.5" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"/>
-            <line x1="36.5" y1="40.5" x2="47.5" y2="38" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
+            <rect x="3" y="3" width="58" height="58" rx="18" fill="url(#kidBadgeGrad)"/>
+            <rect x="6.5" y="6.5" width="51" height="51" rx="15" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.5"/>
+            <polygon points="50,9 51.8,13.2 56,15 51.8,16.8 50,21 48.2,16.8 44,15 48.2,13.2" fill="#FFF3B0"/>
+            <circle cx="15" cy="15" r="2.6" fill="#FFFFFF" opacity="0.85"/>
+            <circle cx="32" cy="36" r="14.5" fill="#FFE5C4"/>
+            <path d="M18 33 C18 22.5, 46 22.5, 46 33 C42 29.5, 22 29.5, 18 33 Z" fill="#5C3A21"/>
+            <path d="M16 30 L32 21 L48 30 L32 36 Z" fill="url(#capGrad)"/>
+            <line x1="48" y1="30" x2="48" y2="39" stroke="#FFD166" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="48" cy="40.5" r="2.4" fill="#FFD166"/>
+            <circle cx="27.2" cy="36.5" r="2.2" fill="#22223B"/>
+            <circle cx="36.8" cy="36.5" r="2.2" fill="#22223B"/>
+            <circle cx="26.5" cy="35.8" r="0.8" fill="#FFFFFF"/>
+            <circle cx="36.1" cy="35.8" r="0.8" fill="#FFFFFF"/>
+            <circle cx="23.5" cy="40" r="2.5" fill="#FF758F" opacity="0.55"/>
+            <circle cx="40.5" cy="40" r="2.5" fill="#FF758F" opacity="0.55"/>
+            <path d="M27.8 41.2 Q32 45.2 36.2 41.2" fill="none" stroke="#D62828" stroke-width="2.4" stroke-linecap="round"/>
           </svg>
         </div>
         <div>
@@ -841,11 +853,14 @@
     <section id="quizView" class="quiz-section" aria-label="খেলা ও কুইজ">
       <div id="quizCategoryBar" class="subbar" style="padding:0 0 4px;">
         <button type="button" class="sub-pill active" data-qcat="all">🌟 সব কুইজ</button>
+        <button type="button" class="sub-pill" data-qcat="listen">🔊 শোনা কুইজ</button>
         <button type="button" class="sub-pill" data-qcat="bn_alpha">অ আ বাংলা বর্ণ</button>
         <button type="button" class="sub-pill" data-qcat="en_alpha">ABC ইংরেজি বর্ণ</button>
         <button type="button" class="sub-pill" data-qcat="bn_num">১ ২ বাংলা সংখ্যা</button>
         <button type="button" class="sub-pill" data-qcat="en_num">1 2 ইংরেজি সংখ্যা</button>
         <button type="button" class="sub-pill" data-qcat="photo">🖼️ ছবি কুইজ</button>
+        <button type="button" class="sub-pill" data-qcat="color">🎨 রঙ কুইজ</button>
+        <button type="button" class="sub-pill" data-qcat="shape">🔺 আকার কুইজ</button>
       </div>
       <div class="quiz-card">
         <div id="quizSubBadge" style="font-size:0.9rem; font-weight:700; color:#5C5F77;">সঠিক ছবি বা অক্ষরটি খুঁজে বের করো</div>
@@ -873,31 +888,66 @@
   <!-- Bottom Navigation -->
   <nav class="bottom-nav" aria-label="মূল মেনু">
     <button class="nav-btn active" data-tab="bn_alpha" type="button">
-      <span>অ আ</span>
+      <span aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="20" height="20">
+          <rect x="2" y="2" width="24" height="24" rx="7" fill="#FF6B6B"/>
+          <text x="14" y="18" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="900">অআ</text>
+        </svg>
+      </span>
       <span>বাংলা</span>
     </button>
     <button class="nav-btn" data-tab="en_alpha" type="button">
-      <span>ABC</span>
+      <span aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="20" height="20">
+          <rect x="2" y="2" width="24" height="24" rx="7" fill="#3A86FF"/>
+          <text x="14" y="17.5" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="900">ABC</text>
+        </svg>
+      </span>
       <span>ইংরেজি</span>
     </button>
     <button class="nav-btn" data-tab="bn_num" type="button">
-      <span>১ ২</span>
+      <span aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="20" height="20">
+          <rect x="2" y="2" width="24" height="24" rx="7" fill="#2EC4B6"/>
+          <text x="14" y="18" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="900">১২</text>
+        </svg>
+      </span>
       <span>বাংলা সংখ্যা</span>
     </button>
     <button class="nav-btn" data-tab="en_num" type="button">
-      <span>1 2</span>
+      <span aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="20" height="20">
+          <rect x="2" y="2" width="24" height="24" rx="7" fill="#FF9F1C"/>
+          <text x="14" y="17.5" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="900">12</text>
+        </svg>
+      </span>
       <span>সংখ্যা</span>
     </button>
     <button class="nav-btn" data-tab="colors_shapes" type="button">
-      <span>🎨</span>
+      <span aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="20" height="20">
+          <circle cx="10" cy="11" r="6" fill="#FF5E7E"/>
+          <circle cx="18" cy="11" r="6" fill="#FFBE0B"/>
+          <polygon points="14,9 21,21 7,21" fill="#3A86FF"/>
+        </svg>
+      </span>
       <span>রঙ ও আকার</span>
     </button>
     <button class="nav-btn" data-tab="tracing" type="button">
-      <span>✍️</span>
+      <span aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="20" height="20">
+          <path d="M6 21 L18.5 8.5 L21.5 11.5 L9 24 L5 25 Z" fill="#8338EC"/>
+          <line x1="6" y1="24" x2="23" y2="24" stroke="#2ECC71" stroke-width="2.2" stroke-dasharray="3 2" stroke-linecap="round"/>
+        </svg>
+      </span>
       <span>লেখা</span>
     </button>
     <button class="nav-btn" data-tab="quiz" type="button">
-      <span>🎮</span>
+      <span aria-hidden="true">
+        <svg viewBox="0 0 28 28" width="20" height="20">
+          <polygon points="14,3 17.3,9.8 24.8,10.9 19.4,16.1 20.7,23.6 14,20 7.3,23.6 8.6,16.1 3.2,10.9 10.7,9.8" fill="#FFB703"/>
+        </svg>
+      </span>
       <span>কুইজ</span>
     </button>
   </nav>
@@ -998,33 +1048,52 @@
       { char: "ঁ", word: "বাঁশি", emoji: "🪈", speakBn: "চন্দ্রবিন্দু! ঁ তে বাঁশি", speakPhonetic: "Chondrobindu! Chondrobindu te Banshi" }
     ];
 
+    const ANIMALS_BIRDS = [
+      { char: "বাঘ", word: "Tiger (বাঘ)", emoji: "🐯", speakBn: "বাঘ! গর্জন করে বাঘ", speakEn: "Tiger! Roars like a tiger", speakPhonetic: "Bagh! Gorjon kore bagh" },
+      { char: "সিংহ", word: "Lion (সিংহ)", emoji: "🦁", speakBn: "সিংহ! বনের রাজা সিংহ", speakEn: "Lion! King of the jungle", speakPhonetic: "Singho! Boner raja singho" },
+      { char: "হাতি", word: "Elephant (হাতি)", emoji: "🐘", speakBn: "হাতি! লম্বা শুঁড়ওয়ালা হাতি", speakEn: "Elephant! Big and gentle", speakPhonetic: "Hati! Lomba shurwala hati" },
+      { char: "গরু", word: "Cow (গরু)", emoji: "🐄", speakBn: "গরু! হাম্বা ডাকে গরু", speakEn: "Cow! Says moo", speakPhonetic: "Goru! Hamba dake goru" },
+      { char: "বিড়াল", word: "Cat (বিড়াল)", emoji: "🐱", speakBn: "বিড়াল! মিউ মিউ ডাকে বিড়াল", speakEn: "Cat! Says meow", speakPhonetic: "Biral! Meu meu dake biral" },
+      { char: "কুকুর", word: "Dog (কুকুর)", emoji: "🐶", speakBn: "কুকুর! ঘেউ ঘেউ ডাকে কুকুর", speakEn: "Dog! Says woof", speakPhonetic: "Kukur! Gheu gheu dake kukur" },
+      { char: "খরগোশ", word: "Rabbit (খরগোশ)", emoji: "🐇", speakBn: "খরগোশ! লাফিয়ে চলে খরগোশ", speakEn: "Rabbit! Hops so fast", speakPhonetic: "Khorgosh! Lafiye chole khorgosh" },
+      { char: "বানর", word: "Monkey (বানর)", emoji: "🐒", speakBn: "বানর! গাছে চড়ে বানর", speakEn: "Monkey! Climbs trees", speakPhonetic: "Banor! Gache chore banor" },
+      { char: "হরিণ", word: "Deer (হরিণ)", emoji: "🦌", speakBn: "হরিণ! সুন্দর ছোটে হরিণ", speakEn: "Deer! Runs gracefully", speakPhonetic: "Horin! Shundor chhote horin" },
+      { char: "ঘোড়া", word: "Horse (ঘোড়া)", emoji: "🐴", speakBn: "ঘোড়া! দ্রুত ছোটে ঘোড়া", speakEn: "Horse! Gallops fast", speakPhonetic: "Ghora! Druto chhote ghora" },
+      { char: "দোয়েল", word: "Magpie Robin (দোয়েল)", emoji: "🐦", speakBn: "দোয়েল! আমাদের জাতীয় পাখি দোয়েল", speakEn: "Magpie robin! Sweet singing bird", speakPhonetic: "Doyel! Amader jatiyo pakhi doyel" },
+      { char: "টিয়া", word: "Parrot (টিয়া)", emoji: "🦜", speakBn: "টিয়া! সবুজ পালকের টিয়া", speakEn: "Parrot! Bright green bird", speakPhonetic: "Tiya! Shobuj paloker tiya" },
+      { char: "ময়ূর", word: "Peacock (ময়ূর)", emoji: "🦚", speakBn: "ময়ূর! পেখম মেলে ময়ূর", speakEn: "Peacock! Beautiful feathers", speakPhonetic: "Moyur! Pekhom mele moyur" },
+      { char: "হাঁস", word: "Duck (হাঁস)", emoji: "🦆", speakBn: "হাঁস! জলে সাঁতার কাটে হাঁস", speakEn: "Duck! Swims in water", speakPhonetic: "Hansh! Jole satar kate hansh" },
+      { char: "মুরগি", word: "Rooster (মুরগি)", emoji: "🐓", speakBn: "মুরগি! সকালে ডাকে মুরগি", speakEn: "Rooster! Crows in the morning", speakPhonetic: "Murgi! Shokale dake murgi" },
+      { char: "পেঁচা", word: "Owl (পেঁচা)", emoji: "🦉", speakBn: "পেঁচা! বড় চোখের পেঁচা", speakEn: "Owl! Big round eyes", speakPhonetic: "Pecha! Boro chokher pecha" }
+    ];
+
     const EN_ALPHA = [
-      { char: "A", word: "Apple", emoji: "🍎", speakEn: "A for Apple" , altWords: [{"word": "Ant", "emoji": "🐜", "speakEn": "A for Ant"}, {"word": "Airplane", "emoji": "✈️", "speakEn": "A for Airplane"}] },
-      { char: "B", word: "Ball", emoji: "⚽", speakEn: "B for Ball" , altWords: [{"word": "Bear", "emoji": "🧸", "speakEn": "B for Bear"}, {"word": "Banana", "emoji": "🍌", "speakEn": "B for Banana"}] },
-      { char: "C", word: "Cat", emoji: "🐱", speakEn: "C for Cat" , altWords: [{"word": "Car", "emoji": "🚗", "speakEn": "C for Car"}, {"word": "Cake", "emoji": "🎂", "speakEn": "C for Cake"}] },
-      { char: "D", word: "Dog", emoji: "🐶", speakEn: "D for Dog" , altWords: [{"word": "Duck", "emoji": "🦆", "speakEn": "D for Duck"}, {"word": "Drum", "emoji": "🥁", "speakEn": "D for Drum"}] },
-      { char: "E", word: "Elephant", emoji: "🐘", speakEn: "E for Elephant" , altWords: [{"word": "Egg", "emoji": "🥚", "speakEn": "E for Egg"}] },
-      { char: "F", word: "Fish", emoji: "🐟", speakEn: "F for Fish" , altWords: [{"word": "Frog", "emoji": "🐸", "speakEn": "F for Frog"}, {"word": "Flower", "emoji": "🌸", "speakEn": "F for Flower"}] },
-      { char: "G", word: "Grapes", emoji: "🍇", speakEn: "G for Grapes" , altWords: [{"word": "Goat", "emoji": "🐐", "speakEn": "G for Goat"}] },
-      { char: "H", word: "Horse", emoji: "🐴", speakEn: "H for Horse" , altWords: [{"word": "Hat", "emoji": "🎩", "speakEn": "H for Hat"}, {"word": "House", "emoji": "🏠", "speakEn": "H for House"}] },
-      { char: "I", word: "Ice Cream", emoji: "🍨", speakEn: "I for Ice Cream" , altWords: [{"word": "Igloo", "emoji": "🏔️", "speakEn": "I for Igloo"}] },
-      { char: "J", word: "Juice", emoji: "🧃", speakEn: "J for Juice" , altWords: [{"word": "Jam", "emoji": "🍓", "speakEn": "J for Jam"}] },
-      { char: "K", word: "Kite", emoji: "🪁", speakEn: "K for Kite" , altWords: [{"word": "Key", "emoji": "🔑", "speakEn": "K for Key"}, {"word": "Koala", "emoji": "🐨", "speakEn": "K for Koala"}] },
-      { char: "L", word: "Lion", emoji: "🦁", speakEn: "L for Lion" , altWords: [{"word": "Leaf", "emoji": "🍃", "speakEn": "L for Leaf"}] },
-      { char: "M", word: "Mango", emoji: "🥭", speakEn: "M for Mango" , altWords: [{"word": "Moon", "emoji": "🌙", "speakEn": "M for Moon"}, {"word": "Monkey", "emoji": "🐒", "speakEn": "M for Monkey"}] },
-      { char: "N", word: "Nest", emoji: "🪺", speakEn: "N for Nest" , altWords: [{"word": "Nose", "emoji": "👃", "speakEn": "N for Nose"}] },
-      { char: "O", word: "Orange", emoji: "🍊", speakEn: "O for Orange" , altWords: [{"word": "Owl", "emoji": "🦉", "speakEn": "O for Owl"}] },
-      { char: "P", word: "Parrot", emoji: "🦜", speakEn: "P for Parrot" , altWords: [{"word": "Panda", "emoji": "🐼", "speakEn": "P for Panda"}, {"word": "Pizza", "emoji": "🍕", "speakEn": "P for Pizza"}] },
-      { char: "Q", word: "Queen", emoji: "👑", speakEn: "Q for Queen" },
-      { char: "R", word: "Rabbit", emoji: "🐇", speakEn: "R for Rabbit" , altWords: [{"word": "Rainbow", "emoji": "🌈", "speakEn": "R for Rainbow"}] },
-      { char: "S", word: "Sun", emoji: "☀️", speakEn: "S for Sun" , altWords: [{"word": "Star", "emoji": "⭐", "speakEn": "S for Star"}, {"word": "Ship", "emoji": "🚢", "speakEn": "S for Ship"}] },
-      { char: "T", word: "Tiger", emoji: "🐯", speakEn: "T for Tiger" , altWords: [{"word": "Train", "emoji": "🚂", "speakEn": "T for Train"}, {"word": "Tree", "emoji": "🌳", "speakEn": "T for Tree"}] },
-      { char: "U", word: "Umbrella", emoji: "☂️", speakEn: "U for Umbrella" , altWords: [{"word": "Unicorn", "emoji": "🦄", "speakEn": "U for Unicorn"}] },
-      { char: "V", word: "Van", emoji: "🚐", speakEn: "V for Van" },
-      { char: "W", word: "Whale", emoji: "🐳", speakEn: "W for Whale" , altWords: [{"word": "Watch", "emoji": "⌚", "speakEn": "W for Watch"}] },
-      { char: "X", word: "Xylophone", emoji: "🎹", speakEn: "X for Xylophone" },
-      { char: "Y", word: "Yak", emoji: "🦬", speakEn: "Y for Yak" },
-      { char: "Z", word: "Zebra", emoji: "🦓", speakEn: "Z for Zebra" }
+      { char: "A", lower: "a", word: "Apple", emoji: "🍎", speakEn: "Capital A, small a for Apple" , altWords: [{"word": "Ant", "emoji": "🐜", "speakEn": "A for Ant"}, {"word": "Airplane", "emoji": "✈️", "speakEn": "A for Airplane"}] },
+      { char: "B", lower: "b", word: "Ball", emoji: "⚽", speakEn: "Capital B, small b for Ball" , altWords: [{"word": "Bear", "emoji": "🧸", "speakEn": "B for Bear"}, {"word": "Banana", "emoji": "🍌", "speakEn": "B for Banana"}] },
+      { char: "C", lower: "c", word: "Cat", emoji: "🐱", speakEn: "Capital C, small c for Cat" , altWords: [{"word": "Car", "emoji": "🚗", "speakEn": "C for Car"}, {"word": "Cake", "emoji": "🎂", "speakEn": "C for Cake"}] },
+      { char: "D", lower: "d", word: "Dog", emoji: "🐶", speakEn: "Capital D, small d for Dog" , altWords: [{"word": "Duck", "emoji": "🦆", "speakEn": "D for Duck"}, {"word": "Drum", "emoji": "🥁", "speakEn": "D for Drum"}] },
+      { char: "E", lower: "e", word: "Elephant", emoji: "🐘", speakEn: "Capital E, small e for Elephant" , altWords: [{"word": "Egg", "emoji": "🥚", "speakEn": "E for Egg"}] },
+      { char: "F", lower: "f", word: "Fish", emoji: "🐟", speakEn: "Capital F, small f for Fish" , altWords: [{"word": "Frog", "emoji": "🐸", "speakEn": "F for Frog"}, {"word": "Flower", "emoji": "🌸", "speakEn": "F for Flower"}] },
+      { char: "G", lower: "g", word: "Grapes", emoji: "🍇", speakEn: "Capital G, small g for Grapes" , altWords: [{"word": "Goat", "emoji": "🐐", "speakEn": "G for Goat"}] },
+      { char: "H", lower: "h", word: "Horse", emoji: "🐴", speakEn: "Capital H, small h for Horse" , altWords: [{"word": "Hat", "emoji": "🎩", "speakEn": "H for Hat"}, {"word": "House", "emoji": "🏠", "speakEn": "H for House"}] },
+      { char: "I", lower: "i", word: "Ice Cream", emoji: "🍨", speakEn: "Capital I, small i for Ice Cream" , altWords: [{"word": "Igloo", "emoji": "🏔️", "speakEn": "I for Igloo"}] },
+      { char: "J", lower: "j", word: "Juice", emoji: "🧃", speakEn: "Capital J, small j for Juice" , altWords: [{"word": "Jam", "emoji": "🍓", "speakEn": "J for Jam"}] },
+      { char: "K", lower: "k", word: "Kite", emoji: "🪁", speakEn: "Capital K, small k for Kite" , altWords: [{"word": "Key", "emoji": "🔑", "speakEn": "K for Key"}, {"word": "Koala", "emoji": "🐨", "speakEn": "K for Koala"}] },
+      { char: "L", lower: "l", word: "Lion", emoji: "🦁", speakEn: "Capital L, small l for Lion" , altWords: [{"word": "Leaf", "emoji": "🍃", "speakEn": "L for Leaf"}] },
+      { char: "M", lower: "m", word: "Mango", emoji: "🥭", speakEn: "Capital M, small m for Mango" , altWords: [{"word": "Moon", "emoji": "🌙", "speakEn": "M for Moon"}, {"word": "Monkey", "emoji": "🐒", "speakEn": "M for Monkey"}] },
+      { char: "N", lower: "n", word: "Nest", emoji: "🪺", speakEn: "Capital N, small n for Nest" , altWords: [{"word": "Nose", "emoji": "👃", "speakEn": "N for Nose"}] },
+      { char: "O", lower: "o", word: "Orange", emoji: "🍊", speakEn: "Capital O, small o for Orange" , altWords: [{"word": "Owl", "emoji": "🦉", "speakEn": "O for Owl"}] },
+      { char: "P", lower: "p", word: "Parrot", emoji: "🦜", speakEn: "Capital P, small p for Parrot" , altWords: [{"word": "Panda", "emoji": "🐼", "speakEn": "P for Panda"}, {"word": "Pizza", "emoji": "🍕", "speakEn": "P for Pizza"}] },
+      { char: "Q", lower: "q", word: "Queen", emoji: "👑", speakEn: "Capital Q, small q for Queen" },
+      { char: "R", lower: "r", word: "Rabbit", emoji: "🐇", speakEn: "Capital R, small r for Rabbit" , altWords: [{"word": "Rainbow", "emoji": "🌈", "speakEn": "R for Rainbow"}] },
+      { char: "S", lower: "s", word: "Sun", emoji: "☀️", speakEn: "Capital S, small s for Sun" , altWords: [{"word": "Star", "emoji": "⭐", "speakEn": "S for Star"}, {"word": "Ship", "emoji": "🚢", "speakEn": "S for Ship"}] },
+      { char: "T", lower: "t", word: "Tiger", emoji: "🐯", speakEn: "Capital T, small t for Tiger" , altWords: [{"word": "Train", "emoji": "🚂", "speakEn": "T for Train"}, {"word": "Tree", "emoji": "🌳", "speakEn": "T for Tree"}] },
+      { char: "U", lower: "u", word: "Umbrella", emoji: "☂️", speakEn: "Capital U, small u for Umbrella" , altWords: [{"word": "Unicorn", "emoji": "🦄", "speakEn": "U for Unicorn"}] },
+      { char: "V", lower: "v", word: "Van", emoji: "🚐", speakEn: "Capital V, small v for Van" },
+      { char: "W", lower: "w", word: "Whale", emoji: "🐳", speakEn: "Capital W, small w for Whale" , altWords: [{"word": "Watch", "emoji": "⌚", "speakEn": "W for Watch"}] },
+      { char: "X", lower: "x", word: "Xylophone", emoji: "🎹", speakEn: "Capital X, small x for Xylophone" },
+      { char: "Y", lower: "y", word: "Yak", emoji: "🦬", speakEn: "Capital Y, small y for Yak" },
+      { char: "Z", lower: "z", word: "Zebra", emoji: "🦓", speakEn: "Capital Z, small z for Zebra" }
     ];
 
     const BN_NUMS = [
@@ -1105,10 +1174,18 @@
       { char: "তীর", word: "Arrow (তীর)", emoji: "➡️", speakBn: "এটি একটি তীর, সামনের দিকে যাচ্ছে!", speakEn: "Arrow, pointing forward!", speakPhonetic: "Eti ekti tir, shamner dike jacche!" }
     ];
 
+    const EN_LOWER_TRACE = EN_ALPHA.map(x => ({
+      ...x,
+      char: x.lower,
+      word: `${x.lower} (${x.char}) — ${x.word}`,
+      speakEn: `Small ${x.lower} for ${x.word}`
+    }));
+
     const TRACE_ITEMS = [
       ...BN_VOWELS.slice(0, 6),
       ...BN_CONSONANTS.slice(0, 5),
       ...EN_ALPHA.slice(0, 8),
+      ...EN_LOWER_TRACE.slice(0, 8),
       ...BN_NUMS.slice(0, 5),
       ...EN_NUMS.slice(0, 5)
     ];
@@ -1463,7 +1540,7 @@
 
       const bgColor = item.hex || PALETTE[idx % PALETTE.length];
       spotlightCard.style.background = `linear-gradient(145deg, ${bgColor}, #22223B)`;
-      spotlightChar.textContent = item.char;
+      spotlightChar.textContent = item.lower ? `${item.char} ${item.lower}` : item.char;
       spotlightWord.textContent = item.word;
       spotlightAnim.innerHTML = "";
 
@@ -1541,7 +1618,12 @@
         b2.className = `sub-pill ${csSubMode === "shapes" ? "active" : ""}`;
         b2.textContent = "আকার (Shapes)";
         b2.onclick = () => { csSubMode = "shapes"; renderSubbar(); renderGrid(); };
-        subbar.append(b1, b2);
+
+        const b3 = document.createElement("button");
+        b3.className = `sub-pill ${csSubMode === "animals" ? "active" : ""}`;
+        b3.textContent = "🐾 প্রাণী ও পাখি";
+        b3.onclick = () => { csSubMode = "animals"; renderSubbar(); renderGrid(); };
+        subbar.append(b1, b2, b3);
       } else {
         subbar.style.display = "none";
       }
@@ -1555,7 +1637,9 @@
       if (currentTab === "bn_num") return BN_NUMS;
       if (currentTab === "en_num") return EN_NUMS;
       if (currentTab === "colors_shapes") {
-        return csSubMode === "colors" ? COLORS_LIST : SHAPES_LIST;
+        if (csSubMode === "colors") return COLORS_LIST;
+        if (csSubMode === "shapes") return SHAPES_LIST;
+        return ANIMALS_BIRDS;
       }
       return [];
     }
@@ -1577,7 +1661,7 @@
           const ch = document.createElement("div");
           ch.className = "tile-char";
           ch.style.color = PALETTE[idx % PALETTE.length];
-          ch.textContent = item.char;
+          ch.textContent = item.lower ? `${item.char} ${item.lower}` : item.char;
           tile.appendChild(ch);
 
           const em = document.createElement("div");
@@ -1864,7 +1948,8 @@
       ...BN_VOWELS,
       ...BN_CONSONANTS.slice(0, 20),
       ...EN_ALPHA,
-      ...SHAPES_LIST.filter(s => s.emoji)
+      ...SHAPES_LIST.filter(s => s.emoji),
+      ...ANIMALS_BIRDS
     ];
 
     const photoQuizPool = photoQuizItems.map(x => ({
@@ -1903,13 +1988,87 @@
       lang: "en-US"
     }));
 
+    const colorQuizPool = COLORS_LIST.map(x => ({
+      cat: "color",
+      badge: "রঙ চেনার কুইজ (Colors)",
+      hint: "🎨",
+      q: `"${x.word}" — কোন রঙটি সঠিক?`,
+      speak: `${x.word}, কোন রঙটি সঠিক?`,
+      ans: `col_${x.char}`,
+      display: `<span style="display:inline-block;width:44px;height:44px;border-radius:50%;background:${x.hex};border:3px solid rgba(0,0,0,0.14);box-shadow:0 3px 8px rgba(0,0,0,0.12);"></span>`,
+      sub: x.word,
+      lang: "bn-BD"
+    }));
+
+    const shapeQuizPool = SHAPES_LIST.map(x => ({
+      cat: "shape",
+      badge: "আকার চেনার কুইজ (Shapes)",
+      hint: "📐",
+      q: `"${x.word}" — কোন আকারটি সঠিক?`,
+      speak: `${x.word}, কোন আকারটি সঠিক?`,
+      ans: `shp_${x.char}`,
+      display: x.emoji || x.char,
+      sub: x.word,
+      lang: "bn-BD"
+    }));
+
+    const listenQuizPool = [
+      ...BN_VOWELS.slice(0, 11).map(x => ({
+        cat: "listen",
+        badge: "শুনে সঠিক বর্ণ বেছে নাও",
+        hint: "🎧",
+        q: "মনোযোগ দিয়ে শোনো — কোন বাংলা বর্ণটি বলা হচ্ছে?",
+        speak: `${x.char}! ${x.char} তে ${x.word}`,
+        ans: `ls_bn_${x.char}`,
+        display: x.char,
+        sub: x.word,
+        lang: "bn-BD"
+      })),
+      ...EN_ALPHA.slice(0, 14).map(x => ({
+        cat: "listen",
+        badge: "Listen & Pick the Letter",
+        hint: "🎧",
+        q: "Listen carefully — which English letter do you hear?",
+        speak: `${x.char} for ${x.word}`,
+        ans: `ls_en_${x.char}`,
+        display: x.char,
+        sub: x.word,
+        lang: "en-US"
+      })),
+      ...BN_NUMS.slice(0, 10).map(x => ({
+        cat: "listen",
+        badge: "শুনে সঠিক সংখ্যা বেছে নাও",
+        hint: "🎧",
+        q: "শুনে বলো — কোন বাংলা সংখ্যাটি শোনা যাচ্ছে?",
+        speak: x.speakBn,
+        ans: `ls_bnum_${x.char}`,
+        display: x.char,
+        sub: x.word,
+        lang: "bn-BD"
+      })),
+      ...EN_NUMS.slice(0, 10).map(x => ({
+        cat: "listen",
+        badge: "Listen & Pick the Number",
+        hint: "🎧",
+        q: "Listen and tap the matching number!",
+        speak: x.speakEn,
+        ans: `ls_enum_${x.char}`,
+        display: x.char,
+        sub: x.word,
+        lang: "en-US"
+      }))
+    ];
+
     const quizByCat = {
-      all: [...bnAlphaQuizPool, ...enAlphaQuizPool, ...bnNumQuizPool, ...enNumQuizPool, ...photoQuizPool],
+      all: [...listenQuizPool, ...bnAlphaQuizPool, ...enAlphaQuizPool, ...bnNumQuizPool, ...enNumQuizPool, ...photoQuizPool, ...colorQuizPool, ...shapeQuizPool],
+      listen: listenQuizPool,
       bn_alpha: bnAlphaQuizPool,
       en_alpha: enAlphaQuizPool,
       bn_num: bnNumQuizPool,
       en_num: enNumQuizPool,
-      photo: photoQuizPool
+      photo: photoQuizPool,
+      color: colorQuizPool,
+      shape: shapeQuizPool
     };
 
     let activeQuizCat = "all";
@@ -1965,8 +2124,9 @@
         btn.type = "button";
         btn.className = "quiz-opt";
         const isPhotoOpt = opt.cat === "photo";
-        const labelText = isPhotoOpt ? "ছবি দেখো" : opt.sub;
-        btn.innerHTML = `<span style="font-size:${isPhotoOpt ? "2.6rem" : "2.2rem"}; color:${PALETTE[i % PALETTE.length]};">${opt.display}</span><span style="font-size:0.85rem; color:#5C5F77;">${labelText}</span>`;
+        const isColorOpt = opt.cat === "color";
+        const labelText = isPhotoOpt ? "ছবি দেখো" : (isColorOpt ? "রঙ দেখো" : opt.sub);
+        btn.innerHTML = `<span style="display:flex;align-items:center;justify-content:center;min-height:46px;font-size:${isPhotoOpt ? "2.6rem" : "2.2rem"}; color:${PALETTE[i % PALETTE.length]};">${opt.display}</span><span style="font-size:0.85rem; color:#5C5F77;">${labelText}</span>`;
         btn.onclick = () => {
           if (quizLocked) return;
           getAudioCtx();
