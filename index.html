@@ -944,7 +944,6 @@
       else if (perk === 'perk_double') gameState.player.timers.double = 16;
       else if (perk === 'perk_turbo') gameState.player.timers.turbo = 18;
       else if (perk === 'perk_dashboost') gameState.player.dashCooldown = 0;
-      else if (perk === 'perk_turbo') gameState.player.timers.turbo = 18;
 
       // Populate up to 100 total worms in the expanded 4x arena
       const botCount = MAX_ARENA_PLAYERS - 1;
@@ -964,6 +963,7 @@
       gameState.camera.y = gameState.player.y;
       gameState.camera.zoom = 0.9;
       gameState.running = true;
+      gameState.lastFrameTime = performance.now();
 
       document.getElementById('menuOverlay').classList.add('hidden');
       document.getElementById('gameOverModal').classList.add('hidden');
@@ -2158,6 +2158,7 @@
         const tx = Math.cos(angle) * clamped;
         const ty = Math.sin(angle) * clamped;
 
+        thumb.style.transform = `translate(${tx}px, ${ty}px)`;
         dynThumb.style.transform = `translate(${tx}px, ${ty}px)`;
 
         if (dist > 6) {
@@ -2171,6 +2172,7 @@
         steerTouchId = null;
         gameState.input.active = false;
         dynVisual.classList.add('hidden');
+        thumb.style.transform = 'translate(0px, 0px)';
         dynThumb.style.transform = 'translate(0px, 0px)';
       }
 
@@ -2230,6 +2232,27 @@
         }
       });
 
+      // Fixed joystick dock pointer/touch steering
+      dock.addEventListener('pointerdown', (e) => {
+        if (!gameState.running || isRepositioningLayout) return;
+        e.stopPropagation();
+        const rect = dock.getBoundingClientRect();
+        originX = rect.left + rect.width / 2;
+        originY = rect.top + rect.height / 2;
+        steerTouchId = e.pointerId;
+        dock.setPointerCapture(e.pointerId);
+        updateStick(e.clientX, e.clientY);
+      });
+
+      dock.addEventListener('pointermove', (e) => {
+        if (steerTouchId !== e.pointerId) return;
+        updateStick(e.clientX, e.clientY);
+      });
+
+      dock.addEventListener('pointerup', (e) => {
+        if (steerTouchId === e.pointerId) resetStick();
+      });
+
       // Desktop Mouse & Keyboard Steering
       canvas.addEventListener('mousemove', (e) => {
         if (!gameState.running) return;
@@ -2256,7 +2279,7 @@
         if (e.code === 'Space' || e.code === 'ShiftLeft') gameState.input.boosting = false;
       });
 
-      // On-Screen Boost & Dash Buttons (if shown during layout positioning)
+      // On-Screen Boost & Dash Buttons
       const boostBtn = document.getElementById('boostBtn');
       boostBtn.addEventListener('touchstart', (e) => { e.preventDefault(); e.stopPropagation(); gameState.input.boosting = true; }, { passive: false });
       boostBtn.addEventListener('touchend', (e) => { e.preventDefault(); e.stopPropagation(); gameState.input.boosting = false; }, { passive: false });
