@@ -757,17 +757,20 @@
         <div class="brand-badge" aria-hidden="true">
           <svg viewBox="0 0 64 64" width="38" height="38" xmlns="http://www.w3.org/2000/svg">
             <defs>
-              <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#14B8A6"/>
-                <stop offset="100%" stop-color="#FF7D69"/>
+              <linearGradient id="bookLogoGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#FF6B81"/>
+                <stop offset="100%" stop-color="#FBBF24"/>
               </linearGradient>
             </defs>
-            <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#logoGrad)"/>
-            <polygon points="32,12 37.8,23.8 50.8,25.7 41.4,34.8 43.6,47.8 32,41.7 20.4,47.8 22.6,34.8 13.2,25.7 26.2,23.8" fill="#FFD646"/>
-            <circle cx="27.2" cy="30.2" r="2.2" fill="#22223B"/>
-            <circle cx="36.8" cy="30.2" r="2.2" fill="#22223B"/>
-            <path d="M27.5 34.8 Q32 39.2 36.5 34.8" stroke="#22223B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
-            <path d="M16 52 L48 45" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+            <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#bookLogoGrad)"/>
+            <circle cx="46" cy="18" r="7.5" fill="#FFFBEB"/>
+            <polygon points="12,24 32,28.5 32,50 12,45.5" fill="#FFFFFF"/>
+            <polygon points="32,28.5 52,24 52,45.5 32,50" fill="#F0F9FF"/>
+            <line x1="32" y1="28.5" x2="32" y2="50" stroke="#3B82F6" stroke-width="2.2"/>
+            <line x1="16.5" y1="32.5" x2="27.5" y2="35" stroke="#EF4444" stroke-width="2" stroke-linecap="round"/>
+            <line x1="16.5" y1="38" x2="27.5" y2="40.5" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+            <line x1="36.5" y1="35" x2="47.5" y2="32.5" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"/>
+            <line x1="36.5" y1="40.5" x2="47.5" y2="38" stroke="#F59E0B" stroke-width="2" stroke-linecap="round"/>
           </svg>
         </div>
         <div>
@@ -840,8 +843,9 @@
         <button type="button" class="sub-pill active" data-qcat="all">🌟 সব কুইজ</button>
         <button type="button" class="sub-pill" data-qcat="bn_alpha">অ আ বাংলা বর্ণ</button>
         <button type="button" class="sub-pill" data-qcat="en_alpha">ABC ইংরেজি বর্ণ</button>
+        <button type="button" class="sub-pill" data-qcat="bn_num">১ ২ বাংলা সংখ্যা</button>
+        <button type="button" class="sub-pill" data-qcat="en_num">1 2 ইংরেজি সংখ্যা</button>
         <button type="button" class="sub-pill" data-qcat="photo">🖼️ ছবি কুইজ</button>
-        <button type="button" class="sub-pill" data-qcat="number">🔢 সংখ্যা কুইজ</button>
       </div>
       <div class="quiz-card">
         <div id="quizSubBadge" style="font-size:0.9rem; font-weight:700; color:#5C5F77;">সঠিক ছবি বা অক্ষরটি খুঁজে বের করো</div>
@@ -1033,7 +1037,17 @@
       { char: "৭", word: "৭টি প্রজাপতি", emoji: "🦋", count: 7, speakBn: "সাত! ৭টি প্রজাপতি" },
       { char: "৮", word: "৮টি কলা", emoji: "🍌", count: 8, speakBn: "আট! ৮টি কলা" },
       { char: "৯", word: "৯টি হৃদয়", emoji: "❤️", count: 9, speakBn: "নয়! ৯টি হৃদয়" },
-      { char: "১০", word: "১০টি বেলুন", emoji: "🎈", count: 10, speakBn: "দশ! ১০টি বেলুন" }
+      { char: "১০", word: "১০টি বেলুন", emoji: "🎈", count: 10, speakBn: "দশ! ১০টি বেলুন" },
+      { char: "১১", word: "১১টি বল", emoji: "⚽", count: 11, speakBn: "এগারো! ১১টি বল" },
+      { char: "১২", word: "১২টি তারা", emoji: "⭐", count: 12, speakBn: "বারো! ১২টি তারা" },
+      { char: "১৩", word: "১৩টি ফুল", emoji: "🌸", count: 13, speakBn: "তেরো! ১৩টি ফুল" },
+      { char: "১৪", word: "১৪টি আপেল", emoji: "🍎", count: 14, speakBn: "চৌদ্দ! ১৪টি আপেল" },
+      { char: "১৫", word: "১৫টি পাখি", emoji: "🐦", count: 15, speakBn: "পনেরো! ১৫টি পাখি" },
+      { char: "১৬", word: "১৬টি কলা", emoji: "🍌", count: 16, speakBn: "ষোলো! ১৬টি কলা" },
+      { char: "১৭", word: "১৭টি বেলুন", emoji: "🎈", count: 17, speakBn: "সতেরো! ১৭টি বেলুন" },
+      { char: "১৮", word: "১৮টি হৃদয়", emoji: "❤️", count: 18, speakBn: "আঠারো! ১৮টি হৃদয়" },
+      { char: "১৯", word: "১৯টি সূর্য", emoji: "☀️", count: 19, speakBn: "উনিশ! ১৯টি সূর্য" },
+      { char: "২০", word: "২০টি প্রজাপতি", emoji: "🦋", count: 20, speakBn: "বিশ! ২০টি প্রজাপতি" }
     ];
 
     const EN_NUMS = [
@@ -1046,7 +1060,17 @@
       { char: "7", word: "7 Butterflies", emoji: "🦋", count: 7, speakEn: "Seven! 7 Butterflies" },
       { char: "8", word: "8 Bananas", emoji: "🍌", count: 8, speakEn: "Eight! 8 Bananas" },
       { char: "9", word: "9 Hearts", emoji: "❤️", count: 9, speakEn: "Nine! 9 Hearts" },
-      { char: "10", word: "10 Balloons", emoji: "🎈", count: 10, speakEn: "Ten! 10 Balloons" }
+      { char: "10", word: "10 Balloons", emoji: "🎈", count: 10, speakEn: "Ten! 10 Balloons" },
+      { char: "11", word: "11 Balls", emoji: "⚽", count: 11, speakEn: "Eleven! 11 Balls" },
+      { char: "12", word: "12 Stars", emoji: "⭐", count: 12, speakEn: "Twelve! 12 Stars" },
+      { char: "13", word: "13 Flowers", emoji: "🌸", count: 13, speakEn: "Thirteen! 13 Flowers" },
+      { char: "14", word: "14 Apples", emoji: "🍎", count: 14, speakEn: "Fourteen! 14 Apples" },
+      { char: "15", word: "15 Birds", emoji: "🐦", count: 15, speakEn: "Fifteen! 15 Birds" },
+      { char: "16", word: "16 Bananas", emoji: "🍌", count: 16, speakEn: "Sixteen! 16 Bananas" },
+      { char: "17", word: "17 Balloons", emoji: "🎈", count: 17, speakEn: "Seventeen! 17 Balloons" },
+      { char: "18", word: "18 Hearts", emoji: "❤️", count: 18, speakEn: "Eighteen! 18 Hearts" },
+      { char: "19", word: "19 Suns", emoji: "☀️", count: 19, speakEn: "Nineteen! 19 Suns" },
+      { char: "20", word: "20 Butterflies", emoji: "🦋", count: 20, speakEn: "Twenty! 20 Butterflies" }
     ];
 
     const COLORS_LIST = [
@@ -1855,37 +1879,37 @@
       lang: /[\u0980-\u09FF]/.test(x.word) ? "bn-BD" : "en-US"
     }));
 
-    const numberQuizPool = [
-      ...BN_NUMS.map(x => ({
-        cat: "number",
-        badge: "বাংলা সংখ্যা কুইজ",
-        hint: x.emoji.repeat(Math.min(x.count, 5)),
-        q: `"${x.word}" — বাংলা সংখ্যাটি কত?`,
-        speak: `${x.word}, সংখ্যাটি কত?`,
-        ans: `bn_${x.char}`,
-        display: x.char,
-        sub: x.word,
-        lang: "bn-BD"
-      })),
-      ...EN_NUMS.map(x => ({
-        cat: "number",
-        badge: "Number Counting Quiz",
-        hint: x.emoji.repeat(Math.min(x.count, 5)),
-        q: `"${x.word}" — Which number is this?`,
-        speak: `Which number is ${x.word}?`,
-        ans: `en_${x.char}`,
-        display: x.char,
-        sub: x.word,
-        lang: "en-US"
-      }))
-    ];
+    const bnNumQuizPool = BN_NUMS.map(x => ({
+      cat: "bn_num",
+      badge: "বাংলা সংখ্যা কুইজ (১ – ২০)",
+      hint: x.emoji.repeat(Math.min(x.count, 6)),
+      q: `"${x.word}" — বাংলা সংখ্যাটি কত?`,
+      speak: `${x.word}, বাংলা সংখ্যাটি কত?`,
+      ans: `bn_${x.char}`,
+      display: x.char,
+      sub: x.word,
+      lang: "bn-BD"
+    }));
+
+    const enNumQuizPool = EN_NUMS.map(x => ({
+      cat: "en_num",
+      badge: "English Number Quiz (1 – 20)",
+      hint: x.emoji.repeat(Math.min(x.count, 6)),
+      q: `"${x.word}" — Which number is this?`,
+      speak: `Which number is ${x.word}?`,
+      ans: `en_${x.char}`,
+      display: x.char,
+      sub: x.word,
+      lang: "en-US"
+    }));
 
     const quizByCat = {
-      all: [...bnAlphaQuizPool, ...enAlphaQuizPool, ...photoQuizPool, ...numberQuizPool],
+      all: [...bnAlphaQuizPool, ...enAlphaQuizPool, ...bnNumQuizPool, ...enNumQuizPool, ...photoQuizPool],
       bn_alpha: bnAlphaQuizPool,
       en_alpha: enAlphaQuizPool,
-      photo: photoQuizPool,
-      number: numberQuizPool
+      bn_num: bnNumQuizPool,
+      en_num: enNumQuizPool,
+      photo: photoQuizPool
     };
 
     let activeQuizCat = "all";
@@ -2040,9 +2064,24 @@
         testImg.src = appleIcon.getAttribute("href");
       }
 
-      // Register real sw.js when hosted over HTTP/HTTPS
+      // Register real sw.js with auto-update & instant reload when new GitHub build is live
       if ((location.protocol === "http:" || location.protocol === "https:") && "serviceWorker" in navigator) {
-        navigator.serviceWorker.register("./sw.js").catch(() => {});
+        let refreshingForUpdate = false;
+        navigator.serviceWorker.addEventListener("controllerchange", () => {
+          if (refreshingForUpdate) return;
+          refreshingForUpdate = true;
+          window.location.reload();
+        });
+        navigator.serviceWorker.addEventListener("message", (event) => {
+          if (event.data && event.data.type === "NEW_VERSION_ACTIVATED" && !refreshingForUpdate) {
+            refreshingForUpdate = true;
+            window.location.reload();
+          }
+        });
+        navigator.serviceWorker.register("./sw.js?v=" + Date.now(), { updateViaCache: "none" }).then((reg) => {
+          reg.update().catch(() => {});
+          setInterval(() => reg.update().catch(() => {}), 60000);
+        }).catch(() => {});
       }
 
       // Detect standalone PWA mode (iOS navigator.standalone or display-mode: standalone)
