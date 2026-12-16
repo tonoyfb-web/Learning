@@ -1315,11 +1315,13 @@
       }
     }
 
-    // Filter out harsh/robotic/metallic engines and pick warm, natural human voices
-    const roboticPenalty = (v) => /espeak|festival|robot|compact|eloquence|mbrola|zarvox|trinoids|whisper/i.test(v.name || "");
-    const warmHumanHint = (v) => /natural|online|google|siri|aria|jenny|ava|samantha|libby|sonia|nisha|tanishaa|prabhat|bangla|bengali/i.test(v.name || "");
+    // Strictly exclude harsh/robotic/synthetic voices and prioritize soft, warm, natural human voices
+    const roboticPenalty = (v) =>
+      /espeak|festival|robot|compact|eloquence|mbrola|zarvox|trinoids|whisper|synth|flite|pico|microsoft david|microsoft mark|microsoft zira/i.test(v.name || "");
+    const softHumanHint = (v) =>
+      /natural|neural|online|siri|aria|jenny|ava|samantha|libby|sonia|nisha|tanishaa|prabhat|bangla|bengali/i.test(v.name || "");
 
-    function pickVoice(lang) {
+    function pickSoftVoice(lang) {
       if (!cachedVoices.length) refreshVoices();
       const target = (lang || "en-US").toLowerCase();
       const prefix = target.slice(0, 2);
@@ -1330,31 +1332,31 @@
           (v.name && /bangla|bengali/i.test(v.name))) && !roboticPenalty(v)
         );
         return (
-          bnMatches.find(v => warmHumanHint(v) && v.lang && v.lang.toLowerCase() === "bn-bd") ||
-          bnMatches.find(warmHumanHint) ||
+          bnMatches.find(v => softHumanHint(v) && v.lang && v.lang.toLowerCase() === "bn-bd") ||
+          bnMatches.find(softHumanHint) ||
           bnMatches.find(v => v.lang && v.lang.toLowerCase() === "bn-bd") ||
           bnMatches[0] ||
           null
         );
       }
 
-      const langMatches = cachedVoices.filter(v =>
+      const enMatches = cachedVoices.filter(v =>
         ((v.lang && v.lang.toLowerCase() === target) ||
         (v.lang && v.lang.toLowerCase().startsWith(prefix))) && !roboticPenalty(v)
       );
       return (
-        langMatches.find(warmHumanHint) ||
-        langMatches[0] ||
+        enMatches.find(softHumanHint) ||
+        enMatches[0] ||
         null
       );
     }
 
-    function speakWithNativeTTS(text, lang, rate, seq, onDone) {
+    function speakWithSoftNativeTTS(text, lang, rate, seq, onDone) {
       if (!("speechSynthesis" in window) || !soundEnabled || seq !== speechSeq) {
         if (onDone && seq === speechSeq) onDone();
         return false;
       }
-      const voice = pickVoice(lang);
+      const voice = pickSoftVoice(lang);
       if (!voice) return false;
 
       try {
@@ -1362,10 +1364,10 @@
         const utter = new SpeechSynthesisUtterance(String(text));
         utter.voice = voice;
         utter.lang = voice.lang || lang;
-        // Natural conversational speed avoids metallic/robotic stretch or stutter
-        utter.rate = Math.max(0.82, Math.min(1.05, rate || 0.90));
-        utter.pitch = 1.0;
-        utter.volume = 0.95;
+        // Slow, gentle, and smooth kid-friendly pacing without robotic distortion
+        utter.rate = Math.max(0.76, Math.min(0.92, rate || 0.82));
+        utter.pitch = 1.04;
+        utter.volume = 0.88;
 
         let settled = false;
         const finishOnce = () => {
@@ -1378,8 +1380,7 @@
         utter.onend = finishOnce;
         utter.onerror = finishOnce;
 
-        // Safety watchdog prevents voice-stuck states on mobile/desktop browsers
-        const estimatedMs = Math.max(2200, Math.min(7500, String(text).length * 140));
+        const estimatedMs = Math.max(2500, Math.min(8500, String(text).length * 165));
         speechWatchdog = setTimeout(() => {
           try { window.speechSynthesis.cancel(); } catch (e) {}
           finishOnce();
@@ -1392,14 +1393,15 @@
       }
     }
 
-    function playCloudAudio(textToSpeak, tlCode, seq, onDone) {
+    function playSmoothCloudAudio(textToSpeak, tlCode, seq, onDone) {
       if (!soundEnabled || seq !== speechSeq) return;
       const encoded = encodeURIComponent(String(textToSpeak).slice(0, 180));
       const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=${tlCode}&client=tw-ob&q=${encoded}`;
       const audio = new Audio();
       audio.preload = "auto";
-      audio.defaultPlaybackRate = 0.92;
-      audio.playbackRate = 0.92;
+      audio.volume = 0.88;
+      audio.defaultPlaybackRate = 0.84;
+      audio.playbackRate = 0.84;
       audio.src = url;
       activeTtsAudio = audio;
 
@@ -1415,9 +1417,9 @@
       audio.onended = finishOnce;
       audio.onerror = finishOnce;
 
-      speechWatchdog = setTimeout(finishOnce, 5000);
+      speechWatchdog = setTimeout(finishOnce, 5800);
 
-      audio.playbackRate = 0.92;
+      audio.playbackRate = 0.84;
       const playPromise = audio.play();
       if (playPromise && typeof playPromise.catch === "function") {
         playPromise.catch(finishOnce);
@@ -1434,22 +1436,20 @@
       const isBangla = (lang || "").toLowerCase().startsWith("bn") || /[\u0980-\u09FF]/.test(String(text));
 
       if (isBangla) {
-        // Use smooth cloud Bangla audio for natural pronunciation, falling back cleanly to a non-robotic voice
-        playCloudAudio(String(text), "bn", seq, () => {
+        // Soft, slow, clear Bangla speech first; avoid harsh fallback voices
+        playSmoothCloudAudio(String(text), "bn", seq, () => {
           if (seq !== speechSeq || !soundEnabled) return;
-          const usedNative = speakWithNativeTTS(String(text), "bn-BD", opts.rate || 0.88, seq, opts.onDone);
-          if (!usedNative && opts.phonetic) {
-            speakWithNativeTTS(opts.phonetic, "en-IN", 0.86, seq, opts.onDone);
-          } else if (!usedNative && opts.onDone) {
+          const usedNative = speakWithSoftNativeTTS(String(text), "bn-BD", opts.rate || 0.80, seq, opts.onDone);
+          if (!usedNative && opts.onDone) {
             opts.onDone();
           }
         });
         return;
       }
 
-      const usedNative = speakWithNativeTTS(String(text), lang, opts.rate || 0.90, seq, opts.onDone);
+      const usedNative = speakWithSoftNativeTTS(String(text), lang, opts.rate || 0.82, seq, opts.onDone);
       if (!usedNative) {
-        playCloudAudio(String(text), "en", seq, opts.onDone);
+        playSmoothCloudAudio(String(text), "en", seq, opts.onDone);
       }
     }
 
@@ -2224,23 +2224,11 @@
         testImg.src = appleIcon.getAttribute("href");
       }
 
-      // Register real sw.js with auto-update & instant reload when new GitHub build is live
+      // Register real sw.js cleanly in background without forcing page reloads while the kid is using/playing
       if ((location.protocol === "http:" || location.protocol === "https:") && "serviceWorker" in navigator) {
-        let refreshingForUpdate = false;
-        navigator.serviceWorker.addEventListener("controllerchange", () => {
-          if (refreshingForUpdate) return;
-          refreshingForUpdate = true;
-          window.location.reload();
-        });
-        navigator.serviceWorker.addEventListener("message", (event) => {
-          if (event.data && event.data.type === "NEW_VERSION_ACTIVATED" && !refreshingForUpdate) {
-            refreshingForUpdate = true;
-            window.location.reload();
-          }
-        });
-        navigator.serviceWorker.register("./sw.js?v=" + Date.now(), { updateViaCache: "none" }).then((reg) => {
+        navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).then((reg) => {
           reg.update().catch(() => {});
-          setInterval(() => reg.update().catch(() => {}), 60000);
+          setInterval(() => reg.update().catch(() => {}), 300000);
         }).catch(() => {});
       }
 
