@@ -754,7 +754,22 @@
   <div class="app-shell">
     <header class="topbar">
       <div class="brand">
-        <div class="brand-badge">🌈</div>
+        <div class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 64 64" width="38" height="38" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#14B8A6"/>
+                <stop offset="100%" stop-color="#FF7D69"/>
+              </linearGradient>
+            </defs>
+            <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#logoGrad)"/>
+            <polygon points="32,12 37.8,23.8 50.8,25.7 41.4,34.8 43.6,47.8 32,41.7 20.4,47.8 22.6,34.8 13.2,25.7 26.2,23.8" fill="#FFD646"/>
+            <circle cx="27.2" cy="30.2" r="2.2" fill="#22223B"/>
+            <circle cx="36.8" cy="30.2" r="2.2" fill="#22223B"/>
+            <path d="M27.5 34.8 Q32 39.2 36.5 34.8" stroke="#22223B" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M16 52 L48 45" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round"/>
+          </svg>
+        </div>
         <div>
           <h1>মজায় মজায় শিখি</h1>
           <small>২৪ মাস – ৬ বছর • অফলাইন রেডি</small>
@@ -821,8 +836,16 @@
 
     <!-- Quiz Section -->
     <section id="quizView" class="quiz-section" aria-label="খেলা ও কুইজ">
+      <div id="quizCategoryBar" class="subbar" style="padding:0 0 4px;">
+        <button type="button" class="sub-pill active" data-qcat="all">🌟 সব কুইজ</button>
+        <button type="button" class="sub-pill" data-qcat="bn_alpha">অ আ বাংলা বর্ণ</button>
+        <button type="button" class="sub-pill" data-qcat="en_alpha">ABC ইংরেজি বর্ণ</button>
+        <button type="button" class="sub-pill" data-qcat="photo">🖼️ ছবি কুইজ</button>
+        <button type="button" class="sub-pill" data-qcat="number">🔢 সংখ্যা কুইজ</button>
+      </div>
       <div class="quiz-card">
-        <div style="font-size:0.9rem; font-weight:700; color:#5C5F77;">সঠিক ছবি বা অক্ষরটি খুঁজে বের করো</div>
+        <div id="quizSubBadge" style="font-size:0.9rem; font-weight:700; color:#5C5F77;">সঠিক ছবি বা অক্ষরটি খুঁজে বের করো</div>
+        <div id="quizVisualHint" style="font-size:2.6rem; line-height:1.2; margin:6px 0 2px;"></div>
         <div id="quizPrompt" class="quiz-prompt-box">প্রশ্ন লোড হচ্ছে...</div>
         <button id="quizSpeakBtn" class="quiz-listen-btn" type="button">🔈 আবার শোনো</button>
       </div>
@@ -1137,6 +1160,8 @@
 
     let cachedVoices = [];
     let activeTtsAudio = null;
+    let speechSeq = 0;
+    let speechWatchdog = null;
 
     function refreshVoices() {
       if ("speechSynthesis" in window) {
@@ -1150,21 +1175,47 @@
       window.speechSynthesis.onvoiceschanged = refreshVoices;
     }
 
-    function stopAllSpeech() {
-      if ("speechSynthesis" in window) {
-        try { window.speechSynthesis.cancel(); } catch (e) {}
-      }
-      if (activeTtsAudio) {
-        try {
-          activeTtsAudio.pause();
-          activeTtsAudio.currentTime = 0;
-        } catch (e) {}
-        activeTtsAudio = null;
+    function clearSpeechWatchdog() {
+      if (speechWatchdog) {
+        clearTimeout(speechWatchdog);
+        speechWatchdog = null;
       }
     }
 
-    // Avoid robotic/metallic speech engines (espeak, festival, compact/robotic voices) when natural voices exist
-    const roboticPenalty = (v) => /espeak|festival|robot|compact|eloquence|mbrola/i.test(v.name || "");
+    // Resume paused/stuck speechSynthesis engines on browsers that freeze speech state
+    function pokeSpeechEngine() {
+      if ("speechSynthesis" in window) {
+        try {
+          if (window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+          }
+        } catch (e) {}
+      }
+    }
+
+    function stopAllSpeech(bumpSeq = true) {
+      if (bumpSeq) speechSeq += 1;
+      clearSpeechWatchdog();
+      if (activeTtsAudio) {
+        try {
+          activeTtsAudio.onended = null;
+          activeTtsAudio.onerror = null;
+          activeTtsAudio.pause();
+          activeTtsAudio.removeAttribute("src");
+          activeTtsAudio.load();
+        } catch (e) {}
+        activeTtsAudio = null;
+      }
+      if ("speechSynthesis" in window) {
+        try {
+          pokeSpeechEngine();
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+    }
+
+    // Filter out harsh/robotic/metallic engines and pick warm, natural human voices
+    const roboticPenalty = (v) => /espeak|festival|robot|compact|eloquence|mbrola|zarvox|trinoids|whisper/i.test(v.name || "");
     const warmHumanHint = (v) => /natural|online|google|siri|aria|jenny|ava|samantha|libby|sonia|nisha|tanishaa|prabhat|bangla|bengali/i.test(v.name || "");
 
     function pickVoice(lang) {
@@ -1197,130 +1248,147 @@
       );
     }
 
-    function playCloudTTS(textToSpeak, tlCode, fallbackPhonetic, onDone) {
-      const encoded = encodeURIComponent(textToSpeak);
+    function speakWithNativeTTS(text, lang, rate, seq, onDone) {
+      if (!("speechSynthesis" in window) || !soundEnabled || seq !== speechSeq) {
+        if (onDone && seq === speechSeq) onDone();
+        return false;
+      }
+      const voice = pickVoice(lang);
+      if (!voice) return false;
+
+      try {
+        pokeSpeechEngine();
+        const utter = new SpeechSynthesisUtterance(String(text));
+        utter.voice = voice;
+        utter.lang = voice.lang || lang;
+        // Natural conversational speed avoids metallic/robotic stretch or stutter
+        utter.rate = Math.max(0.82, Math.min(1.05, rate || 0.90));
+        utter.pitch = 1.0;
+        utter.volume = 0.95;
+
+        let settled = false;
+        const finishOnce = () => {
+          if (settled) return;
+          settled = true;
+          clearSpeechWatchdog();
+          if (seq === speechSeq && onDone) onDone();
+        };
+
+        utter.onend = finishOnce;
+        utter.onerror = finishOnce;
+
+        // Safety watchdog prevents voice-stuck states on mobile/desktop browsers
+        const estimatedMs = Math.max(2200, Math.min(7500, String(text).length * 140));
+        speechWatchdog = setTimeout(() => {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+          finishOnce();
+        }, estimatedMs);
+
+        window.speechSynthesis.speak(utter);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function playCloudAudio(textToSpeak, tlCode, seq, onDone) {
+      if (!soundEnabled || seq !== speechSeq) return;
+      const encoded = encodeURIComponent(String(textToSpeak).slice(0, 180));
       const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=${tlCode}&client=tw-ob&q=${encoded}`;
       const audio = new Audio();
       audio.preload = "auto";
-      audio.defaultPlaybackRate = 0.76;
-      audio.playbackRate = 0.76;
+      audio.defaultPlaybackRate = 0.92;
+      audio.playbackRate = 0.92;
       audio.src = url;
       activeTtsAudio = audio;
 
-      let handledFallback = false;
-      const runSoftFallback = () => {
-        if (handledFallback) return;
-        handledFallback = true;
-        const candidateText = fallbackPhonetic || (tlCode === "en" ? textToSpeak : "");
-        const voice = pickVoice(tlCode === "bn" ? "en-IN" : "en-US");
-        if (candidateText && voice && "speechSynthesis" in window) {
-          const u = new SpeechSynthesisUtterance(candidateText);
-          u.lang = voice.lang || "en-US";
-          u.voice = voice;
-          u.rate = 0.70;
-          u.pitch = 1.0;
-          if (onDone) u.onend = onDone;
-          try { window.speechSynthesis.speak(u); } catch (e) {}
-        } else if (onDone) {
-          onDone();
-        }
-      };
-
-      audio.onended = () => {
+      let settled = false;
+      const finishOnce = () => {
+        if (settled) return;
+        settled = true;
+        clearSpeechWatchdog();
         if (activeTtsAudio === audio) activeTtsAudio = null;
-        if (onDone) onDone();
+        if (seq === speechSeq && onDone) onDone();
       };
-      audio.onerror = runSoftFallback;
 
-      audio.playbackRate = 0.76;
+      audio.onended = finishOnce;
+      audio.onerror = finishOnce;
+
+      speechWatchdog = setTimeout(finishOnce, 5000);
+
+      audio.playbackRate = 0.92;
       const playPromise = audio.play();
       if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(runSoftFallback);
+        playPromise.catch(finishOnce);
       }
     }
 
     function speakText(text, lang = "en-US", opts = {}) {
       if (!soundEnabled || !text) return;
-      if (opts.cancelPrev !== false) {
-        stopAllSpeech();
+      const cancelPrev = opts.cancelPrev !== false;
+      if (cancelPrev) {
+        stopAllSpeech(true);
       }
+      const seq = speechSeq;
       const isBangla = (lang || "").toLowerCase().startsWith("bn") || /[\u0980-\u09FF]/.test(String(text));
 
       if (isBangla) {
-        playCloudTTS(String(text), "bn", opts.phonetic || "", () => {
-          if (!soundEnabled) {
-            if (opts.onDone) opts.onDone();
-            return;
+        // Use smooth cloud Bangla audio for natural pronunciation, falling back cleanly to a non-robotic voice
+        playCloudAudio(String(text), "bn", seq, () => {
+          if (seq !== speechSeq || !soundEnabled) return;
+          const usedNative = speakWithNativeTTS(String(text), "bn-BD", opts.rate || 0.88, seq, opts.onDone);
+          if (!usedNative && opts.phonetic) {
+            speakWithNativeTTS(opts.phonetic, "en-IN", 0.86, seq, opts.onDone);
+          } else if (!usedNative && opts.onDone) {
+            opts.onDone();
           }
-          const bnVoice = pickVoice("bn-BD");
-          if (bnVoice && "speechSynthesis" in window) {
-            try {
-              const utter = new SpeechSynthesisUtterance(String(text));
-              utter.voice = bnVoice;
-              utter.lang = bnVoice.lang || "bn-BD";
-              utter.rate = opts.rate || 0.70;
-              utter.pitch = 1.0;
-              utter.volume = 0.95;
-              if (opts.onDone) utter.onend = opts.onDone;
-              window.speechSynthesis.speak(utter);
-              return;
-            } catch (e) {}
-          }
-          if (opts.onDone) opts.onDone();
         });
         return;
       }
 
-      const voice = pickVoice(lang);
-      if (voice && warmHumanHint(voice) && "speechSynthesis" in window) {
-        try {
-          const utter = new SpeechSynthesisUtterance(String(text));
-          utter.lang = voice.lang || lang;
-          utter.voice = voice;
-          utter.rate = opts.rate || 0.74;
-          utter.pitch = 1.0;
-          utter.volume = 0.95;
-          if (opts.onDone) utter.onend = opts.onDone;
-          window.speechSynthesis.speak(utter);
-          return;
-        } catch (e) {}
+      const usedNative = speakWithNativeTTS(String(text), lang, opts.rate || 0.90, seq, opts.onDone);
+      if (!usedNative) {
+        playCloudAudio(String(text), "en", seq, opts.onDone);
       }
-      playCloudTTS(String(text), "en", "", opts.onDone);
     }
 
     function pronounceItem(item) {
       if (!soundEnabled || !item) return;
-      stopAllSpeech();
+      stopAllSpeech(true);
+      const seq = speechSeq;
       const hasBn = Boolean(item.speakBn) || /[\u0980-\u09FF]/.test(item.word || "");
       const hasEn = Boolean(item.speakEn) || /[A-Za-z]/.test(item.word || "");
 
       if (item.speakBn && item.speakEn) {
+        // Speak one clear phrase first, then gently follow with the second language if still active
         speakText(item.speakBn, "bn-BD", {
           cancelPrev: false,
-          rate: 0.70,
+          rate: 0.88,
           phonetic: item.speakPhonetic || item.speakEn,
           onDone: () => {
-            if (soundEnabled) {
+            if (seq === speechSeq && soundEnabled) {
               setTimeout(() => {
-                speakText(item.speakEn, "en-US", { cancelPrev: false, rate: 0.75 });
-              }, 220);
+                if (seq === speechSeq && soundEnabled) {
+                  speakText(item.speakEn, "en-US", { cancelPrev: false, rate: 0.90 });
+                }
+              }, 260);
             }
           }
         });
       } else if (item.speakBn) {
         speakText(item.speakBn, "bn-BD", {
           cancelPrev: false,
-          rate: 0.70,
+          rate: 0.88,
           phonetic: item.speakPhonetic || ""
         });
       } else if (item.speakEn) {
-        speakText(item.speakEn, "en-US", { cancelPrev: false, rate: 0.75 });
+        speakText(item.speakEn, "en-US", { cancelPrev: false, rate: 0.90 });
       } else if (hasBn) {
         const phrase = item.char && item.char !== item.word ? `${item.char}! ${item.char} তে ${item.word}` : item.word;
-        speakText(phrase, "bn-BD", { cancelPrev: false, rate: 0.70, phonetic: item.speakPhonetic || "" });
+        speakText(phrase, "bn-BD", { cancelPrev: false, rate: 0.88, phonetic: item.speakPhonetic || "" });
       } else if (hasEn) {
         const phrase = item.char && item.char !== item.word ? `${item.char} for ${item.word}` : item.word;
-        speakText(phrase, "en-US", { cancelPrev: false, rate: 0.75 });
+        speakText(phrase, "en-US", { cancelPrev: false, rate: 0.90 });
       }
     }
 
@@ -1730,35 +1798,140 @@
       announceTraceItem();
     };
 
-    // Quiz Engine
-    const quizPool = [
-      ...BN_VOWELS.map(x => ({ q: `"${x.word}" কোন বর্ণ দিয়ে শুরু?`, speak: x.word + " কোন বর্ণ দিয়ে শুরু?", ans: x.char, display: x.char, sub: x.word, lang: "bn-BD" })),
-      ...BN_CONSONANTS.slice(0, 12).map(x => ({ q: `"${x.word}" কোন বর্ণ দিয়ে শুরু?`, speak: x.word + " কোন বর্ণ দিয়ে শুরু?", ans: x.char, display: x.char, sub: x.word, lang: "bn-BD" })),
-      ...EN_ALPHA.map(x => ({ q: `Which letter is for "${x.word}"?`, speak: `Which letter is for ${x.word}?`, ans: x.char, display: x.char, sub: x.word, lang: "en-US" })),
-      ...BN_NUMS.map(x => ({ q: `"${x.word}" — সংখ্যাটি কত?`, speak: x.word + ", সংখ্যাটি কত?", ans: x.char, display: x.char, sub: x.word, lang: "bn-BD" })),
-      ...EN_NUMS.map(x => ({ q: `Count: "${x.word}" — Which number?`, speak: `Which number is ${x.word}?`, ans: x.char, display: x.char, sub: x.word, lang: "en-US" }))
+    // Expanded Multi-Mode Quiz Engine (Bangla Alphabets, English Alphabets, Photo Quiz, Number Quiz)
+    const bnAlphaQuizPool = [
+      ...BN_VOWELS.map(x => ({
+        cat: "bn_alpha",
+        badge: "বাংলা বর্ণমালা কুইজ",
+        hint: x.emoji,
+        q: `"${x.word}" কোন বাংলা বর্ণ দিয়ে শুরু?`,
+        speak: `${x.word} কোন বাংলা বর্ণ দিয়ে শুরু?`,
+        ans: x.char,
+        display: x.char,
+        sub: x.word,
+        lang: "bn-BD"
+      })),
+      ...BN_CONSONANTS.map(x => ({
+        cat: "bn_alpha",
+        badge: "বাংলা ব্যঞ্জনবর্ণ কুইজ",
+        hint: x.emoji,
+        q: `"${x.word}" কোন বর্ণ দিয়ে শুরু?`,
+        speak: `${x.word} কোন বর্ণ দিয়ে শুরু?`,
+        ans: x.char,
+        display: x.char,
+        sub: x.word,
+        lang: "bn-BD"
+      }))
     ];
 
+    const enAlphaQuizPool = EN_ALPHA.map(x => ({
+      cat: "en_alpha",
+      badge: "English Alphabet Quiz",
+      hint: x.emoji,
+      q: `Which English letter is for "${x.word}"?`,
+      speak: `Which letter is for ${x.word}?`,
+      ans: x.char,
+      display: x.char,
+      sub: x.word,
+      lang: "en-US"
+    }));
+
+    const photoQuizItems = [
+      ...BN_VOWELS,
+      ...BN_CONSONANTS.slice(0, 20),
+      ...EN_ALPHA,
+      ...SHAPES_LIST.filter(s => s.emoji)
+    ];
+
+    const photoQuizPool = photoQuizItems.map(x => ({
+      cat: "photo",
+      badge: "ছবি চিনে উত্তর দাও",
+      hint: x.emoji,
+      q: `এই ছবিটি কিসের? ("${x.char}" — ${x.word})`,
+      speak: `${x.word} — কোনটি সঠিক ছবি?`,
+      ans: `${x.emoji}__${x.word}`,
+      display: x.emoji,
+      sub: x.word,
+      lang: /[\u0980-\u09FF]/.test(x.word) ? "bn-BD" : "en-US"
+    }));
+
+    const numberQuizPool = [
+      ...BN_NUMS.map(x => ({
+        cat: "number",
+        badge: "বাংলা সংখ্যা কুইজ",
+        hint: x.emoji.repeat(Math.min(x.count, 5)),
+        q: `"${x.word}" — বাংলা সংখ্যাটি কত?`,
+        speak: `${x.word}, সংখ্যাটি কত?`,
+        ans: `bn_${x.char}`,
+        display: x.char,
+        sub: x.word,
+        lang: "bn-BD"
+      })),
+      ...EN_NUMS.map(x => ({
+        cat: "number",
+        badge: "Number Counting Quiz",
+        hint: x.emoji.repeat(Math.min(x.count, 5)),
+        q: `"${x.word}" — Which number is this?`,
+        speak: `Which number is ${x.word}?`,
+        ans: `en_${x.char}`,
+        display: x.char,
+        sub: x.word,
+        lang: "en-US"
+      }))
+    ];
+
+    const quizByCat = {
+      all: [...bnAlphaQuizPool, ...enAlphaQuizPool, ...photoQuizPool, ...numberQuizPool],
+      bn_alpha: bnAlphaQuizPool,
+      en_alpha: enAlphaQuizPool,
+      photo: photoQuizPool,
+      number: numberQuizPool
+    };
+
+    let activeQuizCat = "all";
     let currentQuiz = null;
     let quizLocked = false;
+    const quizSubBadge = document.getElementById("quizSubBadge");
+    const quizVisualHint = document.getElementById("quizVisualHint");
     const quizPrompt = document.getElementById("quizPrompt");
     const quizOptions = document.getElementById("quizOptions");
     const quizFeedback = document.getElementById("quizFeedback");
 
+    document.querySelectorAll("#quizCategoryBar .sub-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        activeQuizCat = pill.dataset.qcat || "all";
+        document.querySelectorAll("#quizCategoryBar .sub-pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        playChime("pop");
+        loadQuestion();
+      });
+    });
+
     function loadQuestion() {
       quizLocked = false;
-      const target = quizPool[Math.floor(Math.random() * quizPool.length)];
+      const pool = quizByCat[activeQuizCat] && quizByCat[activeQuizCat].length ? quizByCat[activeQuizCat] : quizByCat.all;
+      const target = pool[Math.floor(Math.random() * pool.length)];
       currentQuiz = target;
+
+      quizSubBadge.textContent = target.badge || "সঠিক কার্ডটি খুঁজে বের করো";
+      // For photo quiz, show a subtle magnifying cue instead of spoiling the exact answer emoji
+      quizVisualHint.textContent = target.cat === "photo" ? "🔍 🖼️" : (target.hint || "");
       quizPrompt.textContent = target.q;
       quizFeedback.className = "feedback-banner";
       quizFeedback.textContent = "সঠিক উত্তরের কার্ডে ট্যাপ করো!";
 
       const choices = [target];
-      while (choices.length < 4) {
-        const cand = quizPool[Math.floor(Math.random() * quizPool.length)];
-        if (!choices.some(c => c.ans === cand.ans)) {
+      let guard = 0;
+      while (choices.length < 4 && guard < 120) {
+        guard++;
+        const cand = pool[Math.floor(Math.random() * pool.length)];
+        if (!choices.some(c => c.ans === cand.ans || c.display === cand.display)) {
           choices.push(cand);
         }
+      }
+      while (choices.length < 4) {
+        const fallback = quizByCat.all[Math.floor(Math.random() * quizByCat.all.length)];
+        if (!choices.some(c => c.ans === fallback.ans)) choices.push(fallback);
       }
       choices.sort(() => Math.random() - 0.5);
 
@@ -1767,20 +1940,21 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "quiz-opt";
-        btn.innerHTML = `<span style="font-size:2.2rem; color:${PALETTE[i % PALETTE.length]};">${opt.display}</span><span style="font-size:0.85rem; color:#5C5F77;">${opt.sub}</span>`;
+        const isPhotoOpt = opt.cat === "photo";
+        const labelText = isPhotoOpt ? "ছবি দেখো" : opt.sub;
+        btn.innerHTML = `<span style="font-size:${isPhotoOpt ? "2.6rem" : "2.2rem"}; color:${PALETTE[i % PALETTE.length]};">${opt.display}</span><span style="font-size:0.85rem; color:#5C5F77;">${labelText}</span>`;
         btn.onclick = () => {
           if (quizLocked) return;
           getAudioCtx();
-          speakText(opt.sub, opt.lang, { cancelPrev: true, rate: 0.74 });
           if (opt.ans === target.ans) {
             quizLocked = true;
             btn.classList.add("correct");
             addStar(1);
             playChime("success");
             quizFeedback.className = "feedback-banner good";
-            quizFeedback.textContent = "সাবাশ! একদম সঠিক উত্তর! ⭐";
-            speakText(`${opt.sub}! সাবাশ! একদম সঠিক উত্তর`, "bn-BD");
-            setTimeout(loadQuestion, 2100);
+            quizFeedback.textContent = `সাবাশ! (${opt.sub}) — একদম সঠিক উত্তর! ⭐`;
+            speakText(`সাবাশ! ${opt.sub}, একদম সঠিক উত্তর`, "bn-BD");
+            setTimeout(loadQuestion, 2000);
           } else {
             btn.classList.add("wrong");
             playChime("retry");
