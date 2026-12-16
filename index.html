@@ -663,41 +663,78 @@
       to { transform: scaleX(0); }
     }
 
-    /* Bottom Navigation */
+    /* Bottom App Dock Navigation */
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
       z-index: 30;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-top: 2px solid rgba(34, 34, 59, 0.08);
-      padding: 6px calc(6px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left));
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(34, 34, 59, 0.08);
+      padding: 8px calc(8px + env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left));
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 3px;
-      box-shadow: 0 -6px 20px rgba(34, 34, 59, 0.08);
+      gap: 5px;
+      box-shadow: 0 -10px 28px rgba(34, 34, 59, 0.11);
     }
 
     .nav-btn {
-      background: transparent;
-      border: none;
-      border-radius: 14px;
-      padding: 6px 2px;
-      min-height: 48px;
+      position: relative;
+      background: #F6F7FB;
+      border: 1.5px solid rgba(34, 34, 59, 0.06);
+      border-bottom: 3px solid rgba(34, 34, 59, 0.11);
+      border-radius: 16px;
+      padding: 6px 2px 5px;
+      min-height: 52px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 2px;
+      gap: 3px;
       cursor: pointer;
-      color: var(--muted);
+      color: #555972;
       font-weight: 800;
-      font-size: 0.68rem;
-      line-height: 1.1;
-      transition: all 0.15s ease;
+      font-size: 0.67rem;
+      line-height: 1.08;
+      box-shadow: 0 2px 6px rgba(34, 34, 59, 0.05);
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .nav-btn:active {
+      transform: translateY(2px) scale(0.95);
+      border-bottom-width: 1px;
+    }
+
+    .nav-btn span:first-child {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      background: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      line-height: 1;
+      box-shadow: 0 2px 5px rgba(34, 34, 59, 0.08);
+      transition: transform 0.16s ease, background 0.15s ease;
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(180deg, #FFF3E8 0%, #FFE5D4 100%);
+      border-color: rgba(230, 72, 51, 0.35);
+      border-bottom: 3px solid #E64833;
+      color: #D93829;
+      transform: translateY(-4px);
+      box-shadow: 0 8px 16px rgba(230, 72, 51, 0.18);
+    }
+
+    .nav-btn.active span:first-child {
+      background: linear-gradient(135deg, #FF6B6B, #FF9F1C);
+      color: #FFFFFF;
+      transform: scale(1.06);
+      box-shadow: 0 4px 10px rgba(255, 107, 107, 0.32);
     }
 
     @media (max-width: 390px) {
@@ -707,19 +744,9 @@
       .sound-btn { padding: 7px 10px; font-size: 0.85rem; }
       .grid-container { grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 12px 10px 20px; }
       .tile { min-height: 112px; padding: 10px 6px; border-radius: 18px; }
-      .nav-btn { font-size: 0.62rem; }
-      .nav-btn span:first-child { font-size: 1.12rem; }
-    }
-
-    .nav-btn span:first-child {
-      font-size: 1.25rem;
-      line-height: 1.1;
-    }
-
-    .nav-btn.active {
-      background: #FFF0E5;
-      color: #E64833;
-      transform: translateY(-2px);
+      .bottom-nav { gap: 3px; padding: 7px 4px calc(9px + env(safe-area-inset-bottom)); }
+      .nav-btn { min-height: 48px; border-radius: 13px; font-size: 0.6rem; }
+      .nav-btn span:first-child { width: 24px; height: 24px; border-radius: 8px; font-size: 0.92rem; }
     }
   </style>
 </head>
@@ -1000,23 +1027,35 @@
     ];
 
     const COLORS_LIST = [
-      { char: "লাল", word: "Red (লাল)", hex: "#FF3B30", speakBn: "লাল রঙ! Red", speakEn: "Red" },
-      { char: "নীল", word: "Blue (নীল)", hex: "#007AFF", speakBn: "নীল রঙ! Blue", speakEn: "Blue" },
-      { char: "সবুজ", word: "Green (সবুজ)", hex: "#28CD41", speakBn: "সবুজ রঙ! Green", speakEn: "Green" },
-      { char: "হলুদ", word: "Yellow (হলুদ)", hex: "#FFCC00", speakBn: "হলুদ রঙ! Yellow", speakEn: "Yellow" },
-      { char: "কমলা", word: "Orange (কমলা)", hex: "#FF9500", speakBn: "কমলা রঙ! Orange", speakEn: "Orange" },
-      { char: "বেগুনি", word: "Purple (বেগুনি)", hex: "#AF52DE", speakBn: "বেগুনি রঙ! Purple", speakEn: "Purple" },
-      { char: "গোলাপি", word: "Pink (গোলাপি)", hex: "#FF2D55", speakBn: "গোলাপি রঙ! Pink", speakEn: "Pink" },
-      { char: "বাদামি", word: "Brown (বাদামি)", hex: "#A2845E", speakBn: "বাদামি রঙ! Brown", speakEn: "Brown" }
+      { char: "লাল", word: "Red (লাল)", hex: "#FF3B30", speakBn: "লাল রঙ, খুব সুন্দর লাল!", speakEn: "Red, bright red!", speakPhonetic: "Lal rong, khub shundor lal!" },
+      { char: "নীল", word: "Blue (নীল)", hex: "#007AFF", speakBn: "নীল রঙ, আকাশের মতো নীল!", speakEn: "Blue, like the sky!", speakPhonetic: "Neel rong, akasher moto neel!" },
+      { char: "সবুজ", word: "Green (সবুজ)", hex: "#28CD41", speakBn: "সবুজ রঙ, গাছের মতো সবুজ!", speakEn: "Green, like fresh leaves!", speakPhonetic: "Shobuj rong, gacher moto shobuj!" },
+      { char: "হলুদ", word: "Yellow (হলুদ)", hex: "#FFCC00", speakBn: "হলুদ রঙ, মিষ্টি হলুদ!", speakEn: "Yellow, sunny yellow!", speakPhonetic: "Holud rong, mishti holud!" },
+      { char: "কমলা", word: "Orange (কমলা)", hex: "#FF9500", speakBn: "কমলা রঙ, পাকা কমলার মতো!", speakEn: "Orange, sweet orange!", speakPhonetic: "Komla rong, paka komlar moto!" },
+      { char: "বেগুনি", word: "Purple (বেগুনি)", hex: "#AF52DE", speakBn: "বেগুনি রঙ, সুন্দর বেগুনি!", speakEn: "Purple, pretty purple!", speakPhonetic: "Beguni rong, shundor beguni!" },
+      { char: "গোলাপি", word: "Pink (গোলাপি)", hex: "#FF2D55", speakBn: "গোলাপি রঙ, নরম গোলাপি!", speakEn: "Pink, soft pink!", speakPhonetic: "Golapi rong, norom golapi!" },
+      { char: "বাদামি", word: "Brown (বাদামি)", hex: "#A2845E", speakBn: "বাদামি রঙ, চকলেটের মতো বাদামি!", speakEn: "Brown, warm brown!", speakPhonetic: "Badami rong, chocolate-er moto badami!" },
+      { char: "কালো", word: "Black (কালো)", hex: "#23272F", speakBn: "কালো রঙ, গভীর কালো!", speakEn: "Black, deep black!", speakPhonetic: "Kalo rong, gobhir kalo!" },
+      { char: "সাদা", word: "White (সাদা)", hex: "#F8FAFC", speakBn: "সাদা রঙ, মেঘের মতো সাদা!", speakEn: "White, fluffy white!", speakPhonetic: "Shada rong, megh-er moto shada!" },
+      { char: "আকাশী", word: "Sky Blue (আকাশী)", hex: "#38BDF8", speakBn: "আকাশী রঙ, পরিষ্কার আকাশী!", speakEn: "Sky blue, clear sky!", speakPhonetic: "Akashi rong, porishkar akashi!" },
+      { char: "সোনালি", word: "Gold (সোনালি)", hex: "#F59E0B", speakBn: "সোনালি রঙ, ঝকঝকে সোনালি!", speakEn: "Gold, shiny gold!", speakPhonetic: "Shonali rong, jhokjhoke shonali!" },
+      { char: "ধূসর", word: "Gray (ধূসর)", hex: "#8E8E93", speakBn: "ধূসর রঙ, শান্ত ধূসর!", speakEn: "Gray, gentle gray!", speakPhonetic: "Dhushhor rong, shanto dhushhor!" },
+      { char: "টিয়া", word: "Teal (টিয়া)", hex: "#14B8A6", speakBn: "টিয়া রঙ, পাখির মতো টিয়া!", speakEn: "Teal, bright teal!", speakPhonetic: "Tiya rong, pakhi-r moto tiya!" }
     ];
 
     const SHAPES_LIST = [
-      { char: "বৃত্ত", word: "Circle (বৃত্ত)", emoji: "🔴", speakBn: "বৃত্ত! Circle", speakEn: "Circle" },
-      { char: "ত্রিভুজ", word: "Triangle (ত্রিভুজ)", emoji: "🔺", speakBn: "ত্রিভুজ! Triangle", speakEn: "Triangle" },
-      { char: "বর্গ", word: "Square (বর্গ)", emoji: "🟦", speakBn: "বর্গ! Square", speakEn: "Square" },
-      { char: "তারা", word: "Star (তারা)", emoji: "⭐", speakBn: "তারা! Star", speakEn: "Star" },
-      { char: "হৃদয়", word: "Heart (হৃদয়)", emoji: "❤️", speakBn: "হৃদয়! Heart", speakEn: "Heart" },
-      { char: "হীরা", word: "Diamond (হীরা)", emoji: "💎", speakBn: "হীরা! Diamond", speakEn: "Diamond" }
+      { char: "বৃত্ত", word: "Circle (বৃত্ত)", emoji: "🔴", speakBn: "এটি একটি বৃত্ত, গোল গোল বৃত্ত!", speakEn: "Circle, round and smooth!", speakPhonetic: "Eti ekti britto, gol gol britto!" },
+      { char: "ত্রিভুজ", word: "Triangle (ত্রিভুজ)", emoji: "🔺", speakBn: "এটি একটি ত্রিভুজ, তিন কোণা ত্রিভুজ!", speakEn: "Triangle, three corners!", speakPhonetic: "Eti ekti tribhuj, tin kona tribhuj!" },
+      { char: "বর্গ", word: "Square (বর্গ)", emoji: "🟦", speakBn: "এটি একটি বর্গ, চার সমান দিক!", speakEn: "Square, four equal sides!", speakPhonetic: "Eti ekti borgo, char shoman dik!" },
+      { char: "তারা", word: "Star (তারা)", emoji: "⭐", speakBn: "এটি একটি তারা, আকাশের মিষ্টি তারা!", speakEn: "Star, twinkling star!", speakPhonetic: "Eti ekti tara, akasher mishti tara!" },
+      { char: "হৃদয়", word: "Heart (হৃদয়)", emoji: "❤️", speakBn: "এটি একটি হৃদয়, ভালোবাসার হৃদয়!", speakEn: "Heart, full of love!", speakPhonetic: "Eti ekti hridoy, bhalobashar hridoy!" },
+      { char: "হীরা", word: "Diamond (হীরা)", emoji: "💎", speakBn: "এটি একটি হীরা, ঝকঝকে হীরা!", speakEn: "Diamond, sparkling diamond!", speakPhonetic: "Eti ekti hira, jhokjhoke hira!" },
+      { char: "আয়ত", word: "Rectangle (আয়ত)", emoji: "▬", speakBn: "এটি একটি আয়ত, লম্বাটে আয়ত!", speakEn: "Rectangle, long and neat!", speakPhonetic: "Eti ekti ayoto, lombate ayoto!" },
+      { char: "ডিম্বাকার", word: "Oval (ডিম্বাকার)", emoji: "🥚", speakBn: "এটি ডিম্বাকার, ডিমের মতো আকার!", speakEn: "Oval, egg-shaped!", speakPhonetic: "Eti dimbakar, dimer moto akar!" },
+      { char: "চাঁদ", word: "Crescent (অর্ধচন্দ্র)", emoji: "🌙", speakBn: "এটি অর্ধচন্দ্র, বাঁকা চাঁদের মতো!", speakEn: "Crescent, like a curved moon!", speakPhonetic: "Eti ordhochondro, baka chander moto!" },
+      { char: "পঞ্চভুজ", word: "Pentagon (পঞ্চভুজ)", emoji: "⬠", speakBn: "এটি পঞ্চভুজ, পাঁচটি কোণা আছে!", speakEn: "Pentagon, five corners!", speakPhonetic: "Eti ponchobhuj, panchti kona ache!" },
+      { char: "ষড়ভুজ", word: "Hexagon (ষড়ভুজ)", emoji: "⬡", speakBn: "এটি ষড়ভুজ, ছয়টি কোণা আছে!", speakEn: "Hexagon, six corners!", speakPhonetic: "Eti shorobhuj, chhoyti kona ache!" },
+      { char: "তীর", word: "Arrow (তীর)", emoji: "➡️", speakBn: "এটি একটি তীর, সামনের দিকে যাচ্ছে!", speakEn: "Arrow, pointing forward!", speakPhonetic: "Eti ekti tir, shamner dike jacche!" }
     ];
 
     const TRACE_ITEMS = [
@@ -1128,18 +1167,29 @@
       if (!cachedVoices.length) refreshVoices();
       const target = (lang || "en-US").toLowerCase();
       const prefix = target.slice(0, 2);
+      const naturalHint = (v) => /natural|online|google|siri|aria|jenny|ava|samantha|libby|sonia|nisha|tanishaa|prabhat|bangla|bengali/i.test(v.name || "");
+
       if (prefix === "bn") {
+        const bnMatches = cachedVoices.filter(v =>
+          (v.lang && v.lang.toLowerCase().startsWith("bn")) ||
+          (v.name && /bangla|bengali/i.test(v.name))
+        );
         return (
-          cachedVoices.find(v => v.lang && v.lang.toLowerCase() === "bn-bd") ||
-          cachedVoices.find(v => v.lang && v.lang.toLowerCase() === "bn-in") ||
-          cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith("bn")) ||
-          cachedVoices.find(v => v.name && /bangla|bengali/i.test(v.name)) ||
+          bnMatches.find(v => naturalHint(v) && v.lang && v.lang.toLowerCase() === "bn-bd") ||
+          bnMatches.find(naturalHint) ||
+          bnMatches.find(v => v.lang && v.lang.toLowerCase() === "bn-bd") ||
+          bnMatches[0] ||
           null
         );
       }
+
+      const langMatches = cachedVoices.filter(v =>
+        (v.lang && v.lang.toLowerCase() === target) ||
+        (v.lang && v.lang.toLowerCase().startsWith(prefix))
+      );
       return (
-        cachedVoices.find(v => v.lang && v.lang.toLowerCase() === target) ||
-        cachedVoices.find(v => v.lang && v.lang.toLowerCase().startsWith(prefix)) ||
+        langMatches.find(naturalHint) ||
+        langMatches[0] ||
         null
       );
     }
@@ -1164,7 +1214,7 @@
           const inVoice = pickVoice("en-IN") || pickVoice("en-US");
           if (inVoice) u.voice = inVoice;
           u.rate = 0.70;
-          u.pitch = 1.1;
+          u.pitch = 1.03;
           if (onDone) u.onend = onDone;
           try { window.speechSynthesis.speak(u); } catch (e) {}
         } else if (onDone) {
@@ -1200,7 +1250,7 @@
             utter.voice = bnVoice;
             utter.lang = bnVoice.lang || "bn-BD";
             utter.rate = opts.rate || 0.70;
-            utter.pitch = opts.pitch || 1.1;
+            utter.pitch = opts.pitch || 1.03;
             utter.volume = 1.0;
             if (opts.onDone) utter.onend = opts.onDone;
             utter.onerror = () => playCloudBanglaTTS(String(text), opts.phonetic || "", opts.onDone);
@@ -1218,7 +1268,7 @@
         const utter = new SpeechSynthesisUtterance(String(text));
         utter.lang = lang;
         utter.rate = opts.rate || 0.74;
-        utter.pitch = opts.pitch || 1.12;
+        utter.pitch = opts.pitch || 1.04;
         utter.volume = 1.0;
         const voice = pickVoice(lang);
         if (voice) utter.voice = voice;
@@ -1241,7 +1291,7 @@
           onDone: () => {
             if (soundEnabled) {
               setTimeout(() => {
-                speakText(item.speakEn, "en-US", { cancelPrev: false, rate: 0.9 });
+                speakText(item.speakEn, "en-US", { cancelPrev: false, rate: 0.75 });
               }, 220);
             }
           }
@@ -1253,13 +1303,13 @@
           phonetic: item.speakPhonetic || ""
         });
       } else if (item.speakEn) {
-        speakText(item.speakEn, "en-US", { cancelPrev: false, rate: 0.9 });
+        speakText(item.speakEn, "en-US", { cancelPrev: false, rate: 0.75 });
       } else if (hasBn) {
         const phrase = item.char && item.char !== item.word ? `${item.char}! ${item.char} তে ${item.word}` : item.word;
         speakText(phrase, "bn-BD", { cancelPrev: false, rate: 0.70, phonetic: item.speakPhonetic || "" });
       } else if (hasEn) {
         const phrase = item.char && item.char !== item.word ? `${item.char} for ${item.word}` : item.word;
-        speakText(phrase, "en-US", { cancelPrev: false, rate: 0.9 });
+        speakText(phrase, "en-US", { cancelPrev: false, rate: 0.75 });
       }
     }
 

@@ -1,0 +1,37 @@
+{
+  "id": "./index.html",
+  "name": "মজায় মজায় শিখি — Kids Learn",
+  "short_name": "মজায় শিখি",
+  "description": "২৪ মাস থেকে ৬ বছরের শিশুদের বাংলা ও ইংরেজি বর্ণমালা, সংখ্যা, রঙ, আকার ও হাত ঘুরিয়ে লেখার অফলাইন অ্যাপ",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFF9EC",
+  "theme_color": "#FF6B6B",
+  "lang": "bn",
+  "categories": [
+    "education",
+    "kids"
+  ],
+  "icons": [
+    {
+      "src": "./icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
