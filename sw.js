@@ -1,5 +1,5 @@
 const CACHE_PREFIX = "kids-learn-pwa-";
-const CACHE_NAME = CACHE_PREFIX + "2026-12-16-v13";
+const CACHE_NAME = CACHE_PREFIX + "2026-12-28-v14";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",

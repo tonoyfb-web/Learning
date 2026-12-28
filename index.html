@@ -748,6 +748,383 @@
       .nav-btn { min-height: 48px; border-radius: 13px; font-size: 0.6rem; }
       .nav-btn span:first-child { width: 24px; height: 24px; border-radius: 8px; font-size: 0.92rem; }
     }
+  
+    /* Scrollable Bottom App Dock for All 15 Sections */
+    .bottom-nav {
+      display: flex !important;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+      gap: 6px;
+      padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
+    }
+    .bottom-nav::-webkit-scrollbar { display: none; }
+    .bottom-nav .nav-btn {
+      flex: 0 0 auto;
+      min-width: 68px;
+      padding: 6px 8px 5px;
+    }
+
+    /* Generic Section Wrapper for New Interactive Modules */
+    .module-section {
+      padding: 14px 16px 32px;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+    }
+    .module-section.active {
+      display: flex;
+    }
+
+    .module-card {
+      width: 100%;
+      max-width: 720px;
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 2px solid rgba(34, 34, 59, 0.06);
+    }
+
+    .module-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .module-title-row h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 900;
+      color: var(--ink);
+    }
+
+    /* Math Section */
+    .math-visual-box {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: #FFF9EC;
+      border-radius: 20px;
+      padding: 16px;
+      margin: 10px 0;
+      border: 2px dashed rgba(255, 159, 28, 0.45);
+    }
+    .math-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+      align-items: center;
+      background: #fff;
+      padding: 10px 14px;
+      border-radius: 16px;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06);
+      min-width: 96px;
+      min-height: 68px;
+      font-size: 1.75rem;
+    }
+    .math-op-badge {
+      font-size: 2rem;
+      font-weight: 900;
+      color: #FF6B6B;
+      background: #FFE5E5;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Islamic Section */
+    .arabic-char {
+      font-family: "Amiri", "Scheherazade New", "Noto Naskh Arabic", serif;
+      font-size: clamp(2.2rem, 6vw, 3rem);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+    .dua-card {
+      background: linear-gradient(135deg, #F0FDF4, #ECFDF5);
+      border: 2px solid #86EFAC;
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .dua-arabic {
+      font-family: "Amiri", "Scheherazade New", "Noto Naskh Arabic", serif;
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: #065F46;
+      line-height: 1.6;
+      margin: 8px 0;
+      direction: rtl;
+    }
+    .namaz-step-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 12px;
+      width: 100%;
+      max-width: 720px;
+    }
+    .namaz-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border-top: 5px solid #10B981;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    /* Fun Games */
+    .game-board-grid {
+      display: grid;
+      gap: 10px;
+      width: 100%;
+      max-width: 460px;
+      margin: 10px auto;
+    }
+    .puzzle-tile {
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      border: none;
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 5px 0 rgba(0,0,0,0.16);
+      transition: transform 0.14s ease;
+    }
+    .puzzle-tile.empty {
+      background: #EEF1F8 !important;
+      box-shadow: inset 0 3px 8px rgba(0,0,0,0.08);
+      cursor: default;
+    }
+    .mem-card {
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      border: 3px solid #FFD166;
+      background: linear-gradient(135deg, #FF9F1C, #FF6B6B);
+      color: #fff;
+      font-size: 2.1rem;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 5px 12px rgba(0,0,0,0.12);
+    }
+    .mem-card.flipped, .mem-card.matched {
+      background: #FFFFFF;
+      border-color: #2EC4B6;
+      color: var(--ink);
+    }
+    .mem-card.matched {
+      background: #D4F8E2;
+      border-color: #2ECC71;
+    }
+    .match-cols {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      width: 100%;
+      max-width: 540px;
+      margin: 10px auto;
+    }
+    .match-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .match-item-btn {
+      background: #fff;
+      border: 3px solid rgba(34,34,59,0.12);
+      border-radius: 18px;
+      padding: 14px 10px;
+      font-size: 1.25rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.06);
+    }
+    .match-item-btn.selected {
+      border-color: #3A86FF;
+      background: #EBF3FF;
+    }
+    .match-item-btn.done {
+      border-color: #2ECC71;
+      background: #D4F8E2;
+      opacity: 0.78;
+      cursor: default;
+    }
+    .dnd-baskets {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      width: 100%;
+      max-width: 540px;
+      margin: 10px auto;
+    }
+    .dnd-basket {
+      background: #FFF9EC;
+      border: 3px dashed #4ECDC4;
+      border-radius: 22px;
+      padding: 18px 12px;
+      text-align: center;
+      min-height: 125px;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .dnd-basket.dragover {
+      background: #D4F8E2;
+      transform: scale(1.03);
+    }
+    .dnd-draggable {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border: 3px solid #FF6B6B;
+      border-radius: 22px;
+      padding: 14px 24px;
+      font-size: 3rem;
+      cursor: grab;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+      margin: 8px auto;
+    }
+
+    /* Art & Colouring Book */
+    .art-canvas-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 440px;
+      aspect-ratio: 1 / 1;
+      background: #FFFFFF;
+      border-radius: 26px;
+      border: 4px solid #FFD166;
+      box-shadow: 0 12px 28px rgba(34,34,59,0.14);
+      overflow: hidden;
+      touch-action: none;
+    }
+    .art-canvas-wrap canvas, .art-canvas-wrap svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+    .colour-book-svg {
+      background: #FFFFFF;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .colour-book-svg [data-part] {
+      transition: fill 0.18s ease;
+    }
+
+    /* Rewards & Certificate */
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 12px;
+      width: 100%;
+    }
+    .badge-card {
+      background: #F8FAFC;
+      border: 2px solid #E2E8F0;
+      border-radius: 20px;
+      padding: 14px 10px;
+      text-align: center;
+      opacity: 0.58;
+    }
+    .badge-card.unlocked {
+      background: linear-gradient(145deg, #FFFBEB, #FEF3C7);
+      border-color: #F59E0B;
+      opacity: 1;
+      box-shadow: 0 6px 16px rgba(245,158,11,0.18);
+    }
+    .cert-frame {
+      background: linear-gradient(135deg, #FFFDF7, #FFF4D6);
+      border: 8px double #F59E0B;
+      border-radius: 24px;
+      padding: 24px 18px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+    }
+
+    /* Parent Panel */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .stat-box {
+      background: #F8FAFC;
+      border-radius: 18px;
+      padding: 14px;
+      text-align: center;
+      border: 2px solid rgba(34,34,59,0.07);
+    }
+    .prog-track {
+      width: 100%;
+      height: 12px;
+      background: #E2E8F0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #2EC4B6;
+    }
+
+    /* Stories & Rhymes */
+    .story-stage {
+      background: linear-gradient(135deg, #FFF9EC, #F0F9FF);
+      border: 3px solid #BAE6FD;
+      border-radius: 24px;
+      padding: 20px;
+      text-align: center;
+    }
+    .story-scene-art {
+      font-size: 4.2rem;
+      line-height: 1.2;
+      margin: 8px 0;
+    }
+    .rhyme-box {
+      background: #FFFBEB;
+      border-left: 6px solid #FF9F1C;
+      border-radius: 18px;
+      padding: 16px 18px;
+      margin-bottom: 12px;
+      line-height: 1.75;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+
+    /* Leaderboard */
+    .lb-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: #F8FAFC;
+      margin-bottom: 8px;
+      font-weight: 800;
+    }
+    .lb-row.me {
+      background: #FFF3D1;
+      border: 2px solid #FFD166;
+    }
+
   </style>
 </head>
 <body>
@@ -873,6 +1250,209 @@
     </section>
   </div>
 
+
+    <!-- 1. গণিত শেখা (Math Learning) -->
+    <section id="mathView" class="module-section" aria-label="গণিত শেখা">
+      <div class="subbar" id="mathSubbar" style="padding:0;">
+        <button type="button" class="sub-pill active" data-mmode="add">➕ যোগ শেখা</button>
+        <button type="button" class="sub-pill" data-mmode="sub">➖ বিয়োগ শেখা</button>
+        <button type="button" class="sub-pill" data-mmode="compare">⚖️ বড়-ছোট চেনা</button>
+        <button type="button" class="sub-pill" data-mmode="count">🍎 ছবি গুনে উত্তর</button>
+      </div>
+      <div class="module-card" style="text-align:center;">
+        <div id="mathBadge" style="font-size:0.9rem; font-weight:800; color:#5C5F77;">ছবি গুনে যোগ করো</div>
+        <div id="mathVisualBox" class="math-visual-box"></div>
+        <div id="mathPrompt" class="quiz-prompt-box">২ + ১ = কত?</div>
+        <button id="mathSpeakBtn" class="quiz-listen-btn" type="button">🔈 আবার শোনো</button>
+      </div>
+      <div id="mathOptions" class="quiz-options"></div>
+      <div id="mathFeedback" class="feedback-banner">সঠিক উত্তরে ট্যাপ করো!</div>
+    </section>
+
+    <!-- 2. ইসলামিক শিক্ষা (Islamic Learning) -->
+    <section id="islamicView" class="module-section" aria-label="ইসলামিক শিক্ষা">
+      <div class="subbar" id="islamicSubbar" style="padding:0;">
+        <button type="button" class="sub-pill active" data-imode="ar_alpha">🕌 আরবি বর্ণমালা</button>
+        <button type="button" class="sub-pill" data-imode="ar_num">🔢 আরবি সংখ্যা</button>
+        <button type="button" class="sub-pill" data-imode="dua">🤲 ছোট ছোট দোয়া</button>
+        <button type="button" class="sub-pill" data-imode="namaz">🧎 নামাজ শেখা</button>
+      </div>
+      <div id="islamicGrid" class="grid-container" style="width:100%; padding:4px 0;"></div>
+      <div id="islamicListContainer" style="width:100%; max-width:720px; display:none;"></div>
+    </section>
+
+    <!-- 3. মজার গেম (Fun Games) -->
+    <section id="gamesView" class="module-section" aria-label="মজার গেম">
+      <div class="subbar" id="gamesSubbar" style="padding:0;">
+        <button type="button" class="sub-pill active" data-gmode="puzzle">🧩 Puzzle Game</button>
+        <button type="button" class="sub-pill" data-gmode="memory">🃏 Memory Card</button>
+        <button type="button" class="sub-pill" data-gmode="matching">🔗 Matching Game</button>
+        <button type="button" class="sub-pill" data-gmode="dragdrop">🧺 Drag &amp; Drop</button>
+      </div>
+      <div class="module-card" id="gameStageCard" style="text-align:center;"></div>
+      <div id="gameFeedback" class="feedback-banner">খেলতে শুরু করো এবং তারা জিতো!</div>
+    </section>
+
+    <!-- 4. ছবি আঁকা (Art & Colouring) -->
+    <section id="artView" class="module-section" aria-label="ছবি আঁকা">
+      <div class="subbar" id="artSubbar" style="padding:0;">
+        <button type="button" class="sub-pill active" data-amode="board">🖌️ Drawing Board</button>
+        <button type="button" class="sub-pill" data-amode="book">🎨 Colouring Book</button>
+      </div>
+
+      <!-- Free Drawing Board -->
+      <div id="drawingBoardPane" style="display:flex; flex-direction:column; align-items:center; gap:12px; width:100%;">
+        <div class="art-canvas-wrap">
+          <canvas id="freeArtCanvas" width="440" height="440"></canvas>
+        </div>
+        <div class="palette-row" id="artPaletteRow"></div>
+        <div class="subbar" style="padding:0;">
+          <button type="button" class="sub-pill active" data-brush="10">✏️ চিকন তুলি</button>
+          <button type="button" class="sub-pill" data-brush="20">🖌️ মাঝারি তুলি</button>
+          <button type="button" class="sub-pill" data-brush="34">🖍️ মোটা তুলি</button>
+          <button type="button" class="sub-pill" data-brush="eraser">🧼 ইরেজার</button>
+        </div>
+        <div class="tracing-actions">
+          <button id="clearArtBtn" class="action-btn btn-clear" type="button">🗑️ নতুন ক্যানভাস</button>
+          <button id="saveArtBtn" class="action-btn btn-check" type="button">💾 ছবি সেভ করো (+১ ⭐)</button>
+        </div>
+      </div>
+
+      <!-- Colouring Book -->
+      <div id="colouringBookPane" style="display:none; flex-direction:column; align-items:center; gap:12px; width:100%;">
+        <div class="subbar" id="colourPageSelector" style="padding:0;">
+          <button type="button" class="sub-pill active" data-cpage="butterfly">🦋 প্রজাপতি</button>
+          <button type="button" class="sub-pill" data-cpage="house">🏠 সুন্দর ঘর</button>
+          <button type="button" class="sub-pill" data-cpage="flower">🌸 সূর্যমুখী ফুল</button>
+          <button type="button" class="sub-pill" data-cpage="fish">🐟 রঙিন মাছ</button>
+        </div>
+        <div style="font-size:0.92rem; font-weight:800; color:#5C5F77;">নিচ থেকে পছন্দমতো রঙ বেছে ছবির অংশে ট্যাপ করো!</div>
+        <div class="art-canvas-wrap" id="colourSvgHost"></div>
+        <div class="palette-row" id="bookPaletteRow"></div>
+        <div class="tracing-actions">
+          <button id="resetBookBtn" class="action-btn btn-clear" type="button">🔄 রঙ মুছো</button>
+          <button id="finishBookBtn" class="action-btn btn-check" type="button">🌟 রঙ শেষ করেছি (+২ ⭐)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. পুরস্কার ব্যবস্থা (Rewards & Certificate) -->
+    <section id="rewardsView" class="module-section" aria-label="পুরস্কার ব্যবস্থা">
+      <div class="module-card" style="text-align:center;">
+        <div class="module-title-row" style="justify-content:center;">
+          <h2>🎁 দৈনিক পুরস্কার ও তারা সংগ্রহ</h2>
+        </div>
+        <p style="margin:6px 0 12px; font-weight:700; color:#5C5F77;">মোট সংগৃহীত তারা: <strong style="color:#D97706; font-size:1.3rem;">⭐ <span id="rewardStarMirror">0</span></strong> • টানা শেখা: <strong><span id="streakDaysText">1</span> দিন</strong></p>
+        <button id="claimDailyBtn" class="action-btn btn-check" type="button">🎁 আজকের ফ্রি পুরস্কার নাও (+৫ ⭐)</button>
+        <div id="dailyRewardMsg" style="margin-top:8px; font-size:0.9rem; font-weight:700; color:#059669;"></div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-title-row">
+          <h2>🏅 অর্জিত ব্যাজ (Badges)</h2>
+        </div>
+        <div id="badgeGrid" class="badge-grid"></div>
+      </div>
+
+      <div class="module-card">
+        <div class="module-title-row">
+          <h2>📜 সোনামণির সার্টিফিকেট</h2>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px;">
+          <input id="childNameInput" type="text" placeholder="শিশুর নাম লিখুন (যেমন: আয়ান / সারা)" style="flex:1; min-width:200px; padding:10px 14px; border-radius:14px; border:2px solid #CBD5E1; font-size:1rem; font-weight:700;" />
+          <button id="updateCertBtn" class="action-btn" style="background:#3A86FF;" type="button">নাম বসান</button>
+        </div>
+        <div class="cert-frame" id="certFrame">
+          <div style="font-size:2.4rem;">🏆🌟🏆</div>
+          <div style="font-size:1.45rem; font-weight:900; color:#B45309; margin:4px 0;">মজায় মজায় শিখি — কৃতিত্ব সনদ</div>
+          <div style="font-size:0.95rem; font-weight:700; color:#5C5F77;">এই সনদ প্রদান করা হচ্ছে সোনামণি</div>
+          <div id="certChildName" style="font-size:1.75rem; font-weight:900; color:#1E293B; margin:8px 0; border-bottom:2px dashed #F59E0B; display:inline-block; padding:0 18px;">আমাদের সোনামণি</div>
+          <div style="font-size:0.95rem; font-weight:700; color:#334155; margin-top:6px;">আনন্দের সাথে বর্ণমালা, সংখ্যা, গণিত, ইসলামিক শিক্ষা ও ছবি আঁকা অনুশীলন এবং <strong>⭐ <span id="certStarsText">0</span></strong> তারা অর্জনের জন্য!</div>
+          <div id="certDateText" style="font-size:0.82rem; font-weight:700; color:#64748B; margin-top:10px;"></div>
+        </div>
+        <div style="text-align:center; margin-top:12px;">
+          <button id="downloadCertBtn" class="action-btn btn-check" type="button">📥 সার্টিফিকেট ডাউনলোড করুন</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. অভিভাবক প্যানেল (Parent Panel) -->
+    <section id="parentView" class="module-section" aria-label="অভিভাবক প্যানেল">
+      <div class="module-card">
+        <div class="module-title-row">
+          <h2>👨‍👩‍👧 অভিভাবক প্যানেল ও শেখার রিপোর্ট</h2>
+          <span id="activeAgeTag" style="background:#E0F2FE; color:#0369A1; padding:5px 12px; border-radius:999px; font-weight:800; font-size:0.85rem;">বয়স: ৩–৪ বছর</span>
+        </div>
+
+        <div style="margin-bottom:12px;">
+          <div style="font-weight:800; font-size:0.95rem; margin-bottom:6px;">🎂 শিশুর বয়স অনুযায়ী লেসন নির্বাচন করুন:</div>
+          <div class="subbar" id="ageGroupBar" style="justify-content:flex-start; padding:0;">
+            <button type="button" class="sub-pill" data-age="2-3">👶 ২–৩ বছর (সহজ ছবি ও শব্দ)</button>
+            <button type="button" class="sub-pill active" data-age="3-4">🧒 ৩–৪ বছর (বর্ণ ও গণনা)</button>
+            <button type="button" class="sub-pill" data-age="5-6">🎒 ৫–৬ বছর (যোগ-বিয়োগ ও কুইজ)</button>
+          </div>
+          <div id="ageLessonPlanBox" style="background:#F0FDF4; border:2px solid #86EFAC; border-radius:16px; padding:12px 14px; margin-top:10px; font-weight:700; font-size:0.92rem; color:#14532D;"></div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-box">
+            <div style="font-size:0.85rem; font-weight:700; color:#5C5F77;">⏱️ আজ পড়েছে</div>
+            <div id="todayStudyTime" style="font-size:1.35rem; font-weight:900; color:#0284C7;">০ মিনিট</div>
+          </div>
+          <div class="stat-box">
+            <div style="font-size:0.85rem; font-weight:700; color:#5C5F77;">📅 মোট শেখার সময়</div>
+            <div id="totalStudyTime" style="font-size:1.35rem; font-weight:900; color:#7C3AED;">০ মিনিট</div>
+          </div>
+          <div class="stat-box">
+            <div style="font-size:0.85rem; font-weight:700; color:#5C5F77;">⚠️ যে বিষয়ে দুর্বল</div>
+            <div id="weakSubjectText" style="font-size:1.05rem; font-weight:900; color:#DC2626;">পর্যাপ্ত অনুশীলন প্রয়োজন</div>
+          </div>
+        </div>
+
+        <div style="margin-top:14px;">
+          <div style="font-weight:900; font-size:1rem; margin-bottom:8px;">📊 বিষয়ভিত্তিক দক্ষতা রিপোর্ট</div>
+          <div id="subjectReportList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. গল্প ও ছড়া (Stories & Rhymes) -->
+    <section id="storiesView" class="module-section" aria-label="গল্প ও ছড়া">
+      <div class="subbar" id="storiesSubbar" style="padding:0;">
+        <button type="button" class="sub-pill active" data-smode="bn_rhyme">🇧🇩 বাংলা ছড়া</button>
+        <button type="button" class="sub-pill" data-smode="en_rhyme">🇬🇧 ইংরেজি ছড়া</button>
+        <button type="button" class="sub-pill" data-smode="picture_story">📖 ছবিসহ অডিও গল্প</button>
+      </div>
+      <div id="storiesContentHost" style="width:100%; max-width:720px;"></div>
+    </section>
+
+    <!-- 8. দৈনিক চ্যালেঞ্জ ও লিডারবোর্ড (Daily Challenge) -->
+    <section id="challengeView" class="module-section" aria-label="দৈনিক চ্যালেঞ্জ">
+      <div class="module-card" style="text-align:center;">
+        <div class="module-title-row" style="justify-content:center;">
+          <h2>🔥 আজকের দৈনিক চ্যালেঞ্জ</h2>
+        </div>
+        <div style="display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-bottom:10px;">
+          <span class="star-pill">🎯 স্কোর: <strong id="dcScoreText">0</strong>/5</span>
+          <span class="star-pill" style="background:#E0E7FF; border-color:#818CF8; color:#3730A3;">🚀 লেভেল: <strong id="dcLevelText">১</strong></span>
+        </div>
+        <div id="dcQuestionBox">
+          <div id="dcVisual" style="font-size:3rem; margin:6px 0;">🌟</div>
+          <div id="dcPrompt" class="quiz-prompt-box">প্রশ্ন লোড হচ্ছে...</div>
+          <button id="dcSpeakBtn" class="quiz-listen-btn" type="button">🔈 প্রশ্ন শোনো</button>
+        </div>
+      </div>
+      <div id="dcOptions" class="quiz-options"></div>
+      <div id="dcFeedback" class="feedback-banner">আজকের ৫টি নতুন প্রশ্নের উত্তর দিয়ে বোনাস তারা জিতো!</div>
+
+      <div class="module-card">
+        <div class="module-title-row">
+          <h2>🏆 সোনামণি লিডারবোর্ড (Leaderboard)</h2>
+        </div>
+        <div id="leaderboardList"></div>
+      </div>
+    </section>
+
   <!-- 3-Second Spotlight Modal -->
   <div id="spotlightOverlay" class="spotlight-overlay" role="dialog" aria-modal="true">
     <div id="spotlightCard" class="spotlight-card">
@@ -888,67 +1468,64 @@
   <!-- Bottom Navigation -->
   <nav class="bottom-nav" aria-label="মূল মেনু">
     <button class="nav-btn active" data-tab="bn_alpha" type="button">
-      <span aria-hidden="true">
-        <svg viewBox="0 0 28 28" width="20" height="20">
-          <rect x="2" y="2" width="24" height="24" rx="7" fill="#FF6B6B"/>
-          <text x="14" y="18" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="900">অআ</text>
-        </svg>
-      </span>
+      <span>🔤</span>
       <span>বাংলা</span>
     </button>
     <button class="nav-btn" data-tab="en_alpha" type="button">
-      <span aria-hidden="true">
-        <svg viewBox="0 0 28 28" width="20" height="20">
-          <rect x="2" y="2" width="24" height="24" rx="7" fill="#3A86FF"/>
-          <text x="14" y="17.5" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="900">ABC</text>
-        </svg>
-      </span>
+      <span>🅰️</span>
       <span>ইংরেজি</span>
     </button>
     <button class="nav-btn" data-tab="bn_num" type="button">
-      <span aria-hidden="true">
-        <svg viewBox="0 0 28 28" width="20" height="20">
-          <rect x="2" y="2" width="24" height="24" rx="7" fill="#2EC4B6"/>
-          <text x="14" y="18" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="900">১২</text>
-        </svg>
-      </span>
+      <span>১২</span>
       <span>বাংলা সংখ্যা</span>
     </button>
     <button class="nav-btn" data-tab="en_num" type="button">
-      <span aria-hidden="true">
-        <svg viewBox="0 0 28 28" width="20" height="20">
-          <rect x="2" y="2" width="24" height="24" rx="7" fill="#FF9F1C"/>
-          <text x="14" y="17.5" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="900">12</text>
-        </svg>
-      </span>
+      <span>🔢</span>
       <span>সংখ্যা</span>
     </button>
+    <button class="nav-btn" data-tab="math" type="button">
+      <span>➕</span>
+      <span>গণিত</span>
+    </button>
+    <button class="nav-btn" data-tab="islamic" type="button">
+      <span>🕌</span>
+      <span>ইসলামিক</span>
+    </button>
     <button class="nav-btn" data-tab="colors_shapes" type="button">
-      <span aria-hidden="true">
-        <svg viewBox="0 0 28 28" width="20" height="20">
-          <circle cx="10" cy="11" r="6" fill="#FF5E7E"/>
-          <circle cx="18" cy="11" r="6" fill="#FFBE0B"/>
-          <polygon points="14,9 21,21 7,21" fill="#3A86FF"/>
-        </svg>
-      </span>
+      <span>🔺</span>
       <span>রঙ ও আকার</span>
     </button>
     <button class="nav-btn" data-tab="tracing" type="button">
-      <span aria-hidden="true">
-        <svg viewBox="0 0 28 28" width="20" height="20">
-          <path d="M6 21 L18.5 8.5 L21.5 11.5 L9 24 L5 25 Z" fill="#8338EC"/>
-          <line x1="6" y1="24" x2="23" y2="24" stroke="#2ECC71" stroke-width="2.2" stroke-dasharray="3 2" stroke-linecap="round"/>
-        </svg>
-      </span>
+      <span>✍️</span>
       <span>লেখা</span>
     </button>
+    <button class="nav-btn" data-tab="art" type="button">
+      <span>🎨</span>
+      <span>ছবি আঁকা</span>
+    </button>
+    <button class="nav-btn" data-tab="games" type="button">
+      <span>🧩</span>
+      <span>মজার গেম</span>
+    </button>
+    <button class="nav-btn" data-tab="stories" type="button">
+      <span>📖</span>
+      <span>গল্প ও ছড়া</span>
+    </button>
     <button class="nav-btn" data-tab="quiz" type="button">
-      <span aria-hidden="true">
-        <svg viewBox="0 0 28 28" width="20" height="20">
-          <polygon points="14,3 17.3,9.8 24.8,10.9 19.4,16.1 20.7,23.6 14,20 7.3,23.6 8.6,16.1 3.2,10.9 10.7,9.8" fill="#FFB703"/>
-        </svg>
-      </span>
+      <span>❓</span>
       <span>কুইজ</span>
+    </button>
+    <button class="nav-btn" data-tab="challenge" type="button">
+      <span>🔥</span>
+      <span>চ্যালেঞ্জ</span>
+    </button>
+    <button class="nav-btn" data-tab="rewards" type="button">
+      <span>🏆</span>
+      <span>পুরস্কার</span>
+    </button>
+    <button class="nav-btn" data-tab="parent" type="button">
+      <span>👨‍👩‍👧</span>
+      <span>অভিভাবক</span>
     </button>
   </nav>
 
@@ -2177,6 +2754,10 @@
             quizLocked = true;
             btn.classList.add("correct");
             addStar(1);
+            if (typeof recordSubjectResult === "function") {
+              const mapCat = { bn_alpha: "bn_alpha", en_alpha: "en_alpha", bn_num: "numbers", en_num: "numbers" };
+              recordSubjectResult(mapCat[target.cat] || "bn_alpha", true);
+            }
             playChime("success");
             quizFeedback.className = "feedback-banner good";
             quizFeedback.textContent = `সাবাশ! (${opt.sub}) — একদম সঠিক উত্তর! ⭐`;
@@ -2184,6 +2765,10 @@
             setTimeout(loadQuestion, 2000);
           } else {
             btn.classList.add("wrong");
+            if (typeof recordSubjectResult === "function") {
+              const mapCat = { bn_alpha: "bn_alpha", en_alpha: "en_alpha", bn_num: "numbers", en_num: "numbers" };
+              recordSubjectResult(mapCat[target.cat] || "bn_alpha", false);
+            }
             playChime("retry");
             quizFeedback.className = "feedback-banner retry";
             quizFeedback.textContent = "আরেকবার চেষ্টা করো!";
@@ -2200,7 +2785,1207 @@
       if (currentQuiz) speakText(currentQuiz.speak, currentQuiz.lang);
     };
 
-    // Navigation Tabs
+
+    // =========================================================================
+    // LEARNING ANALYTICS, STUDY TIMER & PARENT REPORT TRACKER
+    // =========================================================================
+    const STORAGE_STATS_KEY = "kids_learn_parent_stats_v1";
+    const todayIso = new Date().toISOString().slice(0, 10);
+
+    function loadParentStats() {
+      const def = {
+        ageGroup: "3-4",
+        childName: "আমাদের সোনামণি",
+        totalSeconds: 0,
+        todayDate: todayIso,
+        todaySeconds: 0,
+        dailyClaimDate: "",
+        streakDays: 1,
+        dailyChallengeDate: "",
+        dailyChallengeScore: 0,
+        dailyChallengeIndex: 0,
+        subjects: {
+          bn_alpha: { label: "বাংলা বর্ণমালা", right: 0, wrong: 0 },
+          en_alpha: { label: "ইংরেজি বর্ণমালা", right: 0, wrong: 0 },
+          numbers: { label: "সংখ্যা গণনা", right: 0, wrong: 0 },
+          math: { label: "গণিত (যোগ-বিয়োগ)", right: 0, wrong: 0 },
+          islamic: { label: "ইসলামিক শিক্ষা", right: 0, wrong: 0 },
+          art_games: { label: "ছবি আঁকা ও গেম", right: 0, wrong: 0 }
+        }
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_STATS_KEY) || "null");
+        if (!saved) return def;
+        const merged = { ...def, ...saved, subjects: { ...def.subjects, ...(saved.subjects || {}) } };
+        if (merged.todayDate !== todayIso) {
+          merged.todayDate = todayIso;
+          merged.todaySeconds = 0;
+        }
+        return merged;
+      } catch (e) {
+        return def;
+      }
+    }
+
+    let parentStats = loadParentStats();
+    function saveParentStats() {
+      try { localStorage.setItem(STORAGE_STATS_KEY, JSON.stringify(parentStats)); } catch (e) {}
+    }
+
+    function recordSubjectResult(subjKey, isRight) {
+      const s = parentStats.subjects[subjKey];
+      if (!s) return;
+      if (isRight) s.right += 1;
+      else s.wrong += 1;
+      saveParentStats();
+    }
+
+    // Track active study time every 15 seconds while page is visible
+    setInterval(() => {
+      if (document.visibilityState === "visible") {
+        parentStats.totalSeconds += 15;
+        parentStats.todaySeconds += 15;
+        saveParentStats();
+      }
+    }, 15000);
+
+    // =========================================================================
+    // 1. গণিত শেখা (ADDITION, SUBTRACTION, BIG/SMALL, PICTURE COUNTING)
+    // =========================================================================
+    let mathMode = "add";
+    let currentMathQ = null;
+    let mathLocked = false;
+    const MATH_EMOJIS = ["🍎", "🍌", "⭐", "🎈", "🍓", "🦋", "⚽", "🌸"];
+
+    document.querySelectorAll("#mathSubbar .sub-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        mathMode = btn.dataset.mmode;
+        document.querySelectorAll("#mathSubbar .sub-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        playChime("pop");
+        loadMathQuestion();
+      });
+    });
+
+    function toBnDigits(n) {
+      const map = ["০","১","২","৩","৪","৫","৬","৭","৮","৯"];
+      return String(n).replace(/[0-9]/g, d => map[Number(d)]);
+    }
+
+    function loadMathQuestion() {
+      mathLocked = false;
+      const em = MATH_EMOJIS[Math.floor(Math.random() * MATH_EMOJIS.length)];
+      const visualBox = document.getElementById("mathVisualBox");
+      const promptEl = document.getElementById("mathPrompt");
+      const badgeEl = document.getElementById("mathBadge");
+      const optBox = document.getElementById("mathOptions");
+      const fbEl = document.getElementById("mathFeedback");
+
+      fbEl.className = "feedback-banner";
+      fbEl.textContent = "ছবি দেখে সঠিক উত্তরে ট্যাপ করো!";
+
+      let choices = [];
+      let correctVal = "";
+      let speakPhrase = "";
+
+      if (mathMode === "add") {
+        const a = Math.floor(Math.random() * 5) + 1;
+        const b = Math.floor(Math.random() * 5) + 1;
+        const sum = a + b;
+        badgeEl.textContent = "যোগ শেখা (Addition)";
+        visualBox.innerHTML = `<div class="math-group">${em.repeat(a)}</div><div class="math-op-badge">+</div><div class="math-group">${em.repeat(b)}</div>`;
+        promptEl.textContent = `${toBnDigits(a)} + ${toBnDigits(b)} = কত?`;
+        speakPhrase = `${toBnDigits(a)} যোগ ${toBnDigits(b)} সমান কত?`;
+        correctVal = String(sum);
+        const set = new Set([sum]);
+        while (set.size < 4) set.add(Math.max(1, sum + Math.floor(Math.random() * 5) - 2));
+        choices = [...set].map(v => ({ val: String(v), label: `${toBnDigits(v)} (${v})`, sub: `${toBnDigits(v)}টি` }));
+      } else if (mathMode === "sub") {
+        const a = Math.floor(Math.random() * 6) + 4;
+        const b = Math.floor(Math.random() * (a - 1)) + 1;
+        const diff = a - b;
+        badgeEl.textContent = "বিয়োগ শেখা (Subtraction)";
+        visualBox.innerHTML = `<div class="math-group">${em.repeat(a)}</div><div class="math-op-badge">−</div><div class="math-group">${em.repeat(b)}</div>`;
+        promptEl.textContent = `${toBnDigits(a)} − ${toBnDigits(b)} = কত?`;
+        speakPhrase = `${toBnDigits(a)} বিয়োগ ${toBnDigits(b)} সমান কত?`;
+        correctVal = String(diff);
+        const set = new Set([diff]);
+        while (set.size < 4) set.add(Math.max(0, diff + Math.floor(Math.random() * 5) - 2));
+        choices = [...set].map(v => ({ val: String(v), label: `${toBnDigits(v)} (${v})`, sub: `${toBnDigits(v)}টি` }));
+      } else if (mathMode === "compare") {
+        const a = Math.floor(Math.random() * 8) + 1;
+        let b = Math.floor(Math.random() * 8) + 1;
+        while (b === a) b = Math.floor(Math.random() * 8) + 1;
+        const askBigger = Math.random() < 0.5;
+        badgeEl.textContent = "বড়-ছোট চেনা (Big vs Small)";
+        visualBox.innerHTML = `<div class="math-group">${em.repeat(a)}<div style="width:100%;font-size:1rem;font-weight:900;">${toBnDigits(a)}টি</div></div><div class="math-op-badge">VS</div><div class="math-group">${em.repeat(b)}<div style="width:100%;font-size:1rem;font-weight:900;">${toBnDigits(b)}টি</div></div>`;
+        promptEl.textContent = askBigger ? `কোন সংখ্যাটি বড়? (${toBnDigits(a)} নাকি ${toBnDigits(b)})` : `কোন সংখ্যাটি ছোট? (${toBnDigits(a)} নাকি ${toBnDigits(b)})`;
+        speakPhrase = askBigger ? `${toBnDigits(a)} আর ${toBnDigits(b)} এর মধ্যে কোনটি বড়?` : `${toBnDigits(a)} আর ${toBnDigits(b)} এর মধ্যে কোনটি ছোট?`;
+        const ansNum = askBigger ? Math.max(a, b) : Math.min(a, b);
+        correctVal = String(ansNum);
+        choices = [
+          { val: String(a), label: `${toBnDigits(a)} (${a})`, sub: `${toBnDigits(a)}টি ছবি` },
+          { val: String(b), label: `${toBnDigits(b)} (${b})`, sub: `${toBnDigits(b)}টি ছবি` }
+        ];
+      } else {
+        const cnt = Math.floor(Math.random() * 9) + 1;
+        badgeEl.textContent = "ছবি গুনে উত্তর দাও (Picture Counting)";
+        visualBox.innerHTML = `<div class="math-group" style="font-size:2.1rem; max-width:340px;">${em.repeat(cnt)}</div>`;
+        promptEl.textContent = `এখানে কয়টি ছবি আছে গুনে বলো?`;
+        speakPhrase = `এখানে কয়টি ছবি আছে গুনে বলো?`;
+        correctVal = String(cnt);
+        const set = new Set([cnt]);
+        while (set.size < 4) set.add(Math.floor(Math.random() * 10) + 1);
+        choices = [...set].map(v => ({ val: String(v), label: `${toBnDigits(v)} (${v})`, sub: `${toBnDigits(v)}টি` }));
+      }
+
+      choices.sort(() => Math.random() - 0.5);
+      currentMathQ = { correctVal, speakPhrase };
+
+      optBox.innerHTML = "";
+      choices.forEach((opt, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-opt";
+        btn.innerHTML = `<span style="font-size:2rem; color:${PALETTE[i % PALETTE.length]};">${opt.label}</span><span style="font-size:0.86rem; color:#5C5F77;">${opt.sub}</span>`;
+        btn.onclick = () => {
+          if (mathLocked) return;
+          getAudioCtx();
+          if (opt.val === correctVal) {
+            mathLocked = true;
+            btn.classList.add("correct");
+            addStar(1);
+            recordSubjectResult("math", true);
+            playChime("success");
+            fbEl.className = "feedback-banner good";
+            fbEl.textContent = `দারুণ! একদম সঠিক উত্তর (${opt.label}) ⭐`;
+            speakText("দারুণ! একদম সঠিক উত্তর", "bn-BD");
+            setTimeout(loadMathQuestion, 1700);
+          } else {
+            btn.classList.add("wrong");
+            recordSubjectResult("math", false);
+            playChime("retry");
+            fbEl.className = "feedback-banner retry";
+            fbEl.textContent = "আরেকবার গুনে চেষ্টা করো!";
+            speakText("আরেকবার চেষ্টা করো", "bn-BD");
+          }
+        };
+        optBox.appendChild(btn);
+      });
+
+      speakText(speakPhrase, "bn-BD");
+    }
+
+    document.getElementById("mathSpeakBtn").onclick = () => {
+      if (currentMathQ) speakText(currentMathQ.speakPhrase, "bn-BD");
+    };
+
+    // =========================================================================
+    // 2. ইসলামিক শিক্ষা (ARABIC ALPHABET, ARABIC NUMBERS, DUAS, NAMAZ STEPS)
+    // =========================================================================
+    const ARABIC_ALPHA = [
+      { char: "ا", word: "আলিফ (Alif)", emoji: "🕌", speakBn: "আলিফ" },
+      { char: "ب", word: "বা (Ba)", emoji: "🌙", speakBn: "বা" },
+      { char: "ت", word: "তা (Ta)", emoji: "⭐", speakBn: "তা" },
+      { char: "ث", word: "ছা (Tha)", emoji: "📿", speakBn: "ছা" },
+      { char: "ج", word: "জীম (Jeem)", emoji: "🐫", speakBn: "জীম" },
+      { char: "ح", word: "হা (Ha)", emoji: "🕋", speakBn: "হা" },
+      { char: "خ", word: "খা (Kha)", emoji: "🌴", speakBn: "খা" },
+      { char: "د", word: "দাল (Dal)", emoji: "📖", speakBn: "দাল" },
+      { char: "ذ", word: "যাল (Dhal)", emoji: "✨", speakBn: "যাল" },
+      { char: "ر", word: "রা (Ra)", emoji: "🌅", speakBn: "রা" },
+      { char: "ز", word: "যা (Zay)", emoji: "🌸", speakBn: "যা" },
+      { char: "س", word: "সীন (Seen)", emoji: "☀️", speakBn: "সীন" },
+      { char: "ش", word: "শীন (Sheen)", emoji: "🕯️", speakBn: "শীন" },
+      { char: "ص", word: "ছোয়াদ (Sad)", emoji: "🕊️", speakBn: "ছোয়াদ" },
+      { char: "ض", word: "দোয়াদ (Dad)", emoji: "🌿", speakBn: "দোয়াদ" },
+      { char: "ط", word: "তোয়া (Ta)", emoji: "🏔️", speakBn: "তোয়া" },
+      { char: "ظ", word: "যোয়া (Za)", emoji: "🌈", speakBn: "যোয়া" },
+      { char: "ع", word: "আইন (Ain)", emoji: "👁️", speakBn: "আইন" },
+      { char: "غ", word: "গাইন (Ghain)", emoji: "☁️", speakBn: "গাইন" },
+      { char: "ف", word: "ফা (Fa)", emoji: "🐘", speakBn: "ফা" },
+      { char: "ق", word: "ক্বফ (Qaf)", emoji: "🌙", speakBn: "ক্বফ" },
+      { char: "ك", word: "কাফ (Kaf)", emoji: "📚", speakBn: "কাফ" },
+      { char: "ل", word: "লাম (Lam)", emoji: "💡", speakBn: "লাম" },
+      { char: "م", word: "মীম (Meem)", emoji: "💧", speakBn: "মীম" },
+      { char: "ن", word: "নূন (Noon)", emoji: "🌟", speakBn: "নূন" },
+      { char: "و", word: "ওয়াও (Waw)", emoji: "🌹", speakBn: "ওয়াও" },
+      { char: "ه", word: "হা (Ha)", emoji: "🌺", speakBn: "হা" },
+      { char: "ي", word: "ইয়া (Ya)", emoji: "🤲", speakBn: "ইয়া" }
+    ];
+
+    const ARABIC_NUMS = [
+      { char: "١", word: "১ — ওয়াহিদ (Wahid)", emoji: "☝️", count: 1, speakBn: "এক, ওয়াহিদ" },
+      { char: "٢", word: "২ — ইছনান (Ithnan)", emoji: "✌️", count: 2, speakBn: "দুই, ইছনান" },
+      { char: "٣", word: "৩ — ছালাছাহ (Thalatha)", emoji: "⭐", count: 3, speakBn: "তিন, ছালাছাহ" },
+      { char: "٤", word: "৪ — আরবাআহ (Arba'a)", emoji: "🌙", count: 4, speakBn: "চার, আরবাআহ" },
+      { char: "٥", word: "৫ — খামসাহ (Khamsa)", emoji: "🖐️", count: 5, speakBn: "পাঁচ, খামসাহ" },
+      { char: "٦", word: "৬ — সিত্তাহ (Sitta)", emoji: "🌸", count: 6, speakBn: "ছয়, সিত্তাহ" },
+      { char: "٧", word: "৭ — সাবআহ (Sab'a)", emoji: "🍎", count: 7, speakBn: "সাত, সাবআহ" },
+      { char: "٨", word: "৮ — ছামানিয়াহ (Thamaniya)", emoji: "🕊️", count: 8, speakBn: "আট, ছামানিয়াহ" },
+      { char: "٩", word: "৯ — তিসআহ (Tis'a)", emoji: "💎", count: 9, speakBn: "নয়, তিসআহ" },
+      { char: "١٠", word: "১০ — আশারাহ (Ashara)", emoji: "🌟", count: 10, speakBn: "দশ, আশারাহ" }
+    ];
+
+    const KIDS_DUAS = [
+      {
+        title: "🍽️ খাবার শুরুর দোয়া",
+        arabic: "بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ",
+        pronounce: "বিসমিল্লাহি ওয়া আলা বারাকাতিল্লাহ",
+        meaning: "আল্লাহর নামে ও আল্লাহর বরকতে শুরু করছি।"
+      },
+      {
+        title: "😴 ঘুমানোর দোয়া",
+        arabic: "اللَّهُمَّ بِاسْمِكَ أَمُوتُ وَأَحْيَا",
+        pronounce: "আল্লাহুম্মা বিসমিকা আমূতু ওয়া আহইয়া",
+        meaning: "হে আল্লাহ! তোমার নামেই আমি ঘুমাই এবং জেগে উঠি।"
+      },
+      {
+        title: "📖 পড়াশোনা ও জ্ঞান বৃদ্ধির দোয়া",
+        arabic: "رَبِّ زِدْنِي عِلْمًا",
+        pronounce: "রাব্বি যিদনী ইলমা",
+        meaning: "হে আমার প্রতিপালক! আমার জ্ঞান বাড়িয়ে দিন।"
+      },
+      {
+        title: "👨‍👩‍👧 মা-বাবার জন্য দোয়া",
+        arabic: "رَبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا",
+        pronounce: "রাব্বির হামহুমা কামা রাব্বাইয়ানী ছাগীরা",
+        meaning: "হে আল্লাহ! আমার মা-বাবার প্রতি দয়া করুন, যেমন তারা আমাকে ছোটবেলায় লালন-পালন করেছেন।"
+      }
+    ];
+
+    const NAMAZ_STEPS = [
+      { step: "১. ওযু ও নিয়ত", emoji: "💧", desc: "পবিত্র হয়ে কেবলামুখী হয়ে দাঁড়িয়ে নামাজের নিয়ত করা।" },
+      { step: "২. তাকবীরে তাহরীমা", emoji: "🙌", desc: "দুই হাত কান পর্যন্ত তুলে 'আল্লাহু আকবার' বলে হাত বাঁধা।" },
+      { step: "৩. ছানা ও সূরা ফাতিহা", emoji: "📖", desc: "ছানা পড়ে আউযুবিল্লাহ, বিসমিল্লাহ সহ সূরা ফাতিহা ও অন্য একটি সূরা পড়া।" },
+      { step: "৪. রুকু", emoji: "🙇", desc: "'আল্লাহু আকবার' বলে রুকুতে গিয়ে ৩ বার 'সুবহানা রাব্বিয়াল আযীম' পড়া।" },
+      { step: "৫. সিজদাহ", emoji: "🧎", desc: "সিজদায় গিয়ে ৩ বার 'সুবহানা রাব্বিয়াল আ'লা' পড়া (প্রতি রাকাতে ২টি সিজদাহ)।" },
+      { step: "৬. তাশাহহুদ ও সালাম", emoji: "🤲", desc: "শেষ বৈঠকে তাশাহহুদ, দরূদ ও দোয়া পড়ে ডানে ও বামে সালাম ফিরানো।" }
+    ];
+
+    let islamicMode = "ar_alpha";
+    document.querySelectorAll("#islamicSubbar .sub-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        islamicMode = btn.dataset.imode;
+        document.querySelectorAll("#islamicSubbar .sub-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        playChime("pop");
+        renderIslamicSection();
+      });
+    });
+
+    function renderIslamicSection() {
+      const grid = document.getElementById("islamicGrid");
+      const listBox = document.getElementById("islamicListContainer");
+      grid.innerHTML = "";
+      listBox.innerHTML = "";
+
+      if (islamicMode === "ar_alpha" || islamicMode === "ar_num") {
+        grid.style.display = "grid";
+        listBox.style.display = "none";
+        const src = islamicMode === "ar_alpha" ? ARABIC_ALPHA : ARABIC_NUMS;
+        src.forEach((item, idx) => {
+          const tile = document.createElement("div");
+          tile.className = "tile";
+          tile.style.borderColor = PALETTE[idx % PALETTE.length];
+          tile.innerHTML = `
+            <div class="arabic-char" style="color:${PALETTE[idx % PALETTE.length]};">${item.char}</div>
+            <div class="tile-emoji">${item.emoji}</div>
+            <div class="tile-label">${item.word}</div>
+          `;
+          tile.onclick = () => {
+            recordSubjectResult("islamic", true);
+            triggerSpotlight(item, idx);
+          };
+          grid.appendChild(tile);
+        });
+      } else if (islamicMode === "dua") {
+        grid.style.display = "none";
+        listBox.style.display = "block";
+        KIDS_DUAS.forEach(d => {
+          const card = document.createElement("div");
+          card.className = "dua-card";
+          card.innerHTML = `
+            <div style="font-size:1.15rem; font-weight:900; color:#047857;">${d.title}</div>
+            <div class="dua-arabic">${d.arabic}</div>
+            <div style="font-size:1rem; font-weight:800; color:#1E293B; margin-bottom:4px;">উচ্চারণ: ${d.pronounce}</div>
+            <div style="font-size:0.92rem; font-weight:700; color:#475569; margin-bottom:10px;">অর্থ: ${d.meaning}</div>
+            <button type="button" class="quiz-listen-btn">🔈 দোয়াটি শোনো</button>
+          `;
+          card.querySelector("button").onclick = () => {
+            addStar(1);
+            recordSubjectResult("islamic", true);
+            speakText(`${d.pronounce}। অর্থ: ${d.meaning}`, "bn-BD");
+          };
+          listBox.appendChild(card);
+        });
+      } else {
+        grid.style.display = "none";
+        listBox.style.display = "block";
+        const wrap = document.createElement("div");
+        wrap.className = "namaz-step-grid";
+        NAMAZ_STEPS.forEach(st => {
+          const card = document.createElement("div");
+          card.className = "namaz-card";
+          card.innerHTML = `
+            <div style="font-size:2.4rem;">${st.emoji}</div>
+            <div style="font-size:1.08rem; font-weight:900; color:#065F46; margin:6px 0;">${st.step}</div>
+            <div style="font-size:0.9rem; font-weight:700; color:#334155; line-height:1.45;">${st.desc}</div>
+          `;
+          card.onclick = () => {
+            recordSubjectResult("islamic", true);
+            speakText(`${st.step}। ${st.desc}`, "bn-BD");
+          };
+          wrap.appendChild(card);
+        });
+        listBox.appendChild(wrap);
+      }
+    }
+
+    // =========================================================================
+    // 3. মজার গেম (PUZZLE, MEMORY CARD, MATCHING, DRAG & DROP)
+    // =========================================================================
+    let gameMode = "puzzle";
+    document.querySelectorAll("#gamesSubbar .sub-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        gameMode = btn.dataset.gmode;
+        document.querySelectorAll("#gamesSubbar .sub-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        playChime("pop");
+        renderGameMode();
+      });
+    });
+
+    function renderGameMode() {
+      const stage = document.getElementById("gameStageCard");
+      const fb = document.getElementById("gameFeedback");
+      fb.className = "feedback-banner";
+      stage.innerHTML = "";
+
+      if (gameMode === "puzzle") {
+        // 3x3 Sliding Number Puzzle (১ থেকে ৮ সাজাও)
+        let tiles = [1, 2, 3, 4, 5, 6, 7, 8, 0];
+        // Shuffle via valid moves so it is 100% solvable
+        let emptyIdx = 8;
+        for (let i = 0; i < 35; i++) {
+          const r = Math.floor(emptyIdx / 3), c = emptyIdx % 3;
+          const neighbors = [];
+          if (r > 0) neighbors.push(emptyIdx - 3);
+          if (r < 2) neighbors.push(emptyIdx + 3);
+          if (c > 0) neighbors.push(emptyIdx - 1);
+          if (c < 2) neighbors.push(emptyIdx + 1);
+          const pick = neighbors[Math.floor(Math.random() * neighbors.length)];
+          [tiles[emptyIdx], tiles[pick]] = [tiles[pick], tiles[emptyIdx]];
+          emptyIdx = pick;
+        }
+        fb.textContent = "ফাঁকা ঘরে ট্যাপ করে ১ থেকে ৮ পর্যন্ত ক্রমানুসারে সাজাও!";
+
+        const drawPuzzle = () => {
+          stage.innerHTML = `<div style="font-weight:900; font-size:1.15rem; margin-bottom:8px;">🧩 সংখ্যা পাজল (১ – ৮ সাজাও)</div>`;
+          const grid = document.createElement("div");
+          grid.className = "game-board-grid";
+          grid.style.gridTemplateColumns = "repeat(3, 1fr)";
+          tiles.forEach((val, idx) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = `puzzle-tile ${val === 0 ? "empty" : ""}`;
+            if (val !== 0) {
+              b.style.background = PALETTE[(val - 1) % PALETTE.length];
+              b.textContent = toBnDigits(val);
+              b.onclick = () => {
+                const z = tiles.indexOf(0);
+                const r1 = Math.floor(idx / 3), c1 = idx % 3;
+                const r2 = Math.floor(z / 3), c2 = z % 3;
+                if (Math.abs(r1 - r2) + Math.abs(c1 - c2) === 1) {
+                  [tiles[idx], tiles[z]] = [tiles[z], tiles[idx]];
+                  playChime("pop");
+                  drawPuzzle();
+                  const solved = tiles.slice(0, 8).every((v, i) => v === i + 1);
+                  if (solved) {
+                    addStar(3);
+                    recordSubjectResult("art_games", true);
+                    playChime("success");
+                    fb.className = "feedback-banner good";
+                    fb.textContent = "দারুণ! পাজল মিলিয়ে ফেলেছ! (+৩ ⭐)";
+                    speakText("দারুণ! পাজল মিলিয়ে ফেলেছ", "bn-BD");
+                  }
+                }
+              };
+            }
+            grid.appendChild(b);
+          });
+          stage.appendChild(grid);
+        };
+        drawPuzzle();
+      } else if (gameMode === "memory") {
+        // 4x3 Emoji Memory Card Game
+        const base = ["🐯", "🐘", "🍎", "🚀", "🦋", "🌸"];
+        const deck = [...base, ...base].sort(() => Math.random() - 0.5);
+        let flipped = [];
+        let matched = new Set();
+        fb.textContent = "একই রকম দুটি ছবির কার্ড খুঁজে বের করো!";
+
+        const drawMem = () => {
+          stage.innerHTML = `<div style="font-weight:900; font-size:1.15rem; margin-bottom:8px;">🃏 মেমোরি কার্ড গেম</div>`;
+          const grid = document.createElement("div");
+          grid.className = "game-board-grid";
+          grid.style.gridTemplateColumns = "repeat(4, 1fr)";
+          deck.forEach((em, idx) => {
+            const isOpen = flipped.includes(idx) || matched.has(idx);
+            const card = document.createElement("button");
+            card.type = "button";
+            card.className = `mem-card ${matched.has(idx) ? "matched" : (isOpen ? "flipped" : "")}`;
+            card.textContent = isOpen ? em : "❓";
+            card.onclick = () => {
+              if (isOpen || flipped.length >= 2) return;
+              flipped.push(idx);
+              playChime("pop");
+              drawMem();
+              if (flipped.length === 2) {
+                const [a, b] = flipped;
+                if (deck[a] === deck[b]) {
+                  matched.add(a);
+                  matched.add(b);
+                  flipped = [];
+                  playChime("success");
+                  drawMem();
+                  if (matched.size === deck.length) {
+                    addStar(3);
+                    recordSubjectResult("art_games", true);
+                    fb.className = "feedback-banner good";
+                    fb.textContent = "সাবাশ! সব জোড়া কার্ড মিলেছে! (+৩ ⭐)";
+                    speakText("সাবাশ! সব জোড়া কার্ড মিলেছে", "bn-BD");
+                  }
+                } else {
+                  setTimeout(() => {
+                    flipped = [];
+                    drawMem();
+                  }, 750);
+                }
+              }
+            };
+            grid.appendChild(card);
+          });
+          stage.appendChild(grid);
+        };
+        drawMem();
+      } else if (gameMode === "matching") {
+        // Matching Game: Left Bangla Letter <-> Right Matching Word & Picture
+        const pairs = [
+          { id: "1", left: "অ", right: "🐍 অজগর" },
+          { id: "2", left: "আ", right: "🥭 আম" },
+          { id: "3", left: "ক", right: "🍌 কলা" },
+          { id: "4", left: "ম", right: "🐟 মাছ" }
+        ];
+        const rightOrder = [...pairs].sort(() => Math.random() - 0.5);
+        let selLeft = null;
+        const doneIds = new Set();
+        fb.textContent = "বাম পাশের বর্ণের সাথে ডান পাশের সঠিক শব্দ মিলাও!";
+
+        const drawMatch = () => {
+          stage.innerHTML = `<div style="font-weight:900; font-size:1.15rem; margin-bottom:8px;">🔗 বর্ণ ও শব্দ মেলানো গেম</div>`;
+          const cols = document.createElement("div");
+          cols.className = "match-cols";
+          const c1 = document.createElement("div");
+          c1.className = "match-col";
+          const c2 = document.createElement("div");
+          c2.className = "match-col";
+
+          pairs.forEach(p => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = `match-item-btn ${doneIds.has(p.id) ? "done" : (selLeft === p.id ? "selected" : "")}`;
+            b.textContent = p.left;
+            b.onclick = () => {
+              if (doneIds.has(p.id)) return;
+              selLeft = p.id;
+              playChime("pop");
+              speakText(p.left, "bn-BD");
+              drawMatch();
+            };
+            c1.appendChild(b);
+          });
+
+          rightOrder.forEach(p => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = `match-item-btn ${doneIds.has(p.id) ? "done" : ""}`;
+            b.textContent = p.right;
+            b.onclick = () => {
+              if (doneIds.has(p.id) || !selLeft) return;
+              if (selLeft === p.id) {
+                doneIds.add(p.id);
+                selLeft = null;
+                playChime("success");
+                drawMatch();
+                if (doneIds.size === pairs.length) {
+                  addStar(2);
+                  recordSubjectResult("art_games", true);
+                  fb.className = "feedback-banner good";
+                  fb.textContent = "দারুণ! সবগুলো একদম ঠিক মিলেছে! (+২ ⭐)";
+                  speakText("দারুণ! সবগুলো ঠিক মিলেছে", "bn-BD");
+                }
+              } else {
+                playChime("retry");
+                fb.className = "feedback-banner retry";
+                fb.textContent = "আরেকবার চেষ্টা করো!";
+              }
+            };
+            c2.appendChild(b);
+          });
+
+          cols.append(c1, c2);
+          stage.appendChild(cols);
+        };
+        drawMatch();
+      } else {
+        // Drag & Drop (and Tap-to-Sort for touch ease) Game: Fruit vs Animal
+        const items = [
+          { emoji: "🥭", name: "আম", cat: "fruit" },
+          { emoji: "🐯", name: "বাঘ", cat: "animal" },
+          { emoji: "🍌", name: "কলা", cat: "fruit" },
+          { emoji: "🐘", name: "হাতি", cat: "animal" },
+          { emoji: "🍎", name: "আপেল", cat: "fruit" },
+          { emoji: "🐇", name: "খরগোশ", cat: "animal" }
+        ].sort(() => Math.random() - 0.5);
+        let idx = 0;
+        fb.textContent = "ছবিটি টেনে সঠিক ঝুড়িতে ফেলো (অথবা সঠিক ঝুড়িতে ট্যাপ করো)!";
+
+        const drawDnd = () => {
+          if (idx >= items.length) {
+            addStar(3);
+            recordSubjectResult("art_games", true);
+            playChime("success");
+            stage.innerHTML = `<div style="font-size:3rem;">🎉⭐🎉</div><div style="font-size:1.3rem; font-weight:900; margin:8px 0;">সবগুলো সঠিক ঝুড়িতে রেখেছ! (+৩ ⭐)</div><button type="button" class="action-btn btn-check" id="restartDndBtn">আবার খেলো</button>`;
+            fb.className = "feedback-banner good";
+            fb.textContent = "অসাধারণ খেলেছ!";
+            speakText("অসাধারণ খেলেছ!", "bn-BD");
+            document.getElementById("restartDndBtn").onclick = () => renderGameMode();
+            return;
+          }
+
+          const cur = items[idx];
+          stage.innerHTML = `
+            <div style="font-weight:900; font-size:1.1rem;">🧺 সঠিক ঝুড়িতে রাখো (${toBnDigits(idx + 1)}/${toBnDigits(items.length)})</div>
+            <div id="dndCard" class="dnd-draggable" draggable="true">
+              <span>${cur.emoji}</span>
+              <span style="font-size:1rem; font-weight:800; color:#334155;">${cur.name}</span>
+            </div>
+            <div class="dnd-baskets">
+              <div class="dnd-basket" data-bcat="fruit">
+                <div style="font-size:2.4rem;">🧺🍎</div>
+                <div style="font-weight:900; font-size:1.05rem; margin-top:4px;">ফলের ঝুড়ি</div>
+              </div>
+              <div class="dnd-basket" data-bcat="animal">
+                <div style="font-size:2.4rem;">🏞️🐾</div>
+                <div style="font-weight:900; font-size:1.05rem; margin-top:4px;">প্রাণীর ঘর</div>
+              </div>
+            </div>
+          `;
+
+          const handleDrop = (chosenCat) => {
+            if (chosenCat === cur.cat) {
+              idx += 1;
+              playChime("success");
+              fb.className = "feedback-banner good";
+              fb.textContent = `একদম ঠিক! ${cur.name} সঠিক জায়গায় গেছে!`;
+              drawDnd();
+            } else {
+              playChime("retry");
+              fb.className = "feedback-banner retry";
+              fb.textContent = "ভুল ঝুড়ি! আরেকবার চেষ্টা করো।";
+              speakText("আরেকবার চেষ্টা করো", "bn-BD");
+            }
+          };
+
+          const card = document.getElementById("dndCard");
+          card.addEventListener("dragstart", (e) => {
+            e.dataTransfer.setData("text/plain", cur.cat);
+          });
+
+          stage.querySelectorAll(".dnd-basket").forEach(basket => {
+            basket.addEventListener("dragover", (e) => { e.preventDefault(); basket.classList.add("dragover"); });
+            basket.addEventListener("dragleave", () => basket.classList.remove("dragover"));
+            basket.addEventListener("drop", (e) => {
+              e.preventDefault();
+              basket.classList.remove("dragover");
+              handleDrop(basket.dataset.bcat);
+            });
+            basket.addEventListener("click", () => handleDrop(basket.dataset.bcat));
+          });
+        };
+        drawDnd();
+      }
+    }
+
+    // =========================================================================
+    // 4. ছবি আঁকা (FREE DRAWING BOARD + TAP-TO-COLOUR BOOK)
+    // =========================================================================
+    const artCanvas = document.getElementById("freeArtCanvas");
+    const artCtx = artCanvas.getContext("2d");
+    artCtx.fillStyle = "#FFFFFF";
+    artCtx.fillRect(0, 0, artCanvas.width, artCanvas.height);
+
+    let artColor = "#FF6B6B";
+    let artBrush = 10;
+    let artDrawing = false;
+    let artLast = null;
+
+    const ART_COLORS = ["#FF6B6B", "#FF9F1C", "#FFD166", "#2ECC71", "#2EC4B6", "#3A86FF", "#8338EC", "#FF006E", "#8D5B4C", "#22223B"];
+    const artPaletteRow = document.getElementById("artPaletteRow");
+    ART_COLORS.forEach((col, i) => {
+      const d = document.createElement("button");
+      d.type = "button";
+      d.className = `pen-dot ${i === 0 ? "selected" : ""}`;
+      d.style.background = col;
+      d.onclick = () => {
+        artColor = col;
+        artPaletteRow.querySelectorAll(".pen-dot").forEach(x => x.classList.remove("selected"));
+        d.classList.add("selected");
+      };
+      artPaletteRow.appendChild(d);
+    });
+
+    document.querySelectorAll("#drawingBoardPane [data-brush]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#drawingBoardPane [data-brush]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        artBrush = btn.dataset.brush === "eraser" ? "eraser" : Number(btn.dataset.brush);
+      });
+    });
+
+    function getArtPt(e) {
+      const rect = artCanvas.getBoundingClientRect();
+      const cx = e.touches ? e.touches[0].clientX : e.clientX;
+      const cy = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: ((cx - rect.left) / rect.width) * artCanvas.width,
+        y: ((cy - rect.top) / rect.height) * artCanvas.height
+      };
+    }
+
+    artCanvas.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      artDrawing = true;
+      artLast = getArtPt(e);
+    });
+    artCanvas.addEventListener("pointermove", (e) => {
+      if (!artDrawing) return;
+      e.preventDefault();
+      const pt = getArtPt(e);
+      artCtx.beginPath();
+      artCtx.moveTo(artLast.x, artLast.y);
+      artCtx.lineTo(pt.x, pt.y);
+      artCtx.strokeStyle = artBrush === "eraser" ? "#FFFFFF" : artColor;
+      artCtx.lineWidth = artBrush === "eraser" ? 28 : artBrush;
+      artCtx.lineCap = "round";
+      artCtx.lineJoin = "round";
+      artCtx.stroke();
+      artLast = pt;
+    });
+    window.addEventListener("pointerup", () => { artDrawing = false; });
+
+    document.getElementById("clearArtBtn").onclick = () => {
+      artCtx.fillStyle = "#FFFFFF";
+      artCtx.fillRect(0, 0, artCanvas.width, artCanvas.height);
+      playChime("pop");
+    };
+    document.getElementById("saveArtBtn").onclick = () => {
+      addStar(1);
+      recordSubjectResult("art_games", true);
+      playChime("success");
+      const a = document.createElement("a");
+      a.download = "amar-chobi.png";
+      a.href = artCanvas.toDataURL("image/png");
+      a.click();
+      speakText("দারুণ ছবি এঁকেছ!", "bn-BD");
+    };
+
+    // Colouring Book SVGs
+    const COLOUR_PAGES = {
+      butterfly: `<svg viewBox="0 0 300 300" class="colour-book-svg">
+        <ellipse data-part="1" cx="105" cy="110" rx="58" ry="44" fill="#FFFFFF" stroke="#222" stroke-width="4"/>
+        <ellipse data-part="2" cx="195" cy="110" rx="58" ry="44" fill="#FFFFFF" stroke="#222" stroke-width="4"/>
+        <ellipse data-part="3" cx="112" cy="185" rx="46" ry="38" fill="#FFFFFF" stroke="#222" stroke-width="4"/>
+        <ellipse data-part="4" cx="188" cy="185" rx="46" ry="38" fill="#FFFFFF" stroke="#222" stroke-width="4"/>
+        <circle data-part="5" cx="102" cy="108" r="18" fill="#FFFFFF" stroke="#222" stroke-width="3"/>
+        <circle data-part="6" cx="198" cy="108" r="18" fill="#FFFFFF" stroke="#222" stroke-width="3"/>
+        <rect data-part="7" x="140" y="78" width="20" height="140" rx="10" fill="#FFFFFF" stroke="#222" stroke-width="4"/>
+        <path d="M145 78 Q125 45 110 50 M155 78 Q175 45 190 50" fill="none" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+      </svg>`,
+      house: `<svg viewBox="0 0 300 300" class="colour-book-svg">
+        <circle data-part="1" cx="245" cy="55" r="28" fill="#FFFFFF" stroke="#222" stroke-width="4"/>
+        <polygon data-part="2" points="150,45 55,130 245,130" fill="#FFFFFF" stroke="#222" stroke-width="4"/>
+        <rect data-part="3" x="75" y="130" width="150" height="125" fill="#FFFFFF" stroke="#222" stroke-width="4"/>
+        <rect data-part="4" x="130" y="180" width="40" height="75" fill="#FFFFFF" stroke="#222" stroke-width="4"/>
+        <rect data-part="5" x="92" y="155" width="28" height="28" fill="#FFFFFF" stroke="#222" stroke-width="3"/>
+        <rect data-part="6" x="180" y="155" width="28" height="28" fill="#FFFFFF" stroke="#222" stroke-width="3"/>
+      </svg>`,
+      flower: `<svg viewBox="0 0 300 300" class="colour-book-svg">
+        <rect data-part="1" x="143" y="150" width="14" height="125" fill="#FFFFFF" stroke="#222" stroke-width="4"/>
+        <ellipse data-part="2" cx="115" cy="215" rx="28" ry="14" transform="rotate(-25 115 215)" fill="#FFFFFF" stroke="#222" stroke-width="4"/>
+        <ellipse data-part="3" cx="185" cy="215" rx="28" ry="14" transform="rotate(25 185 215)" fill="#FFFFFF" stroke="#222" stroke-width="4"/>
+        <circle data-part="4" cx="150" cy="65" r="26" fill="#FFFFFF" stroke="#222" stroke-width="4"/>
+        <circle data-part="5" cx="198" cy="95" r="26" fill="#FFFFFF" stroke="#222" stroke-width="4"/>
+        <circle data-part="6" cx="198" cy="145" r="26" fill="#FFFFFF" stroke="#222" stroke-width="4"/>
+        <circle data-part="7" cx="150" cy="175" r="26" fill="#FFFFFF" stroke="#222" stroke-width="4"/>
+        <circle data-part="8" cx="102" cy="145" r="26" fill="#FFFFFF" stroke="#222" stroke-width="4"/>
+        <circle data-part="9" cx="102" cy="95" r="26" fill="#FFFFFF" stroke="#222" stroke-width="4"/>
+        <circle data-part="10" cx="150" cy="120" r="34" fill="#FFFFFF" stroke="#222" stroke-width="4"/>
+      </svg>`,
+      fish: `<svg viewBox="0 0 300 300" class="colour-book-svg">
+        <polygon data-part="1" points="215,150 275,100 275,200" fill="#FFFFFF" stroke="#222" stroke-width="4"/>
+        <polygon data-part="2" points="135,92 165,55 180,96" fill="#FFFFFF" stroke="#222" stroke-width="4"/>
+        <ellipse data-part="3" cx="145" cy="150" rx="85" ry="56" fill="#FFFFFF" stroke="#222" stroke-width="4"/>
+        <path d="M105 102 Q125 150 105 198" fill="none" stroke="#222" stroke-width="4"/>
+        <circle cx="90" cy="138" r="8" fill="#222"/>
+      </svg>`
+    };
+
+    let bookColor = "#FF6B6B";
+    let currentBookPage = "butterfly";
+    const bookPaletteRow = document.getElementById("bookPaletteRow");
+    ART_COLORS.forEach((col, i) => {
+      const d = document.createElement("button");
+      d.type = "button";
+      d.className = `pen-dot ${i === 0 ? "selected" : ""}`;
+      d.style.background = col;
+      d.onclick = () => {
+        bookColor = col;
+        bookPaletteRow.querySelectorAll(".pen-dot").forEach(x => x.classList.remove("selected"));
+        d.classList.add("selected");
+      };
+      bookPaletteRow.appendChild(d);
+    });
+
+    function loadColourPage(pageKey) {
+      currentBookPage = pageKey;
+      const host = document.getElementById("colourSvgHost");
+      host.innerHTML = COLOUR_PAGES[pageKey];
+      host.querySelectorAll("[data-part]").forEach(el => {
+        el.addEventListener("click", () => {
+          el.setAttribute("fill", bookColor);
+          playChime("pop");
+        });
+      });
+    }
+    loadColourPage("butterfly");
+
+    document.querySelectorAll("#colourPageSelector .sub-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#colourPageSelector .sub-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        loadColourPage(btn.dataset.cpage);
+      });
+    });
+
+    document.querySelectorAll("#artSubbar .sub-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#artSubbar .sub-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const isBoard = btn.dataset.amode === "board";
+        document.getElementById("drawingBoardPane").style.display = isBoard ? "flex" : "none";
+        document.getElementById("colouringBookPane").style.display = isBoard ? "none" : "flex";
+      });
+    });
+
+    document.getElementById("resetBookBtn").onclick = () => loadColourPage(currentBookPage);
+    document.getElementById("finishBookBtn").onclick = () => {
+      addStar(2);
+      recordSubjectResult("art_games", true);
+      playChime("success");
+      speakText("বাহ! খুব সুন্দর রঙ করেছ!", "bn-BD");
+    };
+
+    // =========================================================================
+    // 5. পুরস্কার ব্যবস্থা (REWARDS, BADGES, DAILY REWARD, CERTIFICATE)
+    // =========================================================================
+    const BADGES_DEF = [
+      { id: "b1", icon: "🌱", title: "নতুন অভিযাত্রী", req: 1, desc: "১টি তারা অর্জন" },
+      { id: "b2", icon: "⭐", title: "তারা সংগ্রাহক", req: 10, desc: "১০টি তারা অর্জন" },
+      { id: "b3", icon: "🚀", title: "সুপার লার্নার", req: 25, desc: "২৫টি তারা অর্জন" },
+      { id: "b4", icon: "👑", title: "মজায় শিখি চ্যাম্পিয়ন", req: 50, desc: "৫০টি তারা অর্জন" }
+    ];
+
+    function renderRewardsView() {
+      document.getElementById("rewardStarMirror").textContent = stars;
+      document.getElementById("streakDaysText").textContent = parentStats.streakDays || 1;
+      document.getElementById("certStarsText").textContent = stars;
+      document.getElementById("certChildName").textContent = parentStats.childName || "আমাদের সোনামণি";
+      document.getElementById("childNameInput").value = parentStats.childName === "আমাদের সোনামণি" ? "" : parentStats.childName;
+      document.getElementById("certDateText").textContent = "তারিখ: " + new Date().toLocaleDateString("bn-BD");
+
+      const claimBtn = document.getElementById("claimDailyBtn");
+      const msg = document.getElementById("dailyRewardMsg");
+      if (parentStats.dailyClaimDate === todayIso) {
+        claimBtn.disabled = true;
+        claimBtn.style.opacity = "0.65";
+        msg.textContent = "✅ আজকের দৈনিক পুরস্কার সংগ্রহ করা হয়েছে! আগামীকাল আবার এসো।";
+      } else {
+        claimBtn.disabled = false;
+        claimBtn.style.opacity = "1";
+        msg.textContent = "";
+      }
+
+      const bGrid = document.getElementById("badgeGrid");
+      bGrid.innerHTML = "";
+      BADGES_DEF.forEach(b => {
+        const unlocked = stars >= b.req;
+        const card = document.createElement("div");
+        card.className = `badge-card ${unlocked ? "unlocked" : ""}`;
+        card.innerHTML = `
+          <div style="font-size:2.3rem;">${b.icon}</div>
+          <div style="font-weight:900; font-size:0.98rem; margin:4px 0;">${b.title}</div>
+          <div style="font-size:0.8rem; font-weight:700; color:#5C5F77;">${unlocked ? "✅ অর্জিত!" : b.desc}</div>
+        `;
+        bGrid.appendChild(card);
+      });
+    }
+
+    document.getElementById("claimDailyBtn").onclick = () => {
+      if (parentStats.dailyClaimDate === todayIso) return;
+      parentStats.dailyClaimDate = todayIso;
+      parentStats.streakDays = (parentStats.streakDays || 1) + 1;
+      saveParentStats();
+      addStar(5);
+      playChime("success");
+      speakText("অভিনন্দন! আজকের ৫টি তারা পুরস্কার পেয়েছ!", "bn-BD");
+      renderRewardsView();
+    };
+
+    document.getElementById("updateCertBtn").onclick = () => {
+      const val = document.getElementById("childNameInput").value.trim();
+      parentStats.childName = val || "আমাদের সোনামণি";
+      saveParentStats();
+      renderRewardsView();
+      playChime("pop");
+    };
+
+    document.getElementById("downloadCertBtn").onclick = () => {
+      const c = document.createElement("canvas");
+      c.width = 900; c.height = 620;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#FFFDF7";
+      ctx.fillRect(0, 0, 900, 620);
+      ctx.strokeStyle = "#F59E0B";
+      ctx.lineWidth = 14;
+      ctx.strokeRect(24, 24, 852, 572);
+      ctx.fillStyle = "#B45309";
+      ctx.font = "bold 40px sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("মজায় মজায় শিখি — কৃতিত্ব সনদ", 450, 130);
+      ctx.fillStyle = "#334155";
+      ctx.font = "26px sans-serif";
+      ctx.fillText("এই সনদ প্রদান করা হচ্ছে সোনামণি", 450, 210);
+      ctx.fillStyle = "#0F172A";
+      ctx.font = "bold 48px sans-serif";
+      ctx.fillText(parentStats.childName || "আমাদের সোনামণি", 450, 295);
+      ctx.fillStyle = "#1E293B";
+      ctx.font = "24px sans-serif";
+      ctx.fillText(`মোট অর্জিত তারা: ⭐ ${stars} টি`, 450, 385);
+      ctx.fillStyle = "#64748B";
+      ctx.font = "20px sans-serif";
+      ctx.fillText("তারিখ: " + new Date().toLocaleDateString("bn-BD"), 450, 480);
+
+      const a = document.createElement("a");
+      a.download = "sonamoni-certificate.png";
+      a.href = c.toDataURL("image/png");
+      a.click();
+      playChime("success");
+    };
+
+    // =========================================================================
+    // 6. অভিভাবক প্যানেল (AGE LESSON PLAN, STUDY TIME, WEAK SUBJECT REPORT)
+    // =========================================================================
+    const AGE_PLANS = {
+      "2-3": "👶 ২–৩ বছরের লেসন: রঙিন ছবি ও শব্দ শোনা, স্বরবর্ণ (অ–ঔ), প্রাণী ও পাখির ডাক এবং ১–৫ পর্যন্ত গণনা।",
+      "3-4": "🧒 ৩–৪ বছরের লেসন: বাংলা ও ইংরেজি বর্ণমালা, ১–১০ সংখ্যা, হাত ঘুরিয়ে লেখা, ছড়া ও ছবি মেলানো।",
+      "5-6": "🎒 ৫–৬ বছরের লেসন: যোগ-বিয়োগ ও বড়-ছোট চেনা, আরবি বর্ণমালা ও দোয়া, দৈনিক চ্যালেঞ্জ এবং কুইজ।"
+    };
+
+    function renderParentPanel() {
+      const age = parentStats.ageGroup || "3-4";
+      document.getElementById("activeAgeTag").textContent = `বয়স: ${age} বছর`;
+      document.getElementById("ageLessonPlanBox").textContent = AGE_PLANS[age] || AGE_PLANS["3-4"];
+
+      document.querySelectorAll("#ageGroupBar .sub-pill").forEach(b => {
+        b.classList.toggle("active", b.dataset.age === age);
+      });
+
+      const todayMin = Math.max(1, Math.round((parentStats.todaySeconds || 0) / 60));
+      const totalMin = Math.max(1, Math.round((parentStats.totalSeconds || 0) / 60));
+      document.getElementById("todayStudyTime").textContent = `${toBnDigits(todayMin)} মিনিট`;
+      document.getElementById("totalStudyTime").textContent = `${toBnDigits(totalMin)} মিনিট`;
+
+      const listEl = document.getElementById("subjectReportList");
+      listEl.innerHTML = "";
+      let weakestLabel = "সব বিষয়ে ভালো করছে!";
+      let lowestAcc = 101;
+
+      Object.values(parentStats.subjects).forEach(s => {
+        const total = s.right + s.wrong;
+        const acc = total === 0 ? 0 : Math.round((s.right / total) * 100);
+        if (total > 0 && acc < lowestAcc) {
+          lowestAcc = acc;
+          weakestLabel = `${s.label} (${toBnDigits(acc)}%)`;
+        } else if (total === 0 && lowestAcc === 101) {
+          weakestLabel = `${s.label} (এখনো অনুশীলন হয়নি)`;
+        }
+
+        const row = document.createElement("div");
+        row.style.marginBottom = "10px";
+        row.innerHTML = `
+          <div style="display:flex; justify-content:space-between; font-weight:800; font-size:0.92rem;">
+            <span>${s.label}</span>
+            <span>সঠিক: ${toBnDigits(s.right)} | ভুল: ${toBnDigits(s.wrong)} (${toBnDigits(acc)}%)</span>
+          </div>
+          <div class="prog-track"><div class="prog-fill" style="width:${acc}%; background:${acc >= 70 ? "#2ECC71" : (acc >= 40 ? "#FF9F1C" : "#FF6B6B")};"></div></div>
+        `;
+        listEl.appendChild(row);
+      });
+
+      document.getElementById("weakSubjectText").textContent = weakestLabel;
+    }
+
+    document.querySelectorAll("#ageGroupBar .sub-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        parentStats.ageGroup = btn.dataset.age;
+        saveParentStats();
+        playChime("pop");
+        renderParentPanel();
+      });
+    });
+
+    // =========================================================================
+    // 7. গল্প ও ছড়া (BANGLA RHYMES, ENGLISH RHYMES, AUDIO PICTURE STORIES)
+    // =========================================================================
+    const BN_RHYMES = [
+      {
+        title: "🌙 আয় আয় চাঁদ মামা",
+        lines: "আয় আয় চাঁদ মামা টিপ দিয়ে যা,
+চাঁদের কপালে চাঁদ টিপ দিয়ে যা।
+ধান ভানলে কুঁড়ো দেবো,
+মাছ কাটলে মুড়ো দেবো,
+কালো গাইয়ের দুধ দেবো,
+দুধ খাওয়ার বাটি দেবো,
+চাঁদের কপালে চাঁদ টিপ দিয়ে যা।"
+      },
+      {
+        title: "🐦 আতা গাছে তোতা পাখি",
+        lines: "আতা গাছে তোতা পাখি,
+ডালিম গাছে মৌ।
+এত ডাকি তবু কথা,
+কও না কেন বউ!"
+      },
+      {
+        title: "🐘 হাট্টিমাটিম টিম",
+        lines: "হাট্টিমাটিম টিম,
+তারা মাঠে পাড়ে ডিম।
+তাদের খাড়া দুটো শিং,
+তারা হাট্টিমাটিম টিম!"
+      }
+    ];
+
+    const EN_RHYMES = [
+      {
+        title: "⭐ Twinkle, Twinkle, Little Star",
+        lines: "Twinkle, twinkle, little star,
+How I wonder what you are!
+Up above the world so high,
+Like a diamond in the sky."
+      },
+      {
+        title: "🚌 The Wheels on the Bus",
+        lines: "The wheels on the bus go round and round,
+Round and round, round and round.
+The wheels on the bus go round and round,
+All through the town!"
+      }
+    ];
+
+    const PICTURE_STORIES = [
+      {
+        title: "🐢 খরগোশ ও কচ্ছপের দৌড়",
+        scenes: [
+          { art: "🐇 🏁 🐢", text: "এক বনে ছিল এক অহংকারী খরগোশ আর এক শান্ত কচ্ছপ। একদিন দুজনের মধ্যে দৌড় প্রতিযোগিতা শুরু হলো।" },
+          { art: "🐇💤 🌳 🐢🚶", text: "খরগোশ অনেক দূর এগিয়ে ভাবল, একটু ঘুমিয়ে নিই। কিন্তু কচ্ছপ না থেমে ধীরে ধীরে এগিয়ে চলল।" },
+          { art: "🏆🐢🎉", text: "খরগোশের ঘুম ভাঙার আগেই কচ্ছপ শেষ সীমানায় পৌঁছে জয়ী হলো! শিক্ষা: ধৈর্য ও পরিশ্রমেই জয় আসে।" }
+        ]
+      },
+      {
+        title: "🐦 তৃষ্ণার্ত কাক ও কলসি",
+        scenes: [
+          { art: "🐦☀️ 🏺", text: "গরমের দিনে এক তৃষ্ণার্ত কাক একটি কলসিতে অল্প পানি দেখতে পেল, কিন্তু নাগাল পেল না।" },
+          { art: "🪨➡️🏺", text: "বুদ্ধিমান কাক ছোট ছোট নুড়ি পাথর এনে কলসির ভেতরে ফেলতে শুরু করল।" },
+          { art: "💧🐦😊", text: "পানি ওপরে উঠে এলে কাক তৃষ্ণা মিটিয়ে আনন্দে উড়ে গেল! শিক্ষা: বুদ্ধি খাটালে উপায় মেলে।" }
+        ]
+      }
+    ];
+
+    let storyMode = "bn_rhyme";
+    let storyIdx = 0;
+    let sceneIdx = 0;
+
+    document.querySelectorAll("#storiesSubbar .sub-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        storyMode = btn.dataset.smode;
+        document.querySelectorAll("#storiesSubbar .sub-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        playChime("pop");
+        renderStoriesSection();
+      });
+    });
+
+    function renderStoriesSection() {
+      const host = document.getElementById("storiesContentHost");
+      host.innerHTML = "";
+
+      if (storyMode === "bn_rhyme" || storyMode === "en_rhyme") {
+        const list = storyMode === "bn_rhyme" ? BN_RHYMES : EN_RHYMES;
+        const lang = storyMode === "bn_rhyme" ? "bn-BD" : "en-US";
+        list.forEach(r => {
+          const box = document.createElement("div");
+          box.className = "rhyme-box";
+          box.innerHTML = `
+            <div style="font-size:1.18rem; font-weight:900; color:#B45309; margin-bottom:6px;">${r.title}</div>
+            <div style="white-space:pre-line; margin-bottom:10px;">${r.lines}</div>
+            <button type="button" class="quiz-listen-btn">🔈 ছড়াটি আবৃত্তি শোনো</button>
+          `;
+          box.querySelector("button").onclick = () => {
+            addStar(1);
+            speakText(r.lines.replace(/
+/g, " "), lang);
+          };
+          host.appendChild(box);
+        });
+      } else {
+        const story = PICTURE_STORIES[storyIdx % PICTURE_STORIES.length];
+        const sc = story.scenes[sceneIdx % story.scenes.length];
+        const card = document.createElement("div");
+        card.className = "story-stage";
+        card.innerHTML = `
+          <div style="font-size:1.25rem; font-weight:900; color:#0369A1;">${story.title} (${toBnDigits(sceneIdx + 1)}/${toBnDigits(story.scenes.length)})</div>
+          <div class="story-scene-art">${sc.art}</div>
+          <div style="font-size:1.12rem; font-weight:800; color:#1E293B; line-height:1.6; margin:10px 0 14px;">${sc.text}</div>
+          <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+            <button type="button" class="quiz-listen-btn" id="playStoryAudioBtn">🔈 গল্প শোনো</button>
+            <button type="button" class="nav-round-btn" id="nextSceneBtn">পরের দৃশ্য ➡️</button>
+            <button type="button" class="nav-round-btn" id="switchStoryBtn">📚 অন্য গল্প</button>
+          </div>
+        `;
+        host.appendChild(card);
+
+        document.getElementById("playStoryAudioBtn").onclick = () => speakText(sc.text, "bn-BD");
+        document.getElementById("nextSceneBtn").onclick = () => {
+          sceneIdx = (sceneIdx + 1) % story.scenes.length;
+          if (sceneIdx === 0) addStar(2);
+          renderStoriesSection();
+          speakText(story.scenes[sceneIdx].text, "bn-BD");
+        };
+        document.getElementById("switchStoryBtn").onclick = () => {
+          storyIdx = (storyIdx + 1) % PICTURE_STORIES.length;
+          sceneIdx = 0;
+          renderStoriesSection();
+        };
+      }
+    }
+
+    // =========================================================================
+    // 8. দৈনিক চ্যালেঞ্জ ও লিডারবোর্ড (DAILY CHALLENGE + SCORE/LEVEL + LEADERBOARD)
+    // =========================================================================
+    const DAILY_CHALLENGE_BANK = [
+      { v: "🥭", q: "আম কোন বর্ণ দিয়ে শুরু হয়?", ans: "আ", opts: ["অ", "আ", "ই", "ঈ"], lang: "bn-BD" },
+      { v: "🍎🍎 + 🍎", q: "২টি আপেল আর ১টি আপেল মিলে কয়টি হয়?", ans: "৩", opts: ["২", "৩", "৪", "৫"], lang: "bn-BD" },
+      { v: "🕌", q: "আরবি প্রথম বর্ণ কোনটি?", ans: "ا (আলিফ)", opts: ["ا (আলিফ)", "ب (বা)", "ت (তা)", "ج (জীম)"], lang: "bn-BD" },
+      { v: "🐘", q: "Which letter is for Elephant?", ans: "E", opts: ["A", "B", "E", "G"], lang: "en-US" },
+      { v: "🐦", q: "আমাদের জাতীয় পাখির নাম কী?", ans: "দোয়েল", opts: ["টিয়া", "দোয়েল", "ময়ূর", "হাঁস"], lang: "bn-BD" }
+    ];
+
+    let dcLocked = false;
+
+    function renderDailyChallenge() {
+      if (parentStats.dailyChallengeDate !== todayIso) {
+        parentStats.dailyChallengeDate = todayIso;
+        parentStats.dailyChallengeScore = 0;
+        parentStats.dailyChallengeIndex = 0;
+        saveParentStats();
+      }
+
+      const score = parentStats.dailyChallengeScore || 0;
+      const level = Math.max(1, Math.floor(stars / 10) + 1);
+      document.getElementById("dcScoreText").textContent = toBnDigits(score);
+      document.getElementById("dcLevelText").textContent = toBnDigits(level);
+
+      const qIdx = (parentStats.dailyChallengeIndex || 0) % DAILY_CHALLENGE_BANK.length;
+      const item = DAILY_CHALLENGE_BANK[qIdx];
+      dcLocked = false;
+
+      document.getElementById("dcVisual").textContent = item.v;
+      document.getElementById("dcPrompt").textContent = item.q;
+      document.getElementById("dcSpeakBtn").onclick = () => speakText(item.q, item.lang);
+
+      const optBox = document.getElementById("dcOptions");
+      const fb = document.getElementById("dcFeedback");
+      fb.className = "feedback-banner";
+      fb.textContent = score >= 5 ? "🎉 আজকের সব ৫টি চ্যালেঞ্জ সম্পন্ন হয়েছে! আরও অনুশীলন করতে পারো।" : "সঠিক উত্তরে ট্যাপ করে পয়েন্ট বাড়াও!";
+
+      optBox.innerHTML = "";
+      item.opts.forEach((op, i) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "quiz-opt";
+        btn.innerHTML = `<span style="font-size:1.75rem; color:${PALETTE[i % PALETTE.length]};">${op}</span>`;
+        btn.onclick = () => {
+          if (dcLocked) return;
+          if (op === item.ans) {
+            dcLocked = true;
+            btn.classList.add("correct");
+            addStar(2);
+            parentStats.dailyChallengeScore = Math.min(5, (parentStats.dailyChallengeScore || 0) + 1);
+            parentStats.dailyChallengeIndex = (parentStats.dailyChallengeIndex || 0) + 1;
+            saveParentStats();
+            playChime("success");
+            fb.className = "feedback-banner good";
+            fb.textContent = "চমৎকার! সঠিক উত্তর (+২ ⭐)";
+            speakText("চমৎকার! সঠিক উত্তর", "bn-BD");
+            setTimeout(renderDailyChallenge, 1500);
+          } else {
+            btn.classList.add("wrong");
+            playChime("retry");
+            fb.className = "feedback-banner retry";
+            fb.textContent = "আরেকবার চেষ্টা করো!";
+            speakText("আরেকবার চেষ্টা করো", "bn-BD");
+          }
+        };
+        optBox.appendChild(btn);
+      });
+
+      // Render Leaderboard
+      const lbList = document.getElementById("leaderboardList");
+      const players = [
+        { name: `${parentStats.childName || "তুমি"} (তুমি)`, pts: stars, isMe: true },
+        { name: "আয়ান", pts: 42, isMe: false },
+        { name: "সারা", pts: 35, isMe: false },
+        { name: "রাফি", pts: 24, isMe: false },
+        { name: "নুসাইবা", pts: 15, isMe: false }
+      ].sort((a, b) => b.pts - a.pts);
+
+      lbList.innerHTML = "";
+      players.forEach((p, i) => {
+        const medal = i === 0 ? "🥇" : (i === 1 ? "🥈" : (i === 2 ? "🥉" : `#${toBnDigits(i + 1)}`));
+        const row = document.createElement("div");
+        row.className = `lb-row ${p.isMe ? "me" : ""}`;
+        row.innerHTML = `<span>${medal} ${p.name}</span><span>⭐ ${toBnDigits(p.pts)}</span>`;
+        lbList.appendChild(row);
+      });
+    }
+
+    // Navigation Tabs (All 15 Modules)
+    const ALL_MODULE_SECTIONS = [
+      "mathView", "islamicView", "gamesView", "artView",
+      "rewardsView", "parentView", "storiesView", "challengeView"
+    ];
+
     document.querySelectorAll(".nav-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         currentTab = btn.dataset.tab;
@@ -2210,16 +3995,42 @@
         gridView.style.display = "none";
         tracingView.classList.remove("active");
         quizView.classList.remove("active");
+        subbar.style.display = "none";
+        ALL_MODULE_SECTIONS.forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.classList.remove("active");
+        });
 
         if (currentTab === "tracing") {
-          subbar.style.display = "none";
           tracingView.classList.add("active");
           drawGuideChar();
           announceTraceItem();
         } else if (currentTab === "quiz") {
-          subbar.style.display = "none";
           quizView.classList.add("active");
           loadQuestion();
+        } else if (currentTab === "math") {
+          document.getElementById("mathView").classList.add("active");
+          loadMathQuestion();
+        } else if (currentTab === "islamic") {
+          document.getElementById("islamicView").classList.add("active");
+          renderIslamicSection();
+        } else if (currentTab === "games") {
+          document.getElementById("gamesView").classList.add("active");
+          renderGameMode();
+        } else if (currentTab === "art") {
+          document.getElementById("artView").classList.add("active");
+        } else if (currentTab === "rewards") {
+          document.getElementById("rewardsView").classList.add("active");
+          renderRewardsView();
+        } else if (currentTab === "parent") {
+          document.getElementById("parentView").classList.add("active");
+          renderParentPanel();
+        } else if (currentTab === "stories") {
+          document.getElementById("storiesView").classList.add("active");
+          renderStoriesSection();
+        } else if (currentTab === "challenge") {
+          document.getElementById("challengeView").classList.add("active");
+          renderDailyChallenge();
         } else {
           renderSubbar();
           gridView.style.display = "grid";
