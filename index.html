@@ -1845,7 +1845,7 @@
 
     soundToggle.addEventListener("click", () => {
       soundEnabled = !soundEnabled;
-      saveSound(soundEnabled);
+      appState.sound = soundEnabled; saveAppState();
       getAudioCtx();
       updateSoundUI();
       if (soundEnabled) {
