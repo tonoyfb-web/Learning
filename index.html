@@ -490,7 +490,7 @@
       <div style="font-weight:800; color:#FF6B6B; font-size:1.05rem; margin-top:4px;">Kids Learn • Version 2.0</div>
     </div>
     <div class="loader-bar"><div id="splashLoaderFill" class="loader-fill"></div></div>
-    <div id="splashStatusText" class="net-pill">🔄 নেটওয়ার্ক ও অফলাইন স্ট্যাটাস যাচাই হচ্ছে...</div>
+    <div id="splashStatusText" class="net-pill">🌐 অনলাইন পাঠশালা লোড হচ্ছে...</div>
     <button id="splashAdvanceBtn" class="btn btn-primary" type="button" onclick="advanceFromSplash()" style="min-width:220px; font-size:1.08rem; margin-top:4px;">
       এগিয়ে যান ➡️
     </button>
@@ -509,7 +509,6 @@
           <button class="btn btn-primary btn-block" type="button" onclick="goScreen('screenAge')">🚀 শেখা শুরু করো</button>
           <button class="btn btn-teal btn-block" type="button" onclick="openParentAuth('login')">🔐 অভিভাবক লগইন</button>
           <button class="btn btn-purple btn-block" type="button" onclick="openParentAuth('signup')">👨‍👩‍👧 নতুন অভিভাবক অ্যাকাউন্ট</button>
-          <button class="btn btn-outline btn-block" type="button" onclick="enterOfflineMode()">📴 Offline Mode-এ প্রবেশ</button>
         </div>
       </div>
     </div>
@@ -1990,21 +1989,17 @@
         if (fillEl) fillEl.style.width = "100%";
         if (!statusEl) return;
         statusEl.textContent = navigator.onLine
-          ? "🟢 Online Ready • অফলাইন ক্যাশ সক্রিয়"
-          : "🟠 Offline Mode Ready • ইন্টারনেট ছাড়াই চলবে";
+          ? "🟢 Online Ready • স্বাগতম!"
+          : "🔴 ইন্টারনেট সংযোগ প্রয়োজন (Online Only)";
       };
       setTimeout(updateNetLabel, 450);
       setTimeout(() => {
         updateNetLabel();
-        advanceFromSplash();
-      }, 1850);
+        if (navigator.onLine) {
+          advanceFromSplash();
+        }
+      }, 1500);
     })();
-
-    function enterOfflineMode() {
-      appState.offlineMode = true;
-      saveAppState();
-      goScreen("screenAge");
-    }
 
     // =========================================================================
     // SCREEN 03: AGE SELECTION (5 AGE TIERS)
@@ -3355,9 +3350,18 @@
       }
     }, 30000);
 
-    // Service Worker Registration
-    if ((location.protocol === "http:" || location.protocol === "https:") && "serviceWorker" in navigator) {
-      navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" }).catch(() => {});
+    // Online-only mode: unregister any existing Service Worker and clear old caches
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.getRegistrations().then((registrations) => {
+        for (const reg of registrations) {
+          reg.unregister();
+        }
+      }).catch(() => {});
+    }
+    if ("caches" in window) {
+      caches.keys().then((keys) => {
+        keys.forEach((key) => caches.delete(key));
+      }).catch(() => {});
     }
   </script>
 </body>
