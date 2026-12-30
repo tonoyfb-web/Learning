@@ -9,8 +9,6 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="মজায় মজায় শিখি" />
   <link rel="manifest" href="./manifest.json" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <title>মজায় মজায় শিখি Version 2.0 — Kids Learn</title>
   <style>
     :root {
@@ -48,7 +46,6 @@
       overscroll-behavior: none;
     }
 
-    /* Screen Router */
     .screen {
       display: none;
       min-height: 100dvh;
@@ -56,9 +53,7 @@
       flex-direction: column;
       animation: fadeScreen 0.24s ease;
     }
-    .screen.active {
-      display: flex;
-    }
+    .screen.active { display: flex; }
     @keyframes fadeScreen {
       from { opacity: 0; transform: translateY(6px); }
       to { opacity: 1; transform: translateY(0); }
@@ -99,10 +94,7 @@
       width: 0%;
       background: linear-gradient(90deg, #FF6B6B, #FFB703, #14B8A6);
       border-radius: 999px;
-      animation: loadSplash 1.7s ease-out forwards;
-    }
-    @keyframes loadSplash {
-      to { width: 100%; }
+      transition: width 0.5s ease;
     }
     .net-pill {
       display: inline-flex;
@@ -116,7 +108,7 @@
       color: #166534;
     }
 
-    /* Shared Container & Cards */
+    /* Shared Layout */
     .container {
       max-width: 960px;
       width: 100%;
@@ -147,6 +139,7 @@
       transition: transform 0.14s ease, box-shadow 0.14s ease;
     }
     .btn:active { transform: scale(0.96); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
     .btn-primary { background: linear-gradient(135deg, #FF6B6B, #FF8E53); color: #fff; box-shadow: 0 5px 14px rgba(255, 107, 107, 0.28); }
     .btn-teal { background: linear-gradient(135deg, #14B8A6, #0EA5E9); color: #fff; box-shadow: 0 5px 14px rgba(20, 184, 166, 0.26); }
     .btn-purple { background: linear-gradient(135deg, #8338EC, #3A86FF); color: #fff; box-shadow: 0 5px 14px rgba(131, 56, 236, 0.25); }
@@ -154,7 +147,7 @@
     .btn-outline { background: #FFF; color: var(--ink); border: 2px solid rgba(30, 34, 56, 0.14); }
     .btn-block { width: 100%; }
 
-    /* Top Header Bar */
+    /* Top Header */
     .app-header {
       position: sticky;
       top: 0;
@@ -168,11 +161,7 @@
       gap: 10px;
       border-bottom: 1.5px solid rgba(30, 34, 56, 0.06);
     }
-    .header-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
+    .header-left { display: flex; align-items: center; gap: 10px; }
     .back-btn {
       width: 38px;
       height: 38px;
@@ -196,7 +185,7 @@
       gap: 5px;
     }
 
-    /* Screen 02: Welcome Screen */
+    /* Welcome & Age */
     .welcome-hero {
       text-align: center;
       padding: 28px 18px;
@@ -204,8 +193,6 @@
       border-radius: 28px;
       box-shadow: var(--shadow);
     }
-
-    /* Screen 03: Age Cards */
     .age-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -221,12 +208,9 @@
       box-shadow: var(--shadow);
       transition: transform 0.15s ease, border-color 0.15s ease;
     }
-    .age-card.selected {
-      border-color: #FF6B6B;
-      background: #FFF5F5;
-    }
+    .age-card.selected { border-color: #FF6B6B; background: #FFF5F5; }
 
-    /* Screen 04: Home Dashboard */
+    /* Home Dashboard */
     .hero-child-banner {
       background: linear-gradient(135deg, #3A86FF 0%, #14B8A6 100%);
       color: #fff;
@@ -255,9 +239,7 @@
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
     }
-    @media (min-width: 640px) {
-      .dash-grid { grid-template-columns: repeat(4, 1fr); }
-    }
+    @media (min-width: 640px) { .dash-grid { grid-template-columns: repeat(4, 1fr); } }
     .dash-tile {
       background: #FFFFFF;
       border-radius: 22px;
@@ -321,46 +303,16 @@
       place-items: center;
       font-size: 1.2rem;
     }
-    .bnav-btn.active {
-      color: #E63946;
-      background: #FFF1F2;
-    }
-    .bnav-btn.active .ico {
-      background: linear-gradient(135deg, #FF6B6B, #FF9F1C);
-      color: #fff;
-    }
+    .bnav-btn.active { color: #E63946; background: #FFF1F2; }
+    .bnav-btn.active .ico { background: linear-gradient(135deg, #FF6B6B, #FF9F1C); color: #fff; }
 
-    /* Category & Item Grids */
+    /* Grids & Tabs */
     .cat-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
       gap: 12px;
     }
-    .item-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
-      gap: 12px;
-    }
-    .learn-tile {
-      background: #fff;
-      border-radius: 20px;
-      padding: 14px 10px;
-      text-align: center;
-      box-shadow: var(--shadow);
-      cursor: pointer;
-      border: 2.5px solid transparent;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-    }
-    .learn-tile:active { transform: scale(0.95); }
-
-    .pill-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+    .pill-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
     .pill-tab {
       border: 2px solid rgba(30, 34, 56, 0.12);
       background: #fff;
@@ -371,24 +323,16 @@
       font-weight: 800;
       cursor: pointer;
     }
-    .pill-tab.active {
-      background: var(--ink);
-      color: #fff;
-      border-color: var(--ink);
-    }
+    .pill-tab.active { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-    /* Quiz Options */
-    .quiz-opts {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
+    /* Quiz */
+    .quiz-opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
     .quiz-choice {
       background: #fff;
       border: 3px solid rgba(30, 34, 56, 0.1);
       border-radius: 20px;
       padding: 16px 12px;
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 800;
       cursor: pointer;
       text-align: center;
@@ -397,11 +341,11 @@
     .quiz-choice.correct { background: #DCFCE7; border-color: #22C55E; }
     .quiz-choice.wrong { background: #FEE2E2; border-color: #EF4444; }
 
-    /* Canvas & Drawing */
+    /* Canvas */
     .canvas-box {
       position: relative;
       width: 100%;
-      max-width: 420px;
+      max-width: 400px;
       aspect-ratio: 1 / 1;
       margin: 0 auto;
       background: #fff;
@@ -440,7 +384,7 @@
       transition: width 0.25s ease;
     }
 
-    /* Modals (Screen Time Lock & Parent PIN Gate) */
+    /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -465,7 +409,7 @@
 </head>
 <body>
 
-  <!-- Shared Top App Header (hidden on Splash & Welcome) -->
+  <!-- Shared Top Header -->
   <header id="globalHeader" class="app-header" style="display:none;">
     <div class="header-left">
       <button id="globalBackBtn" class="back-btn" type="button" aria-label="পেছনে">⬅️</button>
@@ -482,16 +426,14 @@
 
   <!-- SCREEN 01: SPLASH SCREEN -->
   <section id="screenSplash" class="screen active">
-    <div class="splash-logo">
-      <span style="font-size:3.6rem;">🌈</span>
-    </div>
+    <div class="splash-logo"><span style="font-size:3.6rem;">🌈</span></div>
     <div>
       <h1 style="margin:0; font-size:1.85rem; font-weight:900; color:#1E2238;">মজায় মজায় শিখি</h1>
       <div style="font-weight:800; color:#FF6B6B; font-size:1.05rem; margin-top:4px;">Kids Learn • Version 2.0</div>
     </div>
     <div class="loader-bar"><div id="splashLoaderFill" class="loader-fill"></div></div>
-    <div id="splashStatusText" class="net-pill">🌐 অনলাইন পাঠশালা লোড হচ্ছে...</div>
-    <button id="splashAdvanceBtn" class="btn btn-primary" type="button" onclick="advanceFromSplash()" style="min-width:220px; font-size:1.08rem; margin-top:4px;">
+    <div id="splashStatusText" class="net-pill">🌐 পাঠশালা লোড হচ্ছে...</div>
+    <button class="btn btn-primary" type="button" onclick="advanceFromSplash()" style="min-width:220px; font-size:1.08rem; margin-top:4px;">
       এগিয়ে যান ➡️
     </button>
   </section>
@@ -532,7 +474,6 @@
   <!-- SCREEN 04: HOME DASHBOARD -->
   <section id="screenHome" class="screen">
     <div class="container">
-      <!-- 1. Child Avatar & Info -->
       <div class="hero-child-banner">
         <div style="display:flex; align-items:center; gap:12px;">
           <div id="homeAvatarIcon" class="avatar-circle" onclick="goScreen('screenAvatar')">🦁</div>
@@ -547,7 +488,6 @@
         <button class="btn" style="background:#FFF; color:#1E2238; padding:9px 12px; font-size:0.85rem;" type="button" onclick="goScreen('screenAvatar')">🎭 Avatar</button>
       </div>
 
-      <!-- 2. Today's Learning Goal -->
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
           <span style="font-weight:900;">🎯 আজকের শেখার লক্ষ্য</span>
@@ -556,7 +496,6 @@
         <div class="prog-bar"><div id="dailyGoalFill" class="prog-fill" style="width:0%;"></div></div>
       </div>
 
-      <!-- 3 to 10 Main Modules Grid -->
       <div class="dash-grid">
         <div class="dash-tile" onclick="openDailyChallenge()">
           <div class="dash-icon" style="background:#FEF3C7;">🔥</div>
@@ -600,7 +539,6 @@
         </div>
       </div>
 
-      <!-- Quick Access Cards for AI Quiz & Safe Educational Assistant -->
       <div class="dash-grid" style="grid-template-columns: repeat(2, 1fr);">
         <div class="card" style="background:linear-gradient(135deg,#F5F3FF,#EDE9FE); cursor:pointer;" onclick="goScreen('screenAIQuiz')">
           <div style="font-size:1.7rem;">🤖❓</div>
@@ -616,7 +554,7 @@
     </div>
   </section>
 
-  <!-- SCREEN 05: LEARN বিভাগ (13 Topics) -->
+  <!-- SCREEN 05: LEARN বিভাগ -->
   <section id="screenLearn" class="screen">
     <div class="container">
       <div class="card">
@@ -627,7 +565,7 @@
     </div>
   </section>
 
-  <!-- SCREEN 06: LESSON DETAILS (Interactive Lesson Viewer + Voice Selector) -->
+  <!-- SCREEN 06: LESSON DETAILS -->
   <section id="screenLesson" class="screen">
     <div class="container">
       <div class="card" style="text-align:center;">
@@ -639,7 +577,6 @@
         <div id="lessonIllustration" style="font-size:5rem; line-height:1.2; margin:12px 0;">🍎</div>
         <p id="lessonDescBn" style="font-size:1.1rem; font-weight:800; color:var(--ink); line-height:1.55; margin:8px 0 14px;">বাংলা পরিচিতি</p>
 
-        <!-- Voice Selector: বাংলা / English / Arabic -->
         <div class="pill-tabs" style="justify-content:center; margin-bottom:12px;" id="lessonVoiceBar">
           <button type="button" class="pill-tab active" data-vlang="bn">🇧🇩 বাংলা ভয়েস</button>
           <button type="button" class="pill-tab" data-vlang="en">🇬🇧 English Voice</button>
@@ -657,7 +594,7 @@
     </div>
   </section>
 
-  <!-- EXPLORE HUB (Routes to Screens 07, 09, 10, 14, 15, 16) -->
+  <!-- EXPLORE HUB -->
   <section id="screenExplore" class="screen">
     <div class="container">
       <div class="card">
@@ -1065,23 +1002,19 @@
         </div>
       </div>
 
-      <!-- Active Child Switcher -->
       <div class="card">
         <div style="font-weight:900; margin-bottom:8px;">👶 সক্রিয় শিশুর প্রোফাইল নির্বাচন করুন:</div>
         <div id="pdChildSwitcher" class="pill-tabs"></div>
       </div>
 
-      <!-- Summary Metrics -->
       <div class="cat-grid" id="pdMetricsGrid"></div>
 
-      <!-- Subject-wise Score & Weak Area -->
       <div class="card">
         <h3 style="margin:0 0 8px; font-weight:900;">📊 Subject-wise Score ও Weak Area</h3>
         <div id="pdWeakAreaBanner" style="background:#FEF2F2; color:#B91C1C; padding:10px 12px; border-radius:14px; font-weight:800; margin-bottom:10px;"></div>
         <div id="pdSubjectBars"></div>
       </div>
 
-      <!-- Weekly / Monthly Report & Cloud/Premium Controls -->
       <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
         <div>
           <div style="font-weight:900;">☁️ Cloud Backup &amp; 👑 Premium Status</div>
@@ -1162,23 +1095,13 @@
     </div>
   </section>
 
-  <!-- MOBILE BOTTOM NAVIGATION (5 TABS: হোম, শিখি, খেলি, অগ্রগতি, প্রোফাইল) -->
+  <!-- MOBILE BOTTOM NAVIGATION (5 TABS) -->
   <nav id="bottomNav" class="bottom-nav" aria-label="প্রধান নেভিগেশন">
-    <button class="bnav-btn active" data-target="screenHome" type="button">
-      <span class="ico">🏠</span><span>হোম</span>
-    </button>
-    <button class="bnav-btn" data-target="screenLearn" type="button">
-      <span class="ico">📚</span><span>শিখি</span>
-    </button>
-    <button class="bnav-btn" data-target="screenPlay" type="button">
-      <span class="ico">🎮</span><span>খেলি</span>
-    </button>
-    <button class="bnav-btn" data-target="screenProgress" type="button">
-      <span class="ico">📈</span><span>অগ্রগতি</span>
-    </button>
-    <button class="bnav-btn" data-target="screenAvatar" type="button">
-      <span class="ico">🧒</span><span>প্রোফাইল</span>
-    </button>
+    <button class="bnav-btn active" data-target="screenHome" type="button"><span class="ico">🏠</span><span>হোম</span></button>
+    <button class="bnav-btn" data-target="screenLearn" type="button"><span class="ico">📚</span><span>শিখি</span></button>
+    <button class="bnav-btn" data-target="screenPlay" type="button"><span class="ico">🎮</span><span>খেলি</span></button>
+    <button class="bnav-btn" data-target="screenProgress" type="button"><span class="ico">📈</span><span>অগ্রগতি</span></button>
+    <button class="bnav-btn" data-target="screenAvatar" type="button"><span class="ico">🧒</span><span>প্রোফাইল</span></button>
   </nav>
 
   <!-- PARENT PIN QUICK GATE MODAL -->
@@ -1197,7 +1120,7 @@
     </div>
   </div>
 
-  <!-- SCREEN TIME LIMIT / BREAK REMINDER MODAL -->
+  <!-- SCREEN TIME LIMIT MODAL -->
   <div id="timeLockModal" class="modal-backdrop">
     <div class="modal-card">
       <div style="font-size:3rem;">⏰😴</div>
@@ -1209,58 +1132,53 @@
   </div>
 
   <script>
-    const PALETTE = [
-      "#FF6B6B", "#FF9F1C", "#2EC4B6", "#3A86FF",
-      "#8338EC", "#FF006E", "#43AA8B", "#F77F00", "#118AB2"
-    ];
-
     const BN_VOWELS = [
-      { char: "অ", word: "অজগর", emoji: "🐍", speakBn: "অ, অজগর", speakPhonetic: "O, Ojogor", altWords: [{ word: "অলংকার", emoji: "📿", speakBn: "অ, অলংকার" }, { word: "অতিথি", emoji: "🙋", speakBn: "অ, অতিথি" }] },
-      { char: "আ", word: "আম", emoji: "🥭", speakBn: "আ, আম", speakPhonetic: "Aa, Aam", altWords: [{ word: "আনারস", emoji: "🍍", speakBn: "আ, আনারস" }, { word: "আকাশ", emoji: "🌤️", speakBn: "আ, আকাশ" }] },
-      { char: "ই", word: "ইঁদুর", emoji: "🐭", speakBn: "ই, ইঁদুর", speakPhonetic: "I, Indur", altWords: [{ word: "ইলিশ", emoji: "🐟", speakBn: "ই, ইলিশ" }, { word: "ইট", emoji: "🧱", speakBn: "ই, ইট" }] },
-      { char: "ঈ", word: "ঈগল", emoji: "🦅", speakBn: "ঈ, ঈগল", speakPhonetic: "Ee, Eagle", altWords: [{ word: "ঈদ", emoji: "🌙", speakBn: "ঈ, ঈদ" }] },
-      { char: "উ", word: "উট", emoji: "🐪", speakBn: "উ, উট", speakPhonetic: "U, Oot", altWords: [{ word: "উপহার", emoji: "🎁", speakBn: "উ, উপহার" }, { word: "উড়োজাহাজ", emoji: "✈️", speakBn: "উ, উড়োজাহাজ" }] },
+      { char: "অ", word: "অজগর", emoji: "🐍", speakBn: "অ, অজগর", speakPhonetic: "O, Ojogor" },
+      { char: "আ", word: "আম", emoji: "🥭", speakBn: "আ, আম", speakPhonetic: "Aa, Aam" },
+      { char: "ই", word: "ইঁদুর", emoji: "🐭", speakBn: "ই, ইঁদুর", speakPhonetic: "I, Indur" },
+      { char: "ঈ", word: "ঈগল", emoji: "🦅", speakBn: "ঈ, ঈগল", speakPhonetic: "Ee, Eagle" },
+      { char: "উ", word: "উট", emoji: "🐪", speakBn: "উ, উট", speakPhonetic: "U, Oot" },
       { char: "ঊ", word: "ঊষা", emoji: "🌅", speakBn: "ঊ, ঊষা", speakPhonetic: "Oo, Usha" },
       { char: "ঋ", word: "ঋষি", emoji: "🧘", speakBn: "ঋ, ঋষি", speakPhonetic: "Ri, Rishi" },
-      { char: "এ", word: "একতারা", emoji: "🎸", speakBn: "এ, একতারা", speakPhonetic: "E, Ektara", altWords: [{ word: "এক", emoji: "1️⃣", speakBn: "এ, এক" }, { word: "এলিয়েন", emoji: "👽", speakBn: "এ, এলিয়েন" }] },
+      { char: "এ", word: "একতারা", emoji: "🎸", speakBn: "এ, একতারা", speakPhonetic: "E, Ektara" },
       { char: "ঐ", word: "ঐরাবত", emoji: "🐘", speakBn: "ঐ, ঐরাবত", speakPhonetic: "Oi, Oirabot" },
-      { char: "ও", word: "ওলকপি", emoji: "🥬", speakBn: "ও, ওলকপি", speakPhonetic: "O, Olkopi", altWords: [{ word: "ওজন", emoji: "⚖️", speakBn: "ও, ওজন" }] },
+      { char: "ও", word: "ওলকপি", emoji: "🥬", speakBn: "ও, ওলকপি", speakPhonetic: "O, Olkopi" },
       { char: "ঔ", word: "ঔষধ", emoji: "💊", speakBn: "ঔ, ঔষধ", speakPhonetic: "Ou, Oushodh" }
     ];
 
     const BN_CONSONANTS = [
-      { char: "ক", word: "কলা", emoji: "🍌", speakBn: "ক, কলা", speakPhonetic: "Ko, Kola", altWords: [{ word: "কুকুর", emoji: "🐕", speakBn: "ক, কুকুর" }, { word: "কচ্ছপ", emoji: "🐢", speakBn: "ক, কচ্ছপ" }] },
-      { char: "খ", word: "খরগোশ", emoji: "🐇", speakBn: "খ, খরগোশ", speakPhonetic: "Kho, Khorgosh", altWords: [{ word: "খেজুর", emoji: "🌴", speakBn: "খ, খেজুর" }] },
-      { char: "গ", word: "গরু", emoji: "🐄", speakBn: "গ, গরু", speakPhonetic: "Go, Goru", altWords: [{ word: "গাজর", emoji: "🥕", speakBn: "গ, গাজর" }, { word: "গান", emoji: "🎵", speakBn: "গ, গান" }] },
-      { char: "ঘ", word: "ঘর", emoji: "🏠", speakBn: "ঘ, ঘর", speakPhonetic: "Gho, Ghor", altWords: [{ word: "ঘড়ি", emoji: "⏰", speakBn: "ঘ, ঘড়ি" }] },
+      { char: "ক", word: "কলা", emoji: "🍌", speakBn: "ক, কলা", speakPhonetic: "Ko, Kola" },
+      { char: "খ", word: "খরগোশ", emoji: "🐇", speakBn: "খ, খরগোশ", speakPhonetic: "Kho, Khorgosh" },
+      { char: "গ", word: "গরু", emoji: "🐄", speakBn: "গ, গরু", speakPhonetic: "Go, Goru" },
+      { char: "ঘ", word: "ঘর", emoji: "🏠", speakBn: "ঘ, ঘর", speakPhonetic: "Gho, Ghor" },
       { char: "ঙ", word: "ব্যাঙ", emoji: "🐸", speakBn: "ব্যাঙ", speakPhonetic: "Byang" },
-      { char: "চ", word: "চাঁদ", emoji: "🌙", speakBn: "চ, চাঁদ", speakPhonetic: "Cho, Chaand", altWords: [{ word: "চশমা", emoji: "👓", speakBn: "চ, চশমা" }, { word: "চাবি", emoji: "🔑", speakBn: "চ, চাবি" }] },
-      { char: "ছ", word: "ছাতা", emoji: "☂️", speakBn: "ছ, ছাতা", speakPhonetic: "Chho, Chhata", altWords: [{ word: "ছবি", emoji: "🖼️", speakBn: "ছ, ছবি" }] },
-      { char: "জ", word: "জাহাজ", emoji: "🚢", speakBn: "জ, জাহাজ", speakPhonetic: "Jo, Jahaj", altWords: [{ word: "জল", emoji: "💧", speakBn: "জ, জল" }, { word: "জামা", emoji: "👕", speakBn: "জ, জামা" }] },
+      { char: "চ", word: "চাঁদ", emoji: "🌙", speakBn: "চ, চাঁদ", speakPhonetic: "Cho, Chaand" },
+      { char: "ছ", word: "ছাতা", emoji: "☂️", speakBn: "ছ, ছাতা", speakPhonetic: "Chho, Chhata" },
+      { char: "জ", word: "জাহাজ", emoji: "🚢", speakBn: "জ, জাহাজ", speakPhonetic: "Jo, Jahaj" },
       { char: "ঝ", word: "ঝর্ণা", emoji: "⛲", speakBn: "ঝ, ঝর্ণা", speakPhonetic: "Jho, Jhorna" },
       { char: "ঞ", word: "মিঞা", emoji: "🐱", speakBn: "মিঞা", speakPhonetic: "Miya" },
-      { char: "ট", word: "টিয়া", emoji: "🦜", speakBn: "ট, টিয়া", speakPhonetic: "To, Tiya", altWords: [{ word: "টমেটো", emoji: "🍅", speakBn: "ট, টমেটো" }] },
+      { char: "ট", word: "টিয়া", emoji: "🦜", speakBn: "ট, টিয়া", speakPhonetic: "To, Tiya" },
       { char: "ঠ", word: "ঠেলাগাড়ি", emoji: "🛒", speakBn: "ঠ, ঠেলাগাড়ি", speakPhonetic: "Tho, Thelagari" },
-      { char: "ড", word: "ডিম", emoji: "🥚", speakBn: "ড, ডিম", speakPhonetic: "Do, Dim", altWords: [{ word: "ডাব", emoji: "🥥", speakBn: "ড, ডাব" }] },
+      { char: "ড", word: "ডিম", emoji: "🥚", speakBn: "ড, ডিম", speakPhonetic: "Do, Dim" },
       { char: "ঢ", word: "ঢোল", emoji: "🥁", speakBn: "ঢ, ঢোল", speakPhonetic: "Dho, Dhol" },
       { char: "ণ", word: "হরিণ", emoji: "🦌", speakBn: "ণ, হরিণ", speakPhonetic: "No, Horin" },
-      { char: "ত", word: "তারা", emoji: "⭐", speakBn: "ত, তারা", speakPhonetic: "To, Tara", altWords: [{ word: "তরমুজ", emoji: "🍉", speakBn: "ত, তরমুজ" }] },
+      { char: "ত", word: "তারা", emoji: "⭐", speakBn: "ত, তারা", speakPhonetic: "To, Tara" },
       { char: "থ", word: "থালা", emoji: "🍽️", speakBn: "থ, থালা", speakPhonetic: "Tho, Thala" },
-      { char: "দ", word: "দোয়েল", emoji: "🐦", speakBn: "দ, দোয়েল", speakPhonetic: "Do, Doyel", altWords: [{ word: "দরজা", emoji: "🚪", speakBn: "দ, দরজা" }] },
+      { char: "দ", word: "দোয়েল", emoji: "🐦", speakBn: "দ, দোয়েল", speakPhonetic: "Do, Doyel" },
       { char: "ধ", word: "ধান", emoji: "🌾", speakBn: "ধ, ধান", speakPhonetic: "Dho, Dhaan" },
-      { char: "ন", word: "নৌকা", emoji: "⛵", speakBn: "ন, নৌকা", speakPhonetic: "No, Nouka", altWords: [{ word: "নাক", emoji: "👃", speakBn: "ন, নাক" }] },
-      { char: "প", word: "পাখি", emoji: "🕊️", speakBn: "প, পাখি", speakPhonetic: "Po, Pakhi", altWords: [{ word: "পাতা", emoji: "🍃", speakBn: "প, পাতা" }, { word: "পেন্সিল", emoji: "✏️", speakBn: "প, পেন্সিল" }] },
-      { char: "ফ", word: "ফুল", emoji: "🌸", speakBn: "ফ, ফুল", speakPhonetic: "Pho, Phool", altWords: [{ word: "ফল", emoji: "🍓", speakBn: "ফ, ফল" }] },
-      { char: "ব", word: "বল", emoji: "⚽", speakBn: "ব, বল", speakPhonetic: "Bo, Ball", altWords: [{ word: "বই", emoji: "📘", speakBn: "ব, বই" }, { word: "বাঘ", emoji: "🐯", speakBn: "ব, বাঘ" }] },
+      { char: "ন", word: "নৌকা", emoji: "⛵", speakBn: "ন, নৌকা", speakPhonetic: "No, Nouka" },
+      { char: "প", word: "পাখি", emoji: "🕊️", speakBn: "প, পাখি", speakPhonetic: "Po, Pakhi" },
+      { char: "ফ", word: "ফুল", emoji: "🌸", speakBn: "ফ, ফুল", speakPhonetic: "Pho, Phool" },
+      { char: "ব", word: "বল", emoji: "⚽", speakBn: "ব, বল", speakPhonetic: "Bo, Ball" },
       { char: "ভ", word: "ভাল্লুক", emoji: "🐻", speakBn: "ভ, ভাল্লুক", speakPhonetic: "Bho, Bhalluk" },
-      { char: "ম", word: "মাছ", emoji: "🐟", speakBn: "ম, মাছ", speakPhonetic: "Mo, Machh", altWords: [{ word: "ময়ূর", emoji: "🦚", speakBn: "ম, ময়ূর" }, { word: "মৌমাছি", emoji: "🐝", speakBn: "ম, মৌমাছি" }] },
+      { char: "ম", word: "মাছ", emoji: "🐟", speakBn: "ম, মাছ", speakPhonetic: "Mo, Machh" },
       { char: "য", word: "যাতা", emoji: "⚙️", speakBn: "য, যাতা", speakPhonetic: "Jo, Jata" },
-      { char: "র", word: "রকেট", emoji: "🚀", speakBn: "র, রকেট", speakPhonetic: "Ro, Rocket", altWords: [{ word: "রঙ", emoji: "🖍️", speakBn: "র, রঙ" }] },
-      { char: "ল", word: "লেবু", emoji: "🍋", speakBn: "ল, লেবু", speakPhonetic: "Lo, Lebu", altWords: [{ word: "লতা", emoji: "🌿", speakBn: "ল, লতা" }] },
+      { char: "র", word: "রকেট", emoji: "🚀", speakBn: "র, রকেট", speakPhonetic: "Ro, Rocket" },
+      { char: "ল", word: "লেবু", emoji: "🍋", speakBn: "ল, লেবু", speakPhonetic: "Lo, Lebu" },
       { char: "শ", word: "শাপলা", emoji: "🪷", speakBn: "শ, শাপলা", speakPhonetic: "Sho, Shapla" },
       { char: "ষ", word: "ষাঁড়", emoji: "🐂", speakBn: "ষ, ষাঁড়", speakPhonetic: "Sho, Shaar" },
-      { char: "স", word: "সূর্য", emoji: "☀️", speakBn: "স, সূর্য", speakPhonetic: "So, Shurjo", altWords: [{ word: "সাপ", emoji: "🐍", speakBn: "স, সাপ" }] },
-      { char: "হ", word: "হাতি", emoji: "🐘", speakBn: "হ, হাতি", speakPhonetic: "Ho, Hati", altWords: [{ word: "হাসি", emoji: "😄", speakBn: "হ, হাসি" }] },
+      { char: "স", word: "সূর্য", emoji: "☀️", speakBn: "স, সূর্য", speakPhonetic: "So, Shurjo" },
+      { char: "হ", word: "হাতি", emoji: "🐘", speakBn: "হ, হাতি", speakPhonetic: "Ho, Hati" },
       { char: "ড়", word: "ঘুড়ি", emoji: "🪁", speakBn: "ঘুড়ি", speakPhonetic: "Ghuri" },
       { char: "ঢ়", word: "আষাঢ়", emoji: "🌧️", speakBn: "আষাঢ়", speakPhonetic: "Asharh" },
       { char: "য়", word: "পায়রা", emoji: "🕊️", speakBn: "পায়রা", speakPhonetic: "Payra" },
@@ -1270,49 +1188,30 @@
       { char: "ঁ", word: "বাঁশি", emoji: "🪈", speakBn: "বাঁশি", speakPhonetic: "Banshi" }
     ];
 
-    const ANIMALS_BIRDS = [
-      { char: "বাঘ", word: "Tiger (বাঘ)", emoji: "🐯", speakBn: "বাঘ! গর্জন করে বাঘ", speakEn: "Tiger! Roars like a tiger", speakPhonetic: "Bagh! Gorjon kore bagh" },
-      { char: "সিংহ", word: "Lion (সিংহ)", emoji: "🦁", speakBn: "সিংহ! বনের রাজা সিংহ", speakEn: "Lion! King of the jungle", speakPhonetic: "Singho! Boner raja singho" },
-      { char: "হাতি", word: "Elephant (হাতি)", emoji: "🐘", speakBn: "হাতি! লম্বা শুঁড়ওয়ালা হাতি", speakEn: "Elephant! Big and gentle", speakPhonetic: "Hati! Lomba shurwala hati" },
-      { char: "গরু", word: "Cow (গরু)", emoji: "🐄", speakBn: "গরু! হাম্বা ডাকে গরু", speakEn: "Cow! Says moo", speakPhonetic: "Goru! Hamba dake goru" },
-      { char: "বিড়াল", word: "Cat (বিড়াল)", emoji: "🐱", speakBn: "বিড়াল! মিউ মিউ ডাকে বিড়াল", speakEn: "Cat! Says meow", speakPhonetic: "Biral! Meu meu dake biral" },
-      { char: "কুকুর", word: "Dog (কুকুর)", emoji: "🐶", speakBn: "কুকুর! ঘেউ ঘেউ ডাকে কুকুর", speakEn: "Dog! Says woof", speakPhonetic: "Kukur! Gheu gheu dake kukur" },
-      { char: "খরগোশ", word: "Rabbit (খরগোশ)", emoji: "🐇", speakBn: "খরগোশ! লাফিয়ে চলে খরগোশ", speakEn: "Rabbit! Hops so fast", speakPhonetic: "Khorgosh! Lafiye chole khorgosh" },
-      { char: "বানর", word: "Monkey (বানর)", emoji: "🐒", speakBn: "বানর! গাছে চড়ে বানর", speakEn: "Monkey! Climbs trees", speakPhonetic: "Banor! Gache chore banor" },
-      { char: "হরিণ", word: "Deer (হরিণ)", emoji: "🦌", speakBn: "হরিণ! সুন্দর ছোটে হরিণ", speakEn: "Deer! Runs gracefully", speakPhonetic: "Horin! Shundor chhote horin" },
-      { char: "ঘোড়া", word: "Horse (ঘোড়া)", emoji: "🐴", speakBn: "ঘোড়া! দ্রুত ছোটে ঘোড়া", speakEn: "Horse! Gallops fast", speakPhonetic: "Ghora! Druto chhote ghora" },
-      { char: "দোয়েল", word: "Magpie Robin (দোয়েল)", emoji: "🐦", speakBn: "দোয়েল! আমাদের জাতীয় পাখি দোয়েল", speakEn: "Magpie robin! Sweet singing bird", speakPhonetic: "Doyel! Amader jatiyo pakhi doyel" },
-      { char: "টিয়া", word: "Parrot (টিয়া)", emoji: "🦜", speakBn: "টিয়া! সবুজ পালকের টিয়া", speakEn: "Parrot! Bright green bird", speakPhonetic: "Tiya! Shobuj paloker tiya" },
-      { char: "ময়ূর", word: "Peacock (ময়ূর)", emoji: "🦚", speakBn: "ময়ূর! পেখম মেলে ময়ূর", speakEn: "Peacock! Beautiful feathers", speakPhonetic: "Moyur! Pekhom mele moyur" },
-      { char: "হাঁস", word: "Duck (হাঁস)", emoji: "🦆", speakBn: "হাঁস! জলে সাঁতার কাটে হাঁস", speakEn: "Duck! Swims in water", speakPhonetic: "Hansh! Jole satar kate hansh" },
-      { char: "মুরগি", word: "Rooster (মুরগি)", emoji: "🐓", speakBn: "মুরগি! সকালে ডাকে মুরগি", speakEn: "Rooster! Crows in the morning", speakPhonetic: "Murgi! Shokale dake murgi" },
-      { char: "পেঁচা", word: "Owl (পেঁচা)", emoji: "🦉", speakBn: "পেঁচা! বড় চোখের পেঁচা", speakEn: "Owl! Big round eyes", speakPhonetic: "Pecha! Boro chokher pecha" }
-    ];
-
     const EN_ALPHA = [
-      { char: "A", lower: "a", word: "Apple", emoji: "🍎", speakEn: "Capital A, small a for Apple" , altWords: [{"word": "Ant", "emoji": "🐜", "speakEn": "A for Ant"}, {"word": "Airplane", "emoji": "✈️", "speakEn": "A for Airplane"}] },
-      { char: "B", lower: "b", word: "Ball", emoji: "⚽", speakEn: "Capital B, small b for Ball" , altWords: [{"word": "Bear", "emoji": "🧸", "speakEn": "B for Bear"}, {"word": "Banana", "emoji": "🍌", "speakEn": "B for Banana"}] },
-      { char: "C", lower: "c", word: "Cat", emoji: "🐱", speakEn: "Capital C, small c for Cat" , altWords: [{"word": "Car", "emoji": "🚗", "speakEn": "C for Car"}, {"word": "Cake", "emoji": "🎂", "speakEn": "C for Cake"}] },
-      { char: "D", lower: "d", word: "Dog", emoji: "🐶", speakEn: "Capital D, small d for Dog" , altWords: [{"word": "Duck", "emoji": "🦆", "speakEn": "D for Duck"}, {"word": "Drum", "emoji": "🥁", "speakEn": "D for Drum"}] },
-      { char: "E", lower: "e", word: "Elephant", emoji: "🐘", speakEn: "Capital E, small e for Elephant" , altWords: [{"word": "Egg", "emoji": "🥚", "speakEn": "E for Egg"}] },
-      { char: "F", lower: "f", word: "Fish", emoji: "🐟", speakEn: "Capital F, small f for Fish" , altWords: [{"word": "Frog", "emoji": "🐸", "speakEn": "F for Frog"}, {"word": "Flower", "emoji": "🌸", "speakEn": "F for Flower"}] },
-      { char: "G", lower: "g", word: "Grapes", emoji: "🍇", speakEn: "Capital G, small g for Grapes" , altWords: [{"word": "Goat", "emoji": "🐐", "speakEn": "G for Goat"}] },
-      { char: "H", lower: "h", word: "Horse", emoji: "🐴", speakEn: "Capital H, small h for Horse" , altWords: [{"word": "Hat", "emoji": "🎩", "speakEn": "H for Hat"}, {"word": "House", "emoji": "🏠", "speakEn": "H for House"}] },
-      { char: "I", lower: "i", word: "Ice Cream", emoji: "🍨", speakEn: "Capital I, small i for Ice Cream" , altWords: [{"word": "Igloo", "emoji": "🏔️", "speakEn": "I for Igloo"}] },
-      { char: "J", lower: "j", word: "Juice", emoji: "🧃", speakEn: "Capital J, small j for Juice" , altWords: [{"word": "Jam", "emoji": "🍓", "speakEn": "J for Jam"}] },
-      { char: "K", lower: "k", word: "Kite", emoji: "🪁", speakEn: "Capital K, small k for Kite" , altWords: [{"word": "Key", "emoji": "🔑", "speakEn": "K for Key"}, {"word": "Koala", "emoji": "🐨", "speakEn": "K for Koala"}] },
-      { char: "L", lower: "l", word: "Lion", emoji: "🦁", speakEn: "Capital L, small l for Lion" , altWords: [{"word": "Leaf", "emoji": "🍃", "speakEn": "L for Leaf"}] },
-      { char: "M", lower: "m", word: "Mango", emoji: "🥭", speakEn: "Capital M, small m for Mango" , altWords: [{"word": "Moon", "emoji": "🌙", "speakEn": "M for Moon"}, {"word": "Monkey", "emoji": "🐒", "speakEn": "M for Monkey"}] },
-      { char: "N", lower: "n", word: "Nest", emoji: "🪺", speakEn: "Capital N, small n for Nest" , altWords: [{"word": "Nose", "emoji": "👃", "speakEn": "N for Nose"}] },
-      { char: "O", lower: "o", word: "Orange", emoji: "🍊", speakEn: "Capital O, small o for Orange" , altWords: [{"word": "Owl", "emoji": "🦉", "speakEn": "O for Owl"}] },
-      { char: "P", lower: "p", word: "Parrot", emoji: "🦜", speakEn: "Capital P, small p for Parrot" , altWords: [{"word": "Panda", "emoji": "🐼", "speakEn": "P for Panda"}, {"word": "Pizza", "emoji": "🍕", "speakEn": "P for Pizza"}] },
+      { char: "A", lower: "a", word: "Apple", emoji: "🍎", speakEn: "Capital A, small a for Apple" },
+      { char: "B", lower: "b", word: "Ball", emoji: "⚽", speakEn: "Capital B, small b for Ball" },
+      { char: "C", lower: "c", word: "Cat", emoji: "🐱", speakEn: "Capital C, small c for Cat" },
+      { char: "D", lower: "d", word: "Dog", emoji: "🐶", speakEn: "Capital D, small d for Dog" },
+      { char: "E", lower: "e", word: "Elephant", emoji: "🐘", speakEn: "Capital E, small e for Elephant" },
+      { char: "F", lower: "f", word: "Fish", emoji: "🐟", speakEn: "Capital F, small f for Fish" },
+      { char: "G", lower: "g", word: "Grapes", emoji: "🍇", speakEn: "Capital G, small g for Grapes" },
+      { char: "H", lower: "h", word: "Horse", emoji: "🐴", speakEn: "Capital H, small h for Horse" },
+      { char: "I", lower: "i", word: "Ice Cream", emoji: "🍨", speakEn: "Capital I, small i for Ice Cream" },
+      { char: "J", lower: "j", word: "Juice", emoji: "🧃", speakEn: "Capital J, small j for Juice" },
+      { char: "K", lower: "k", word: "Kite", emoji: "🪁", speakEn: "Capital K, small k for Kite" },
+      { char: "L", lower: "l", word: "Lion", emoji: "🦁", speakEn: "Capital L, small l for Lion" },
+      { char: "M", lower: "m", word: "Mango", emoji: "🥭", speakEn: "Capital M, small m for Mango" },
+      { char: "N", lower: "n", word: "Nest", emoji: "🪺", speakEn: "Capital N, small n for Nest" },
+      { char: "O", lower: "o", word: "Orange", emoji: "🍊", speakEn: "Capital O, small o for Orange" },
+      { char: "P", lower: "p", word: "Parrot", emoji: "🦜", speakEn: "Capital P, small p for Parrot" },
       { char: "Q", lower: "q", word: "Queen", emoji: "👑", speakEn: "Capital Q, small q for Queen" },
-      { char: "R", lower: "r", word: "Rabbit", emoji: "🐇", speakEn: "Capital R, small r for Rabbit" , altWords: [{"word": "Rainbow", "emoji": "🌈", "speakEn": "R for Rainbow"}] },
-      { char: "S", lower: "s", word: "Sun", emoji: "☀️", speakEn: "Capital S, small s for Sun" , altWords: [{"word": "Star", "emoji": "⭐", "speakEn": "S for Star"}, {"word": "Ship", "emoji": "🚢", "speakEn": "S for Ship"}] },
-      { char: "T", lower: "t", word: "Tiger", emoji: "🐯", speakEn: "Capital T, small t for Tiger" , altWords: [{"word": "Train", "emoji": "🚂", "speakEn": "T for Train"}, {"word": "Tree", "emoji": "🌳", "speakEn": "T for Tree"}] },
-      { char: "U", lower: "u", word: "Umbrella", emoji: "☂️", speakEn: "Capital U, small u for Umbrella" , altWords: [{"word": "Unicorn", "emoji": "🦄", "speakEn": "U for Unicorn"}] },
+      { char: "R", lower: "r", word: "Rabbit", emoji: "🐇", speakEn: "Capital R, small r for Rabbit" },
+      { char: "S", lower: "s", word: "Sun", emoji: "☀️", speakEn: "Capital S, small s for Sun" },
+      { char: "T", lower: "t", word: "Tiger", emoji: "🐯", speakEn: "Capital T, small t for Tiger" },
+      { char: "U", lower: "u", word: "Umbrella", emoji: "☂️", speakEn: "Capital U, small u for Umbrella" },
       { char: "V", lower: "v", word: "Van", emoji: "🚐", speakEn: "Capital V, small v for Van" },
-      { char: "W", lower: "w", word: "Whale", emoji: "🐳", speakEn: "Capital W, small w for Whale" , altWords: [{"word": "Watch", "emoji": "⌚", "speakEn": "W for Watch"}] },
+      { char: "W", lower: "w", word: "Whale", emoji: "🐳", speakEn: "Capital W, small w for Whale" },
       { char: "X", lower: "x", word: "Xylophone", emoji: "🎹", speakEn: "Capital X, small x for Xylophone" },
       { char: "Y", lower: "y", word: "Yak", emoji: "🦬", speakEn: "Capital Y, small y for Yak" },
       { char: "Z", lower: "z", word: "Zebra", emoji: "🦓", speakEn: "Capital Z, small z for Zebra" }
@@ -1328,17 +1227,7 @@
       { char: "৭", word: "৭টি প্রজাপতি", emoji: "🦋", count: 7, speakBn: "সাত! ৭টি প্রজাপতি" },
       { char: "৮", word: "৮টি কলা", emoji: "🍌", count: 8, speakBn: "আট! ৮টি কলা" },
       { char: "৯", word: "৯টি হৃদয়", emoji: "❤️", count: 9, speakBn: "নয়! ৯টি হৃদয়" },
-      { char: "১০", word: "১০টি বেলুন", emoji: "🎈", count: 10, speakBn: "দশ! ১০টি বেলুন" },
-      { char: "১১", word: "১১টি বল", emoji: "⚽", count: 11, speakBn: "এগারো! ১১টি বল" },
-      { char: "১২", word: "১২টি তারা", emoji: "⭐", count: 12, speakBn: "বারো! ১২টি তারা" },
-      { char: "১৩", word: "১৩টি ফুল", emoji: "🌸", count: 13, speakBn: "তেরো! ১৩টি ফুল" },
-      { char: "১৪", word: "১৪টি আপেল", emoji: "🍎", count: 14, speakBn: "চৌদ্দ! ১৪টি আপেল" },
-      { char: "১৫", word: "১৫টি পাখি", emoji: "🐦", count: 15, speakBn: "পনেরো! ১৫টি পাখি" },
-      { char: "১৬", word: "১৬টি কলা", emoji: "🍌", count: 16, speakBn: "ষোলো! ১৬টি কলা" },
-      { char: "১৭", word: "১৭টি বেলুন", emoji: "🎈", count: 17, speakBn: "সতেরো! ১৭টি বেলুন" },
-      { char: "১৮", word: "১৮টি হৃদয়", emoji: "❤️", count: 18, speakBn: "আঠারো! ১৮টি হৃদয়" },
-      { char: "১৯", word: "১৯টি সূর্য", emoji: "☀️", count: 19, speakBn: "উনিশ! ১৯টি সূর্য" },
-      { char: "২০", word: "২০টি প্রজাপতি", emoji: "🦋", count: 20, speakBn: "বিশ! ২০টি প্রজাপতি" }
+      { char: "১০", word: "১০টি বেলুন", emoji: "🎈", count: 10, speakBn: "দশ! ১০টি বেলুন" }
     ];
 
     const EN_NUMS = [
@@ -1351,71 +1240,11 @@
       { char: "7", word: "7 Butterflies", emoji: "🦋", count: 7, speakEn: "Seven! 7 Butterflies" },
       { char: "8", word: "8 Bananas", emoji: "🍌", count: 8, speakEn: "Eight! 8 Bananas" },
       { char: "9", word: "9 Hearts", emoji: "❤️", count: 9, speakEn: "Nine! 9 Hearts" },
-      { char: "10", word: "10 Balloons", emoji: "🎈", count: 10, speakEn: "Ten! 10 Balloons" },
-      { char: "11", word: "11 Balls", emoji: "⚽", count: 11, speakEn: "Eleven! 11 Balls" },
-      { char: "12", word: "12 Stars", emoji: "⭐", count: 12, speakEn: "Twelve! 12 Stars" },
-      { char: "13", word: "13 Flowers", emoji: "🌸", count: 13, speakEn: "Thirteen! 13 Flowers" },
-      { char: "14", word: "14 Apples", emoji: "🍎", count: 14, speakEn: "Fourteen! 14 Apples" },
-      { char: "15", word: "15 Birds", emoji: "🐦", count: 15, speakEn: "Fifteen! 15 Birds" },
-      { char: "16", word: "16 Bananas", emoji: "🍌", count: 16, speakEn: "Sixteen! 16 Bananas" },
-      { char: "17", word: "17 Balloons", emoji: "🎈", count: 17, speakEn: "Seventeen! 17 Balloons" },
-      { char: "18", word: "18 Hearts", emoji: "❤️", count: 18, speakEn: "Eighteen! 18 Hearts" },
-      { char: "19", word: "19 Suns", emoji: "☀️", count: 19, speakEn: "Nineteen! 19 Suns" },
-      { char: "20", word: "20 Butterflies", emoji: "🦋", count: 20, speakEn: "Twenty! 20 Butterflies" }
+      { char: "10", word: "10 Balloons", emoji: "🎈", count: 10, speakEn: "Ten! 10 Balloons" }
     ];
-
-    const COLORS_LIST = [
-      { char: "লাল", word: "Red (লাল)", hex: "#FF3B30", speakBn: "লাল রঙ, খুব সুন্দর লাল!", speakEn: "Red, bright red!", speakPhonetic: "Lal rong, khub shundor lal!" },
-      { char: "নীল", word: "Blue (নীল)", hex: "#007AFF", speakBn: "নীল রঙ, আকাশের মতো নীল!", speakEn: "Blue, like the sky!", speakPhonetic: "Neel rong, akasher moto neel!" },
-      { char: "সবুজ", word: "Green (সবুজ)", hex: "#28CD41", speakBn: "সবুজ রঙ, গাছের মতো সবুজ!", speakEn: "Green, like fresh leaves!", speakPhonetic: "Shobuj rong, gacher moto shobuj!" },
-      { char: "হলুদ", word: "Yellow (হলুদ)", hex: "#FFCC00", speakBn: "হলুদ রঙ, মিষ্টি হলুদ!", speakEn: "Yellow, sunny yellow!", speakPhonetic: "Holud rong, mishti holud!" },
-      { char: "কমলা", word: "Orange (কমলা)", hex: "#FF9500", speakBn: "কমলা রঙ, পাকা কমলার মতো!", speakEn: "Orange, sweet orange!", speakPhonetic: "Komla rong, paka komlar moto!" },
-      { char: "বেগুনি", word: "Purple (বেগুনি)", hex: "#AF52DE", speakBn: "বেগুনি রঙ, সুন্দর বেগুনি!", speakEn: "Purple, pretty purple!", speakPhonetic: "Beguni rong, shundor beguni!" },
-      { char: "গোলাপি", word: "Pink (গোলাপি)", hex: "#FF2D55", speakBn: "গোলাপি রঙ, নরম গোলাপি!", speakEn: "Pink, soft pink!", speakPhonetic: "Golapi rong, norom golapi!" },
-      { char: "বাদামি", word: "Brown (বাদামি)", hex: "#A2845E", speakBn: "বাদামি রঙ, চকলেটের মতো বাদামি!", speakEn: "Brown, warm brown!", speakPhonetic: "Badami rong, chocolate-er moto badami!" },
-      { char: "কালো", word: "Black (কালো)", hex: "#23272F", speakBn: "কালো রঙ, গভীর কালো!", speakEn: "Black, deep black!", speakPhonetic: "Kalo rong, gobhir kalo!" },
-      { char: "সাদা", word: "White (সাদা)", hex: "#F8FAFC", speakBn: "সাদা রঙ, মেঘের মতো সাদা!", speakEn: "White, fluffy white!", speakPhonetic: "Shada rong, megh-er moto shada!" },
-      { char: "আকাশী", word: "Sky Blue (আকাশী)", hex: "#38BDF8", speakBn: "আকাশী রঙ, পরিষ্কার আকাশী!", speakEn: "Sky blue, clear sky!", speakPhonetic: "Akashi rong, porishkar akashi!" },
-      { char: "সোনালি", word: "Gold (সোনালি)", hex: "#F59E0B", speakBn: "সোনালি রঙ, ঝকঝকে সোনালি!", speakEn: "Gold, shiny gold!", speakPhonetic: "Shonali rong, jhokjhoke shonali!" },
-      { char: "ধূসর", word: "Gray (ধূসর)", hex: "#8E8E93", speakBn: "ধূসর রঙ, শান্ত ধূসর!", speakEn: "Gray, gentle gray!", speakPhonetic: "Dhushhor rong, shanto dhushhor!" },
-      { char: "টিয়া", word: "Teal (টিয়া)", hex: "#14B8A6", speakBn: "টিয়া রঙ, পাখির মতো টিয়া!", speakEn: "Teal, bright teal!", speakPhonetic: "Tiya rong, pakhi-r moto tiya!" }
-    ];
-
-    const SHAPES_LIST = [
-      { char: "বৃত্ত", word: "Circle (বৃত্ত)", emoji: "🔴", speakBn: "এটি একটি বৃত্ত, গোল গোল বৃত্ত!", speakEn: "Circle, round and smooth!", speakPhonetic: "Eti ekti britto, gol gol britto!" },
-      { char: "ত্রিভুজ", word: "Triangle (ত্রিভুজ)", emoji: "🔺", speakBn: "এটি একটি ত্রিভুজ, তিন কোণা ত্রিভুজ!", speakEn: "Triangle, three corners!", speakPhonetic: "Eti ekti tribhuj, tin kona tribhuj!" },
-      { char: "বর্গ", word: "Square (বর্গ)", emoji: "🟦", speakBn: "এটি একটি বর্গ, চার সমান দিক!", speakEn: "Square, four equal sides!", speakPhonetic: "Eti ekti borgo, char shoman dik!" },
-      { char: "তারা", word: "Star (তারা)", emoji: "⭐", speakBn: "এটি একটি তারা, আকাশের মিষ্টি তারা!", speakEn: "Star, twinkling star!", speakPhonetic: "Eti ekti tara, akasher mishti tara!" },
-      { char: "হৃদয়", word: "Heart (হৃদয়)", emoji: "❤️", speakBn: "এটি একটি হৃদয়, ভালোবাসার হৃদয়!", speakEn: "Heart, full of love!", speakPhonetic: "Eti ekti hridoy, bhalobashar hridoy!" },
-      { char: "হীরা", word: "Diamond (হীরা)", emoji: "💎", speakBn: "এটি একটি হীরা, ঝকঝকে হীরা!", speakEn: "Diamond, sparkling diamond!", speakPhonetic: "Eti ekti hira, jhokjhoke hira!" },
-      { char: "আয়ত", word: "Rectangle (আয়ত)", emoji: "▬", speakBn: "এটি একটি আয়ত, লম্বাটে আয়ত!", speakEn: "Rectangle, long and neat!", speakPhonetic: "Eti ekti ayoto, lombate ayoto!" },
-      { char: "ডিম্বাকার", word: "Oval (ডিম্বাকার)", emoji: "🥚", speakBn: "এটি ডিম্বাকার, ডিমের মতো আকার!", speakEn: "Oval, egg-shaped!", speakPhonetic: "Eti dimbakar, dimer moto akar!" },
-      { char: "চাঁদ", word: "Crescent (অর্ধচন্দ্র)", emoji: "🌙", speakBn: "এটি অর্ধচন্দ্র, বাঁকা চাঁদের মতো!", speakEn: "Crescent, like a curved moon!", speakPhonetic: "Eti ordhochondro, baka chander moto!" },
-      { char: "পঞ্চভুজ", word: "Pentagon (পঞ্চভুজ)", emoji: "⬠", speakBn: "এটি পঞ্চভুজ, পাঁচটি কোণা আছে!", speakEn: "Pentagon, five corners!", speakPhonetic: "Eti ponchobhuj, panchti kona ache!" },
-      { char: "ষড়ভুজ", word: "Hexagon (ষড়ভুজ)", emoji: "⬡", speakBn: "এটি ষড়ভুজ, ছয়টি কোণা আছে!", speakEn: "Hexagon, six corners!", speakPhonetic: "Eti shorobhuj, chhoyti kona ache!" },
-      { char: "তীর", word: "Arrow (তীর)", emoji: "➡️", speakBn: "এটি একটি তীর, সামনের দিকে যাচ্ছে!", speakEn: "Arrow, pointing forward!", speakPhonetic: "Eti ekti tir, shamner dike jacche!" }
-    ];
-
-    const EN_LOWER_TRACE = EN_ALPHA.map(x => ({
-      ...x,
-      char: x.lower,
-      word: `${x.lower} (${x.char}) — ${x.word}`,
-      speakEn: `Small ${x.lower} for ${x.word}`
-    }));
-
-    const TRACE_ITEMS = [
-      ...BN_VOWELS.slice(0, 6),
-      ...BN_CONSONANTS.slice(0, 5),
-      ...EN_ALPHA.slice(0, 8),
-      ...EN_LOWER_TRACE.slice(0, 8),
-      ...BN_NUMS.slice(0, 5),
-      ...EN_NUMS.slice(0, 5)
-    ];
-
-    
 
     // =========================================================================
-    // PERSISTENT APP STATE (MULTI-CHILD, AUTH, SCREEN TIME, PROGRESS)
+    // PERSISTENT APP STATE
     // =========================================================================
     const APP_STATE_KEY = "kids_learn_v2_state";
     const TODAY_STR = new Date().toISOString().slice(0, 10);
@@ -1423,7 +1252,6 @@
     function defaultAppState() {
       return {
         sound: true,
-        offlineMode: false,
         premium: false,
         lastBackup: "এইমাত্র",
         parentAccount: {
@@ -1476,7 +1304,7 @@
     }
 
     let appState = loadAppState();
-    let soundEnabled = appState.sound;
+    let soundEnabled = appState.sound !== false;
     let audioCtx = null;
     let screenHistory = ["screenHome"];
     let currentScreenId = "screenSplash";
@@ -1505,7 +1333,9 @@
       saveAppState();
     }
 
-    // Audio & Speech Engine
+    // =========================================================================
+    // AUDIO & SPEECH ENGINE
+    // =========================================================================
     function getAudioCtx() {
       if (!audioCtx) {
         const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1557,15 +1387,12 @@
     }
 
     let cachedVoices = [];
-    let activeTtsAudio = null;
     let speechSeq = 0;
     let speechWatchdog = null;
 
     function refreshVoices() {
       if ("speechSynthesis" in window) {
-        try {
-          cachedVoices = window.speechSynthesis.getVoices() || [];
-        } catch (e) {}
+        try { cachedVoices = window.speechSynthesis.getVoices() || []; } catch (e) {}
       }
     }
     if ("speechSynthesis" in window) {
@@ -1573,292 +1400,51 @@
       window.speechSynthesis.onvoiceschanged = refreshVoices;
     }
 
-    function clearSpeechWatchdog() {
-      if (speechWatchdog) {
-        clearTimeout(speechWatchdog);
-        speechWatchdog = null;
-      }
-    }
-
-    // Resume paused/stuck speechSynthesis engines on browsers that freeze speech state
-    function pokeSpeechEngine() {
-      if ("speechSynthesis" in window) {
-        try {
-          if (window.speechSynthesis.paused) {
-            window.speechSynthesis.resume();
-          }
-        } catch (e) {}
-      }
-    }
-
     function stopAllSpeech(bumpSeq = true) {
       if (bumpSeq) speechSeq += 1;
-      clearSpeechWatchdog();
-      if (activeTtsAudio) {
-        try {
-          activeTtsAudio.onended = null;
-          activeTtsAudio.onerror = null;
-          activeTtsAudio.pause();
-          activeTtsAudio.removeAttribute("src");
-          activeTtsAudio.load();
-        } catch (e) {}
-        activeTtsAudio = null;
-      }
+      if (speechWatchdog) { clearTimeout(speechWatchdog); speechWatchdog = null; }
       if ("speechSynthesis" in window) {
         try {
-          pokeSpeechEngine();
+          if (window.speechSynthesis.paused) window.speechSynthesis.resume();
           window.speechSynthesis.cancel();
         } catch (e) {}
       }
     }
 
-    // Clean up Bangla phrases so TTS speaks real Bangla words clearly instead of awkward punctuation or letter-name glitches
-    const BN_PRONUNCIATION_FIXES = [
-      [/\bস্বরে অ\b/g, "অ"],
-      [/\bস্বরে আ\b/g, "আ"],
-      [/\bহ্রস্ব ই\b/g, "ই"],
-      [/\bদীর্ঘ ঈ\b/g, "ঈ"],
-      [/\bহ্রস্ব উ\b/g, "উ"],
-      [/\bদীর্ঘ ঊ\b/g, "ঊ"],
-      [/\bবর্গীয় জ\b/g, "জ"],
-      [/\bমূর্ধন্য ণ\b/g, "ণ"],
-      [/\bদন্ত্য ন\b/g, "ন"],
-      [/\bতালব্য শ\b/g, "শ"],
-      [/\bমূর্ধন্য ষ\b/g, "ষ"],
-      [/\bদন্ত্য স\b/g, "স"],
-      [/\bডয় শূন্য ড়\b/g, "ড়"],
-      [/\bঢয় শূন্য ঢ়\b/g, "ঢ়"],
-      [/\bঅন্তস্থ য\b/g, "য"],
-      [/\bঅন্তস্থ য়\b/g, "য়"],
-      [/\bখণ্ড ত\b/g, "ৎ"],
-      [/\bঅনুস্বার\b/g, "অনুস্বার"],
-      [/\bবিসর্গ\b/g, "বিসর্গ"],
-      [/\bচন্দ্রবিন্দু\b/g, "চন্দ্রবিন্দু"],
-      [/!/g, "।"]
-    ];
-
-    function normalizeBanglaSpeech(raw) {
-      let s = String(raw || "").trim();
-      s = s.replace(/\s*\([^)]*\)/g, "");
-      for (const [pat, rep] of BN_PRONUNCIATION_FIXES) {
-        s = s.replace(pat, rep);
-      }
-      s = s.replace(/([\u0980-\u09FF])\s+তে\s+/g, "$1, ");
-      const trickySigns = new Set(["ঙ", "ঞ", "ড়", "ঢ়", "য়", "ৎ", "ং", "ঃ", "ঁ"]);
-      if (trickySigns.has(s)) {
-        const match = [...BN_VOWELS, ...BN_CONSONANTS].find(x => x.char === s);
-        if (match) return match.word;
-      }
-      return s.replace(/\s+/g, " ").trim();
-    }
-
-    // Strictly reject harsh/robotic/alien/metallic engines and pick soft, warm, natural voices
-    const roboticPenalty = (v) =>
-      /espeak|festival|robot|alien|compact|eloquence|mbrola|zarvox|trinoids|whisper|synth|flite|pico|microsoft david|microsoft mark|microsoft zira|microsoft guy|google uk english male|daniel|fred|ralph|albert|bad news|good news|bahh|bells|boing|bubbles|cellos|deranged|hysterical|pipe organ|superstar|wobble/i.test(v.name || "");
-
-    const softKidsVoiceHint = (v) =>
-      /natural|neural|online|siri|aria|jenny|ava|samantha|libby|sonia|nisha|tanishaa|prabhat|bangla|bengali|female|woman|girl|soft/i.test(v.name || "");
-
     function pickSoftVoice(lang) {
       if (!cachedVoices.length) refreshVoices();
       const target = (lang || "en-US").toLowerCase();
       const prefix = target.slice(0, 2);
-
-      if (prefix === "bn") {
-        const bnMatches = cachedVoices.filter(v =>
-          ((v.lang && v.lang.toLowerCase().startsWith("bn")) ||
-          (v.name && /bangla|bengali/i.test(v.name))) && !roboticPenalty(v)
-        );
-        return (
-          bnMatches.find(v => softKidsVoiceHint(v) && v.lang && v.lang.toLowerCase() === "bn-bd") ||
-          bnMatches.find(softKidsVoiceHint) ||
-          bnMatches.find(v => v.lang && v.lang.toLowerCase() === "bn-bd") ||
-          bnMatches[0] ||
-          null
-        );
-      }
-
-      const enMatches = cachedVoices.filter(v =>
-        ((v.lang && v.lang.toLowerCase() === target) ||
-        (v.lang && v.lang.toLowerCase().startsWith(prefix))) && !roboticPenalty(v)
+      const matches = cachedVoices.filter(v =>
+        (v.lang && v.lang.toLowerCase().startsWith(prefix)) ||
+        (prefix === "bn" && /bangla|bengali/i.test(v.name || ""))
       );
-      return (
-        enMatches.find(softKidsVoiceHint) ||
-        enMatches[0] ||
-        null
-      );
+      return matches.find(v => /natural|neural|online|female|samantha|aria|jenny|nisha|tanishaa/i.test(v.name || "")) || matches[0] || null;
     }
 
-    function speakWithSoftNativeTTS(text, lang, rate, seq, onDone) {
-      if (!("speechSynthesis" in window) || !soundEnabled || seq !== speechSeq) {
-        if (onDone && seq === speechSeq) onDone();
-        return false;
-      }
-      const voice = pickSoftVoice(lang);
-      if (!voice) return false;
-
-      try {
-        pokeSpeechEngine();
-        const utter = new SpeechSynthesisUtterance(String(text));
-        utter.voice = voice;
-        utter.lang = voice.lang || lang;
-        utter.rate = Math.max(0.74, Math.min(0.88, rate || 0.78));
-        utter.pitch = 1.06;
-        utter.volume = 0.85;
-
-        let settled = false;
-        const finishOnce = () => {
-          if (settled) return;
-          settled = true;
-          clearSpeechWatchdog();
-          if (seq === speechSeq && onDone) onDone();
-        };
-
-        utter.onend = finishOnce;
-        utter.onerror = finishOnce;
-
-        const estimatedMs = Math.max(2800, Math.min(9000, String(text).length * 180));
-        speechWatchdog = setTimeout(() => {
-          try { window.speechSynthesis.cancel(); } catch (e) {}
-          finishOnce();
-        }, estimatedMs);
-
-        window.speechSynthesis.speak(utter);
-        return true;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    function playSmoothCloudAudio(textToSpeak, tlCode, seq, onDone) {
-      if (!soundEnabled || seq !== speechSeq) return;
-      const encoded = encodeURIComponent(String(textToSpeak).slice(0, 180));
-      const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=${tlCode}&client=tw-ob&q=${encoded}`;
-      const audio = new Audio();
-      audio.preload = "auto";
-      audio.volume = 0.85;
-      audio.defaultPlaybackRate = 0.82;
-      audio.playbackRate = 0.82;
-      audio.src = url;
-      activeTtsAudio = audio;
-
-      let settled = false;
-      const finishOnce = () => {
-        if (settled) return;
-        settled = true;
-        clearSpeechWatchdog();
-        if (activeTtsAudio === audio) activeTtsAudio = null;
-        if (seq === speechSeq && onDone) onDone();
-      };
-
-      audio.onended = finishOnce;
-      audio.onerror = finishOnce;
-
-      speechWatchdog = setTimeout(finishOnce, 6200);
-
-      audio.playbackRate = 0.82;
-      const playPromise = audio.play();
-      if (playPromise && typeof playPromise.catch === "function") {
-        playPromise.catch(finishOnce);
-      }
-    }
-
-    function speakText(text, lang = "en-US", opts = {}) {
-      if (!soundEnabled || !text) return;
-      const cancelPrev = opts.cancelPrev !== false;
-      if (cancelPrev) {
-        stopAllSpeech(true);
-      }
-      const seq = speechSeq;
-      const isBangla = (lang || "").toLowerCase().startsWith("bn") || /[\u0980-\u09FF]/.test(String(text));
-
-      if (isBangla) {
-        const cleanBn = normalizeBanglaSpeech(text);
-        playSmoothCloudAudio(cleanBn, "bn", seq, () => {
-          if (seq !== speechSeq || !soundEnabled) return;
-          const nativeBn = pickSoftVoice("bn-BD");
-          if (nativeBn) {
-            speakWithSoftNativeTTS(cleanBn, "bn-BD", opts.rate || 0.78, seq, opts.onDone);
-          } else if (opts.onDone) {
-            opts.onDone();
-          }
-        });
-        return;
-      }
-
-      const usedNative = speakWithSoftNativeTTS(String(text), lang, opts.rate || 0.80, seq, opts.onDone);
-      if (!usedNative) {
-        playSmoothCloudAudio(String(text), "en", seq, opts.onDone);
-      }
-    }
-
-    function pronounceItem(item) {
-      if (!soundEnabled || !item) return;
+    function speakText(text, lang = "bn-BD") {
+      if (!soundEnabled || !text || !("speechSynthesis" in window)) return;
       stopAllSpeech(true);
       const seq = speechSeq;
-      const hasBn = Boolean(item.speakBn) || /[\u0980-\u09FF]/.test(item.word || "");
-      const hasEn = Boolean(item.speakEn) || /[A-Za-z]/.test(item.word || "");
-
-      if (item.speakBn && item.speakEn) {
-        speakText(item.speakBn, "bn-BD", {
-          cancelPrev: false,
-          rate: 0.78,
-          onDone: () => {
-            if (seq === speechSeq && soundEnabled) {
-              setTimeout(() => {
-                if (seq === speechSeq && soundEnabled) {
-                  speakText(item.speakEn, "en-US", { cancelPrev: false, rate: 0.80 });
-                }
-              }, 340);
-            }
-          }
-        });
-      } else if (item.speakBn) {
-        speakText(item.speakBn, "bn-BD", {
-          cancelPrev: false,
-          rate: 0.78
-        });
-      } else if (item.speakEn) {
-        speakText(item.speakEn, "en-US", { cancelPrev: false, rate: 0.80 });
-      } else if (hasBn) {
-        const cleanWord = normalizeBanglaSpeech(item.word);
-        const trickySigns = new Set(["ঙ", "ঞ", "ড়", "ঢ়", "য়", "ৎ", "ং", "ঃ", "ঁ"]);
-        const phrase = item.char && item.char !== cleanWord && !trickySigns.has(item.char)
-          ? `${item.char}, ${cleanWord}`
-          : cleanWord;
-        speakText(phrase, "bn-BD", { cancelPrev: false, rate: 0.78 });
-      } else if (hasEn) {
-        const phrase = item.char && item.char !== item.word ? `${item.char} for ${item.word}` : item.word;
-        speakText(phrase, "en-US", { cancelPrev: false, rate: 0.80 });
-      }
+      try {
+        const utter = new SpeechSynthesisUtterance(String(text));
+        const voice = pickSoftVoice(lang);
+        if (voice) utter.voice = voice;
+        utter.lang = (voice && voice.lang) || lang;
+        utter.rate = 0.85;
+        utter.pitch = 1.05;
+        utter.volume = 0.9;
+        utter.onend = () => { if (seq === speechSeq && speechWatchdog) clearTimeout(speechWatchdog); };
+        utter.onerror = () => { if (seq === speechSeq && speechWatchdog) clearTimeout(speechWatchdog); };
+        speechWatchdog = setTimeout(() => {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }, Math.max(3000, String(text).length * 180));
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
     }
-
-    // Sound toggle UI sync
-    const soundToggle = document.getElementById("soundToggle");
-    function updateSoundUI() {
-      document.getElementById("soundIcon").textContent = soundEnabled ? "🔊" : "🔇";
-      document.getElementById("soundText").textContent = soundEnabled ? "চালু" : "বন্ধ";
-      soundToggle.classList.toggle("muted", !soundEnabled);
-    }
-    updateSoundUI();
-
-    soundToggle.addEventListener("click", () => {
-      soundEnabled = !soundEnabled;
-      appState.sound = soundEnabled; saveAppState();
-      getAudioCtx();
-      updateSoundUI();
-      if (soundEnabled) {
-        playChime("pop");
-        speakText("Sound on", "en-US");
-      } else {
-        stopAllSpeech();
-      }
-    });
-
-    
 
     // =========================================================================
-    // NAVIGATION ROUTER (28 SCREENS + BOTTOM NAV)
+    // NAVIGATION ROUTER
     // =========================================================================
     const BOTTOM_NAV_SCREENS = new Set(["screenHome", "screenLearn", "screenPlay", "screenProgress", "screenAvatar"]);
     const SCREEN_TITLES = {
@@ -1913,7 +1499,6 @@
       syncGlobalHeader();
       window.scrollTo({ top: 0, behavior: "instant" });
 
-      // Screen-specific render hooks
       if (targetId === "screenAge") renderAgeScreen();
       if (targetId === "screenHome") renderHomeDashboard();
       if (targetId === "screenLearn") renderLearnTopics();
@@ -1970,10 +1555,9 @@
     });
 
     // =========================================================================
-    // SCREEN 01 & 02: SPLASH & WELCOME
+    // SPLASH & WELCOME
     // =========================================================================
     let splashCompleted = false;
-
     function advanceFromSplash() {
       if (splashCompleted) return;
       splashCompleted = true;
@@ -1984,25 +1568,16 @@
     (function bootSplashSafe() {
       const statusEl = document.getElementById("splashStatusText");
       const fillEl = document.getElementById("splashLoaderFill");
-      if (fillEl) fillEl.style.width = "70%";
-      const updateNetLabel = () => {
-        if (fillEl) fillEl.style.width = "100%";
-        if (!statusEl) return;
-        statusEl.textContent = navigator.onLine
-          ? "🟢 Online Ready • স্বাগতম!"
-          : "🔴 ইন্টারনেট সংযোগ প্রয়োজন (Online Only)";
-      };
-      setTimeout(updateNetLabel, 450);
+      if (fillEl) fillEl.style.width = "75%";
       setTimeout(() => {
-        updateNetLabel();
-        if (navigator.onLine) {
-          advanceFromSplash();
-        }
-      }, 1500);
+        if (fillEl) fillEl.style.width = "100%";
+        if (statusEl) statusEl.textContent = "🟢 পাঠশালা প্রস্তুত • স্বাগতম!";
+      }, 450);
+      setTimeout(advanceFromSplash, 1400);
     })();
 
     // =========================================================================
-    // SCREEN 03: AGE SELECTION (5 AGE TIERS)
+    // AGE SELECTION
     // =========================================================================
     const AGE_GROUPS = [
       { id: "2-3", label: "২–৩ বছর", icon: "👶", desc: "বড় রঙিন ছবি, শব্দ ও ছড়া, প্রাণী ও ফলের নাম চেনা (সহজ স্তর)।" },
@@ -2029,7 +1604,7 @@
         grid.appendChild(div);
       });
       const activeAg = AGE_GROUPS.find(a => a.id === child.ageGroup) || AGE_GROUPS[1];
-      document.getElementById("ageNoteBox").textContent = `✅ নির্বাচিত স্তর (${activeAg.label}): ${activeAg.desc} (বয়স পরিবর্তনের অনুমতি অভিভাবকের থাকবে।)`;
+      document.getElementById("ageNoteBox").textContent = `✅ নির্বাচিত স্তর (${activeAg.label}): ${activeAg.desc}`;
     }
 
     function confirmAgeAndGoHome() {
@@ -2038,7 +1613,7 @@
     }
 
     // =========================================================================
-    // SCREEN 04: HOME DASHBOARD
+    // HOME DASHBOARD
     // =========================================================================
     function renderHomeDashboard() {
       const child = getActiveChild();
@@ -2051,16 +1626,16 @@
     }
 
     // =========================================================================
-    // SCREEN 05 & 06: LEARN বিভাগ (13 TOPICS) & LESSON DETAILS
+    // LEARN & LESSON DETAILS
     // =========================================================================
     const LEARN_TOPICS = [
-      { id: "bn_alpha", title: "বাংলা বর্ণমালা", icon: "🔤", bg: "#FFE4E6", type: "lessons" },
-      { id: "en_alpha", title: "ইংরেজি বর্ণমালা", icon: "🅰️", bg: "#DBEAFE", type: "lessons" },
-      { id: "ar_alpha", title: "আরবি হরফ", icon: "🕌", bg: "#D1FAE5", type: "lessons" },
-      { id: "numbers", title: "সংখ্যা", icon: "🔢", bg: "#FEF3C7", type: "lessons" },
-      { id: "math", title: "গণিত", icon: "➕", bg: "#E0E7FF", type: "lessons" },
-      { id: "islamic", title: "ইসলামিক শিক্ষা", icon: "📿", bg: "#CCFBF1", type: "lessons" },
-      { id: "en_vocab", title: "English Vocabulary", icon: "📖", bg: "#FCE7F3", type: "lessons" },
+      { id: "bn_alpha", title: "বাংলা বর্ণমালা", icon: "🔤", bg: "#FFE4E6" },
+      { id: "en_alpha", title: "ইংরেজি বর্ণমালা", icon: "🅰️", bg: "#DBEAFE" },
+      { id: "ar_alpha", title: "আরবি হরফ", icon: "🕌", bg: "#D1FAE5" },
+      { id: "numbers", title: "সংখ্যা", icon: "🔢", bg: "#FEF3C7" },
+      { id: "math", title: "গণিত", icon: "➕", bg: "#E0E7FF" },
+      { id: "islamic", title: "ইসলামিক শিক্ষা", icon: "📿", bg: "#CCFBF1" },
+      { id: "en_vocab", title: "English Vocabulary", icon: "📖", bg: "#FCE7F3" },
       { id: "body", title: "Human Body", icon: "🫀", bg: "#FEE2E2", screen: "screenBody" },
       { id: "food", title: "Food & Nutrition", icon: "🥗", bg: "#DCFCE7", screen: "screenFood" },
       { id: "time", title: "Time Learning", icon: "⏰", bg: "#FEF9C3", screen: "screenTime" },
@@ -2087,7 +1662,7 @@
         { id: "ar_4", cat: "আরবি হরফ", title: "ث — ছা (Tha)", emoji: "📿", bn: "উপরে তিন নুক্তাওয়ালা হরফ ছা।", speakBn: "ছা", speakEn: "Tha", speakAr: "ثَاء" },
         { id: "ar_5", cat: "আরবি হরফ", title: "ج — জীম (Jeem)", emoji: "🐫", bn: "পেটের ভেতর এক নুক্তাওয়ালা হরফ জীম।", speakBn: "জীম", speakEn: "Jeem", speakAr: "جِيم" }
       ],
-      numbers: [...BN_NUMS.slice(0, 10), ...EN_NUMS.slice(0, 10)].map((x, idx) => ({
+      numbers: [...BN_NUMS, ...EN_NUMS].map((x, idx) => ({
         id: "num_" + idx, cat: "সংখ্যা গণনা", title: `${x.char} — ${x.word}`,
         emoji: x.emoji.repeat(Math.min(x.count, 5)), bn: `এখানে ${x.word} রয়েছে। গুনে গুনে পড়ো।`,
         speakBn: x.speakBn || x.word, speakEn: x.speakEn || x.word, speakAr: "وَاحِد إِثْنَان"
@@ -2100,7 +1675,7 @@
       islamic: [
         { id: "is_1", cat: "ইসলামিক শিক্ষা", title: "খাবার শুরুর দোয়া", emoji: "🍽️🤲", bn: "بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ — বিসমিল্লাহি ওয়া আলা বারাকাতিল্লাহ।", speakBn: "বিসমিল্লাহি ওয়া আলা বারাকাতিল্লাহ", speakEn: "In the name of Allah", speakAr: "بِسْمِ اللَّهِ وَعَلَى بَرَكَةِ اللَّهِ" },
         { id: "is_2", cat: "ইসলামিক শিক্ষা", title: "জ্ঞান বৃদ্ধির দোয়া", emoji: "📖🤲", bn: "رَبِّ زِدْنِي عِلْمًا — হে আমার প্রতিপালক, আমার জ্ঞান বাড়িয়ে দিন।", speakBn: "রাব্বি যিদনী ইলমা", speakEn: "My Lord, increase me in knowledge", speakAr: "رَبِّ زِدْنِي عِلْمًا" },
-        { id: "is_3", cat: "ইসলামিক শিক্ষা", title: "নামাজের শিক্ষা (রুকু ও সিজদাহ)", emoji: "🕌🧎", bn: "পবিত্র হয়ে ওযু করে পাঁচ ওয়াক্ত নামাজ আদায় করা উত্তম কাজ।", speakBn: "পাঁচ ওয়াক্ত নামাজ আদায় করা", speakEn: "Praying five times a day", speakAr: "الصَّلَاةُ نُورٌ" }
+        { id: "is_3", cat: "ইসলামিক শিক্ষা", title: "নামাজের শিক্ষা", emoji: "🕌🧎", bn: "পবিত্র হয়ে ওযু করে পাঁচ ওয়াক্ত নামাজ আদায় করা উত্তম কাজ।", speakBn: "পাঁচ ওয়াক্ত নামাজ আদায় করা", speakEn: "Praying five times a day", speakAr: "الصَّلَاةُ نُورٌ" }
       ],
       en_vocab: [
         { id: "ev_1", cat: "English Vocabulary", title: "Family — পরিবার", emoji: "👨‍👩‍👧‍👦", bn: "Father (বাবা), Mother (মা), Brother (ভাই), Sister (বোন)।", speakBn: "ফ্যামিলি অর্থ পরিবার", speakEn: "Family: Father, Mother, Brother, Sister", speakAr: "عَائِلَة" },
@@ -2193,7 +1768,7 @@
     });
 
     // =========================================================================
-    // SCREEN 07: ANIMAL WORLD
+    // EXPLORE SUB-SCREENS (ANIMALS, BODY, WORLD, VEHICLES, FOOD, HABITS, TIME)
     // =========================================================================
     const ANIMAL_DATA = [
       { name: "বাঘ (Tiger)", emoji: "🐯", sound: "হালুম! গর্জন", habitat: "সুন্দরবন ও ঘন জঙ্গল", diet: "মাংসাশী (Carnivore)" },
@@ -2218,7 +1793,7 @@
         })));
         return;
       }
-      host.innerHTML = `<div class="cat-grid">${ANIMAL_DATA.map((a, idx) => `
+      host.innerHTML = `<div class="cat-grid">${ANIMAL_DATA.map(a => `
         <div class="card" style="text-align:center;">
           <div style="font-size:3.2rem;">${a.emoji}</div>
           <div style="font-weight:900; font-size:1.05rem; margin:4px 0;">${a.name}</div>
@@ -2230,9 +1805,6 @@
       `).join("")}</div>`;
     }
 
-    // =========================================================================
-    // SCREEN 08: HUMAN BODY & 5 SENSES MATCHING GAME
-    // =========================================================================
     const BODY_ORGANS = [
       { name: "চোখ (Eyes)", emoji: "👁️", job: "আমরা চোখ দিয়ে সুন্দর পৃথিবী দেখি।" },
       { name: "কান (Ears)", emoji: "👂", job: "কান দিয়ে আমরা কথা, গান ও শব্দ শুনি।" },
@@ -2268,9 +1840,6 @@
       }
     }
 
-    // =========================================================================
-    // SCREEN 09: WORLD KNOWLEDGE
-    // =========================================================================
     const WORLD_DATA = {
       bd: [
         { title: "বাংলাদেশ (Bangladesh)", icon: "🇧🇩", desc: "রাজধানী: ঢাকা • জাতীয় ফুল: শাপলা • জাতীয় পাখি: দোয়েল • জাতীয় ফল: কাঁঠাল।" },
@@ -2308,9 +1877,6 @@
     }
     document.querySelectorAll("#worldTabs .pill-tab").forEach(b => b.onclick = () => renderWorldTab(b.dataset.wcat));
 
-    // =========================================================================
-    // SCREEN 10: VEHICLES WORLD
-    // =========================================================================
     const VEHICLES_DATA = {
       land: [
         { name: "গাড়ি (Car)", emoji: "🚗", sound: "পিপ পিপ! হর্ন বাজে" },
@@ -2351,9 +1917,6 @@
     }
     document.querySelectorAll("#vehicleTabs .pill-tab").forEach(b => b.onclick = () => renderVehicleTab(b.dataset.vcat));
 
-    // =========================================================================
-    // SCREEN 11: FOOD & NUTRITION
-    // =========================================================================
     const FOOD_DATA = {
       fruit: [
         { name: "আম (Mango)", emoji: "🥭", benefit: "ভিটামিন এ ও সি সমৃদ্ধ ফলের রাজা।" },
@@ -2394,9 +1957,6 @@
     }
     document.querySelectorAll("#foodTabs .pill-tab").forEach(b => b.onclick = () => renderFoodTab(b.dataset.fcat));
 
-    // =========================================================================
-    // SCREEN 12: GOOD HABITS & SAFETY LEARNING (2 SEPARATE SUB-SECTIONS)
-    // =========================================================================
     const HABITS_LIST = [
       { title: "দাঁত ব্রাশ করা", icon: "🪥", desc: "প্রতিদিন সকালে ঘুম থেকে উঠে এবং রাতে ঘুমানোর আগে দাঁত ব্রাশ করতে হবে।" },
       { title: "হাত ধোয়া ও পরিষ্কার থাকা", icon: "🧼", desc: "খাবারের আগে ও বাইরে থেকে এসে সাবান দিয়ে ২০ সেকেন্ড হাত ধুতে হবে।" },
@@ -2427,9 +1987,6 @@
       `).join("");
     }
 
-    // =========================================================================
-    // SCREEN 13: TIME LEARNING & TIME MATCHING GAME
-    // =========================================================================
     function renderTimeTab(cat) {
       document.querySelectorAll("#timeTabs .pill-tab").forEach(b => b.classList.toggle("active", b.dataset.tcat === cat));
       const host = document.getElementById("timeHost");
@@ -2467,7 +2024,7 @@
     document.querySelectorAll("#timeTabs .pill-tab").forEach(b => b.onclick = () => renderTimeTab(b.dataset.tcat));
 
     // =========================================================================
-    // SCREEN 14: SPEAKING PRACTICE (LISTEN, RECORD, PLAYBACK, SAFE STT)
+    // SPEAKING PRACTICE, MUSIC & RHYMES, MINI SCIENCE LAB
     // =========================================================================
     const SPEAK_WORDS = [
       { word: "আম", en: "Mango", emoji: "🥭" },
@@ -2498,11 +2055,9 @@
     };
 
     document.getElementById("spRecordBtn").onclick = async () => {
-      const item = SPEAK_WORDS[spIdx % SPEAK_WORDS.length];
       const resBox = document.getElementById("spResultBox");
       resBox.textContent = "🎙️ শুনছি... এখন শব্দটি বলুন!";
 
-      // 1. Real Microphone Audio Capture for Self-Playback
       try {
         if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
           const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -2520,7 +2075,6 @@
         }
       } catch (e) {}
 
-      // 2. Supported Browser Speech Recognition (Practice Helper)
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (SR) {
         const rec = new SR();
@@ -2544,21 +2098,15 @@
     };
 
     document.getElementById("spPlaybackBtn").onclick = () => {
-      if (recordedAudioUrl) {
-        new Audio(recordedAudioUrl).play().catch(() => {});
-      }
+      if (recordedAudioUrl) new Audio(recordedAudioUrl).play().catch(() => {});
     };
 
-    // =========================================================================
-    // SCREEN 15: MUSIC & RHYMES (BN, EN, ARABIC, PLAY/PAUSE, REPEAT, FAVOURITE)
-    // =========================================================================
     const MUSIC_ITEMS = [
       { id: "m1", cat: "bn", title: "🌙 আয় আয় চাঁদ মামা", lang: "bn-BD", text: "আয় আয় চাঁদ মামা টিপ দিয়ে যা, চাঁদের কপালে চাঁদ টিপ দিয়ে যা।" },
       { id: "m2", cat: "bn", title: "🐦 আতা গাছে তোতা পাখি", lang: "bn-BD", text: "আতা গাছে তোতা পাখি, ডালিম গাছে মৌ। এত ডাকি তবু কথা, কও না কেন বউ!" },
       { id: "m3", cat: "en", title: "⭐ Twinkle Twinkle Little Star", lang: "en-US", text: "Twinkle, twinkle, little star, how I wonder what you are!" },
       { id: "m4", cat: "ar", title: "🕌 আরবি হরফ গান (Alif Ba Ta)", lang: "ar-SA", text: "أَلِف بَاء تَاء ثَاء جِيم حَاء خَاء" }
     ];
-    let repeatAudioMode = false;
 
     function renderMusicTab(cat) {
       document.querySelectorAll("#musicTabs .pill-tab").forEach(b => b.classList.toggle("active", b.dataset.mcat === cat));
@@ -2579,7 +2127,7 @@
           <p style="font-weight:700; color:var(--muted); margin:8px 0;">${m.text}</p>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <button class="btn btn-teal" style="padding:7px 14px; font-size:0.85rem;" type="button" onclick="playRhymeAudio('${m.id}')">▶️ Play</button>
-            <button class="btn btn-soft" style="padding:7px 14px; font-size:0.85rem;" type="button" onclick="stopAllSpeech()">⏸️ Pause / Stop</button>
+            <button class="btn btn-soft" style="padding:7px 14px; font-size:0.85rem;" type="button" onclick="stopAllSpeech()">⏸️ Stop</button>
             <button class="btn btn-outline" style="padding:7px 14px; font-size:0.85rem;" type="button" onclick="repeatRhymeAudio('${m.id}')">🔁 Repeat</button>
           </div>
         </div>`;
@@ -2604,9 +2152,6 @@
       renderMusicTab(cat);
     }
 
-    // =========================================================================
-    // SCREEN 16: MINI SCIENCE LAB (SAFE VIRTUAL EXPERIMENTS)
-    // =========================================================================
     const SCIENCE_LABS = {
       light: { title: "🔦 আলো ও ছায়া পরীক্ষা", exp: "টর্চের আলো কোনো বস্তুর ওপর পড়লে পেছনে ছায়া তৈরি হয়। আলো সোজা পথে চলে!", actionLabel: "🔦 টর্চ জ্বালিয়ে ছায়া দেখুন", result: "✨ বস্তু আলোর পথ আটকে দেওয়ায় পেছনে কালো ছায়া তৈরি হয়েছে!" },
       water: { title: "💧 পানি ও ভাসমান পরীক্ষা", exp: "কাঠ বা পাতা হালকা হওয়ায় পানিতে ভাসে, কিন্তু পাথর ভারী হওয়ায় ডুবে যায়।", actionLabel: "💧 পানিতে পাতা ও পাথর ছাড়ুন", result: "🍃 পাতা পানিতে ভাসছে, আর 🪨 পাথর নিচে ডুবে গেছে!" },
@@ -2638,7 +2183,7 @@
     document.querySelectorAll("#scienceTabs .pill-tab").forEach(b => b.onclick = () => renderScienceTab(b.dataset.scat));
 
     // =========================================================================
-    // SCREEN 17 & 18: PLAY বিভাগ & DEDICATED QUIZ SCREEN
+    // PLAY, QUIZ, AI QUIZ & EDUCATIONAL ASSISTANT
     // =========================================================================
     function renderSimpleMatching(host, title, pairs) {
       const rightShuffled = [...pairs].sort(() => Math.random() - 0.5);
@@ -2746,7 +2291,6 @@
       }
     }
 
-    // Screen 18: Dedicated Quiz Engine
     let activeQuizList = [];
     let activeQIndex = 0;
     let activeQScore = 0;
@@ -2821,9 +2365,6 @@
       renderQuizStep(title);
     }
 
-    // =========================================================================
-    // SCREEN 19: AI QUIZ GENERATOR (WITH CONTENT SAFETY FILTER & PREMIUM TIER)
-    // =========================================================================
     const SAFE_AI_BANK = {
       math: [
         { q: "৪ + ৫ সমান কত?", ans: "৯", opts: ["৮", "৯", "১০", "৭"], exp: "৪ ও ৫ যোগ করলে ৯ হয়।" },
@@ -2864,17 +2405,13 @@
 
       const pool = SAFE_AI_BANK[topic] || SAFE_AI_BANK.math;
       const generated = [];
-      for (let i = 0; i < count; i++) {
-        generated.push(pool[i % pool.length]);
-      }
+      for (let i = 0; i < count; i++) generated.push(pool[i % pool.length]);
 
-      // Content Safety Filter verification
-      const safeVerified = generated.filter(item => !/হিংসা|অস্ত্র|বিপদ/i.test(item.q));
-      appState.aiQuizHistory.unshift(`${new Date().toLocaleTimeString("bn-BD")} — বিষয়: ${topic.toUpperCase()} (${toBn(safeVerified.length)}টি প্রশ্ন, ${diff})`);
+      appState.aiQuizHistory.unshift(`${new Date().toLocaleTimeString("bn-BD")} — বিষয়: ${topic.toUpperCase()} (${toBn(generated.length)}টি প্রশ্ন, ${diff})`);
       saveAppState();
 
       document.getElementById("aiqHistoryList").innerHTML = appState.aiQuizHistory.slice(0, 5).map(h => `<div>• ${h}</div>`).join("");
-      host.innerHTML = safeVerified.map((item, idx) => `
+      host.innerHTML = generated.map((item, idx) => `
         <div class="card" style="margin-bottom:10px;">
           <div style="font-weight:900;">প্রশ্ন ${toBn(idx + 1)}: ${item.q}</div>
           <div style="margin:6px 0; color:#15803D; font-weight:800;">✅ উত্তর: ${item.ans}</div>
@@ -2884,9 +2421,6 @@
       playChime("success");
     }
 
-    // =========================================================================
-    // SCREEN 20: SAFE EDUCATIONAL ASSISTANT (STRICT CHILD GUARDRAILS)
-    // =========================================================================
     function askPresetAssistant(q) {
       document.getElementById("asstInput").value = q;
       sendAssistantQuestion();
@@ -2901,7 +2435,6 @@
       const box = document.getElementById("asstChatBox");
       box.innerHTML += `<div style="align-self:flex-end; background:#DBEAFE; padding:10px 14px; border-radius:16px; font-weight:800; max-width:85%;">${raw}</div>`;
 
-      // Strict Child Safety Guardrail: Block PII, dangerous instructions, inappropriate topics
       const blockedPattern = /ফোন নম্বর|ঠিকানা|পাসওয়ার্ড|password|phone|address|আগুন জ্বালানো|ছুরি|অস্ত্র|মারামারি|bomb|weapon|hack/i;
       let reply = "";
 
@@ -2910,14 +2443,14 @@
       } else if (/(\d+)\s*\+\s*(\d+)/.test(raw)) {
         const m = raw.match(/(\d+)\s*\+\s*(\d+)/);
         const a = Number(m[1]), b = Number(m[2]);
-        reply = `➕ সহজ গণিত সমাধান: ${toBn(a)} এবং ${toBn(b)} একসাথে যোগ করলে মোট ${toBn(a + b)} হয়। যেমন: ${toBn(a)}টি চকলেটের সাথে আরও ${toBn(b)}টি চকলেট নিলে মোট ${toBn(a + b)}টি চকলেট হবে!`;
+        reply = `➕ সহজ গণিত সমাধান: ${toBn(a)} এবং ${toBn(b)} একসাথে যোগ করলে মোট ${toBn(a + b)} হয়।`;
       } else if (/গাছ|উদ্ভিদ/.test(raw)) {
         reply = "🌱 গাছ সূর্যের আলো, পানি এবং বাতাসের কার্বন ডাই-অক্সাইড ব্যবহার করে নিজের পাতায় খাবার তৈরি করে। একে সালোকসংশ্লেষণ বলে!";
       } else if (/বাংলাদেশ|পাখি|ফুল/.test(raw)) {
         reply = "🇧🇩 বাংলাদেশের জাতীয় ফুল সাদা শাপলা, জাতীয় পাখি দোয়েল, জাতীয় ফল কাঁঠাল এবং জাতীয় পশু রয়েল বেঙ্গল টাইগার।";
       } else {
         const age = getActiveChild().ageGroup;
-        reply = `🦉 (${age} বছর উপযোগী ব্যাখ্যা): চমৎকার প্রশ্ন! "${raw}" বিষয়টি আমরা প্রতিদিন চারপাশের প্রকৃতি, বই ও অনুশীলনের মাধ্যমে সহজে শিখতে পারি। আরও নির্দিষ্ট গণিত বা বিজ্ঞান প্রশ্ন করে দেখো!`;
+        reply = `🦉 (${age} বছর উপযোগী ব্যাখ্যা): চমৎকার প্রশ্ন! "${raw}" বিষয়টি আমরা প্রতিদিন চারপাশের প্রকৃতি, বই ও অনুশীলনের মাধ্যমে সহজে শিখতে পারি।`;
       }
 
       box.innerHTML += `<div style="align-self:flex-start; background:#F1F5F9; padding:10px 14px; border-radius:16px; font-weight:700; max-width:90%;">${reply}</div>`;
@@ -2926,14 +2459,14 @@
     }
 
     // =========================================================================
-    // SCREEN 21: CREATE বিভাগ (DRAWING, COLOURING, HANDWRITING, TRACING, WORKSHEET)
+    // CREATE, AVATAR, PROGRESS, REWARDS & PARENT CONTROLS
     // =========================================================================
     function renderCreateTab(mode) {
       document.querySelectorAll("#createTabs .pill-tab").forEach(b => b.classList.toggle("active", b.dataset.cmode === mode));
       const host = document.getElementById("createHost");
 
       if (mode === "colour") {
-        let col = "#FF6B6B";
+        window._cCol = "#FF6B6B";
         host.innerHTML = `<div class="card" style="text-align:center;">
           <h3>🎨 Colouring Book (ট্যাপ করে রং করো)</h3>
           <div class="canvas-box">
@@ -2949,7 +2482,6 @@
             ${["#FF6B6B","#FF9F1C","#FFD166","#22C55E","#3A86FF","#8338EC"].map(c => `<button type="button" style="width:34px;height:34px;border-radius:50%;border:2px solid #222;background:${c};cursor:pointer;" onclick="window._cCol='${c}'"></button>`).join("")}
           </div>
         </div>`;
-        window._cCol = col;
       } else if (mode === "worksheet") {
         host.innerHTML = `<div class="card" style="text-align:center;">
           <h3>🖨️ Printable Worksheet</h3>
@@ -2980,9 +2512,7 @@
         let down = false, lp = null;
         const pt = e => {
           const r = c.getBoundingClientRect();
-          const x = ((e.clientX - r.left) / r.width) * 400;
-          const y = ((e.clientY - r.top) / r.height) * 400;
-          return { x, y };
+          return { x: ((e.clientX - r.left) / r.width) * 400, y: ((e.clientY - r.top) / r.height) * 400 };
         };
         c.onpointerdown = e => { down = true; lp = pt(e); };
         c.onpointermove = e => {
@@ -3009,11 +2539,8 @@
       const a = document.createElement("a"); a.download = "kids-worksheet.png"; a.href = c.toDataURL(); a.click();
     }
 
-    // =========================================================================
-    // SCREEN 22: AVATAR CREATOR
-    // =========================================================================
     const AV_FACES = ["😊","🦁","🐰","🐼","🦊","🐸"];
-    const AV_HAIRS = ["👦","👧"," Curly","🎩","🧢"];
+    const AV_HAIRS = ["👦","👧","কোঁকড়া","🎩","🧢"];
     const AV_OUTFITS = ["👕","👗","🦺","🥋","🧥"];
     const AV_COLORS = ["#FFE4E6","#DBEAFE","#DCFCE7","#FEF3C7","#F3E8FF"];
     const AV_ACCS = ["👑","👓","🎀","⭐","🎧"];
@@ -3035,20 +2562,9 @@
       fillBtns("avColorOpts", AV_COLORS, "color", true);
       fillBtns("avAccOpts", AV_ACCS, "acc");
     }
-    function setAvPart(k, v) {
-      getActiveChild().avatar[k] = v;
-      saveAppState();
-      renderAvatarCreator();
-    }
-    function saveChildAvatar() {
-      awardStars(1);
-      playChime("success");
-      goScreen("screenHome");
-    }
+    function setAvPart(k, v) { getActiveChild().avatar[k] = v; saveAppState(); renderAvatarCreator(); }
+    function saveChildAvatar() { awardStars(1); playChime("success"); goScreen("screenHome"); }
 
-    // =========================================================================
-    // SCREEN 23 & 24: MY PROGRESS & REWARDS / CERTIFICATES
-    // =========================================================================
     function renderProgressScreen() {
       const c = getActiveChild();
       const mins = Math.max(1, Math.round(c.learningSeconds / 60));
@@ -3127,9 +2643,6 @@
       const a = document.createElement("a"); a.download = `${c.name}-certificate.png`; a.href = cv.toDataURL(); a.click();
     }
 
-    // =========================================================================
-    // SCREEN 25, 26, 27, 28: PARENT AUTH, PIN GATE, DASHBOARD, PROFILES, SCREEN TIME
-    // =========================================================================
     function openParentGate() {
       if (appState.parentAccount.authenticated) {
         document.getElementById("pinGateInput").value = "";
@@ -3151,11 +2664,7 @@
       }
     }
 
-    function openParentAuth(tab = "login") {
-      goScreen("screenParentAuth");
-      switchAuthTab(tab);
-    }
-
+    function openParentAuth(tab = "login") { goScreen("screenParentAuth"); switchAuthTab(tab); }
     function switchAuthTab(tab) {
       document.getElementById("tabParentLogin").classList.toggle("active", tab === "login");
       document.getElementById("tabParentSignup").classList.toggle("active", tab === "signup");
@@ -3245,31 +2754,14 @@
       `).join("");
     }
 
-    function selectActiveChild(id) {
-      appState.activeChildId = id;
-      saveAppState();
-      renderParentDashboard();
-    }
-    function triggerCloudBackup() {
-      appState.lastBackup = new Date().toLocaleTimeString("bn-BD");
-      saveAppState();
-      playChime("success");
-      renderParentDashboard();
-    }
-    function togglePremiumPlan() {
-      appState.premium = !appState.premium;
-      saveAppState();
-      playChime("success");
-      renderParentDashboard();
-    }
+    function selectActiveChild(id) { appState.activeChildId = id; saveAppState(); renderParentDashboard(); }
+    function triggerCloudBackup() { appState.lastBackup = new Date().toLocaleTimeString("bn-BD"); saveAppState(); playChime("success"); renderParentDashboard(); }
+    function togglePremiumPlan() { appState.premium = !appState.premium; saveAppState(); playChime("success"); renderParentDashboard(); }
 
-    // Screen 27: Child Profile Management
     function renderChildProfilesScreen() {
       document.getElementById("cpListHost").innerHTML = appState.children.map(ch => `
         <div class="card" style="margin-bottom:10px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
-          <div>
-            <strong>${ch.avatar.face} ${ch.name}</strong> (বয়স: ${ch.ageGroup} বছর • লেভেল ${toBn(ch.level)})
-          </div>
+          <div><strong>${ch.avatar.face} ${ch.name}</strong> (বয়স: ${ch.ageGroup} বছর • লেভেল ${toBn(ch.level)})</div>
           <div style="display:flex; gap:6px;">
             <button class="btn btn-teal" style="padding:6px 10px; font-size:0.82rem;" type="button" onclick="selectActiveChild('${ch.id}'); goScreen('screenHome');">নির্বাচন</button>
             ${appState.children.length > 1 ? `<button class="btn btn-soft" style="padding:6px 10px; font-size:0.82rem;" type="button" onclick="deleteChildProfile('${ch.id}')">🗑️ Delete</button>` : ''}
@@ -3301,7 +2793,6 @@
       renderChildProfilesScreen();
     }
 
-    // Screen 28: Screen Time Control & Timer Monitor
     function renderScreenTimeScreen() {
       const c = getActiveChild();
       const usedMin = Math.max(1, Math.round(c.todaySeconds / 60));
@@ -3337,7 +2828,6 @@
       }
     }
 
-    // Active Timer Tick (every 30s)
     setInterval(() => {
       if (document.visibilityState === "visible" && currentScreenId !== "screenSplash" && currentScreenId !== "screenWelcome") {
         const c = getActiveChild();
@@ -3350,17 +2840,10 @@
       }
     }, 30000);
 
-    // Online-only mode: unregister any existing Service Worker and clear old caches
+    // Unregister legacy service workers cleanly without reload loops
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.getRegistrations().then((registrations) => {
-        for (const reg of registrations) {
-          reg.unregister();
-        }
-      }).catch(() => {});
-    }
-    if ("caches" in window) {
-      caches.keys().then((keys) => {
-        keys.forEach((key) => caches.delete(key));
+      navigator.serviceWorker.getRegistrations().then(regs => {
+        regs.forEach(r => r.unregister());
       }).catch(() => {});
     }
   </script>
