@@ -438,7 +438,7 @@
     </button>
   </section>
 
-  <!-- SCREEN 02: WELCOME SCREEN -->
+  <!-- SCREEN 02: WELCOME SCREEN (Clean opening page — no parent login/registration) -->
   <section id="screenWelcome" class="screen">
     <div class="container" style="justify-content:center; min-height:100dvh; padding-bottom:24px;">
       <div class="welcome-hero">
@@ -449,8 +449,6 @@
         </p>
         <div style="display:flex; flex-direction:column; gap:11px;">
           <button class="btn btn-primary btn-block" type="button" onclick="goScreen('screenAge')">🚀 শেখা শুরু করো</button>
-          <button class="btn btn-teal btn-block" type="button" onclick="openParentAuth('login')">🔐 অভিভাবক লগইন</button>
-          <button class="btn btn-purple btn-block" type="button" onclick="openParentAuth('signup')">👨‍👩‍👧 নতুন অভিভাবক অ্যাকাউন্ট</button>
         </div>
       </div>
     </div>
@@ -530,7 +528,7 @@
         <div class="dash-tile" onclick="goScreen('screenAvatar')">
           <div class="dash-icon" style="background:#F3E8FF;">🧒</div>
           <div style="font-weight:900;">My Profile</div>
-          <small style="color:var(--muted); font-weight:700;">Avatar ও তথ্য</small>
+          <small style="color:var(--muted); font-weight:700;">নাম, Avatar ও তথ্য</small>
         </div>
         <div class="dash-tile" onclick="openParentGate()">
           <div class="dash-icon" style="background:#FFE4E6;">👨‍👩‍👧</div>
@@ -881,9 +879,18 @@
     </div>
   </section>
 
-  <!-- SCREEN 22: AVATAR CREATOR -->
+  <!-- SCREEN 22: AVATAR CREATOR & PROFILE (with Name Change) -->
   <section id="screenAvatar" class="screen">
     <div class="container">
+      <div class="card">
+        <h3 style="margin:0 0 8px; font-weight:900;">✏️ নাম পরিবর্তন করুন (Change Name)</h3>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <input id="profileNameInput" class="input-field" type="text" maxlength="40" placeholder="শিশুর নতুন নাম লিখুন..." style="flex:1; min-width:190px;" />
+          <button class="btn btn-teal" type="button" onclick="saveProfileName()">💾 নাম সেভ করুন</button>
+        </div>
+        <div id="profileNameStatus" style="margin-top:6px; font-size:0.86rem; font-weight:800; color:#15803D;"></div>
+      </div>
+
       <div class="card" style="text-align:center;">
         <h2 style="margin:0 0 10px; font-weight:900;">🎭 Avatar Creator</h2>
         <div id="avatarPreviewCard" style="width:130px; height:130px; margin:0 auto 12px; border-radius:50%; background:#FFE4E6; display:flex; flex-direction:column; align-items:center; justify-content:center; border:4px solid #FF6B6B; box-shadow:var(--shadow);">
@@ -1243,9 +1250,6 @@
       { char: "10", word: "10 Balloons", emoji: "🎈", count: 10, speakEn: "Ten! 10 Balloons" }
     ];
 
-    // =========================================================================
-    // PERSISTENT APP STATE
-    // =========================================================================
     const APP_STATE_KEY = "kids_learn_v2_state";
     const TODAY_STR = new Date().toISOString().slice(0, 10);
 
@@ -1333,9 +1337,6 @@
       saveAppState();
     }
 
-    // =========================================================================
-    // AUDIO & SPEECH ENGINE
-    // =========================================================================
     function getAudioCtx() {
       if (!audioCtx) {
         const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -1443,9 +1444,6 @@
       } catch (e) {}
     }
 
-    // =========================================================================
-    // NAVIGATION ROUTER
-    // =========================================================================
     const BOTTOM_NAV_SCREENS = new Set(["screenHome", "screenLearn", "screenPlay", "screenProgress", "screenAvatar"]);
     const SCREEN_TITLES = {
       screenAge: "বয়স নির্বাচন",
@@ -1554,9 +1552,6 @@
       btn.addEventListener("click", () => goScreen(btn.dataset.target));
     });
 
-    // =========================================================================
-    // SPLASH & WELCOME
-    // =========================================================================
     let splashCompleted = false;
     function advanceFromSplash() {
       if (splashCompleted) return;
@@ -1576,9 +1571,6 @@
       setTimeout(advanceFromSplash, 1400);
     })();
 
-    // =========================================================================
-    // AGE SELECTION
-    // =========================================================================
     const AGE_GROUPS = [
       { id: "2-3", label: "২–৩ বছর", icon: "👶", desc: "বড় রঙিন ছবি, শব্দ ও ছড়া, প্রাণী ও ফলের নাম চেনা (সহজ স্তর)।" },
       { id: "4-5", label: "৪–৫ বছর", icon: "🧒", desc: "বাংলা ও ইংরেজি বর্ণমালা, আরবি হরফ, সংখ্যা গণনা ও হাত ঘুরিয়ে লেখা।" },
@@ -1612,9 +1604,6 @@
       goScreen("screenHome");
     }
 
-    // =========================================================================
-    // HOME DASHBOARD
-    // =========================================================================
     function renderHomeDashboard() {
       const child = getActiveChild();
       document.getElementById("homeAvatarIcon").textContent = child.avatar.face || "🦁";
@@ -1625,9 +1614,6 @@
       document.getElementById("dailyGoalFill").style.width = `${(done / 5) * 100}%`;
     }
 
-    // =========================================================================
-    // LEARN & LESSON DETAILS
-    // =========================================================================
     const LEARN_TOPICS = [
       { id: "bn_alpha", title: "বাংলা বর্ণমালা", icon: "🔤", bg: "#FFE4E6" },
       { id: "en_alpha", title: "ইংরেজি বর্ণমালা", icon: "🅰️", bg: "#DBEAFE" },
@@ -1767,9 +1753,6 @@
       });
     });
 
-    // =========================================================================
-    // EXPLORE SUB-SCREENS (ANIMALS, BODY, WORLD, VEHICLES, FOOD, HABITS, TIME)
-    // =========================================================================
     const ANIMAL_DATA = [
       { name: "বাঘ (Tiger)", emoji: "🐯", sound: "হালুম! গর্জন", habitat: "সুন্দরবন ও ঘন জঙ্গল", diet: "মাংসাশী (Carnivore)" },
       { name: "হাতি (Elephant)", emoji: "🐘", sound: "বৃংহতি (Trumpet)", habitat: "বন ও তৃণভূমি", diet: "তৃণভোজী — গাছের পাতা ও ফল" },
@@ -2023,9 +2006,6 @@
     }
     document.querySelectorAll("#timeTabs .pill-tab").forEach(b => b.onclick = () => renderTimeTab(b.dataset.tcat));
 
-    // =========================================================================
-    // SPEAKING PRACTICE, MUSIC & RHYMES, MINI SCIENCE LAB
-    // =========================================================================
     const SPEAK_WORDS = [
       { word: "আম", en: "Mango", emoji: "🥭" },
       { word: "আপেল", en: "Apple", emoji: "🍎" },
@@ -2182,9 +2162,6 @@
     }
     document.querySelectorAll("#scienceTabs .pill-tab").forEach(b => b.onclick = () => renderScienceTab(b.dataset.scat));
 
-    // =========================================================================
-    // PLAY, QUIZ, AI QUIZ & EDUCATIONAL ASSISTANT
-    // =========================================================================
     function renderSimpleMatching(host, title, pairs) {
       const rightShuffled = [...pairs].sort(() => Math.random() - 0.5);
       let sel = null;
@@ -2458,9 +2435,6 @@
       speakText(reply, "bn-BD");
     }
 
-    // =========================================================================
-    // CREATE, AVATAR, PROGRESS, REWARDS & PARENT CONTROLS
-    // =========================================================================
     function renderCreateTab(mode) {
       document.querySelectorAll("#createTabs .pill-tab").forEach(b => b.classList.toggle("active", b.dataset.cmode === mode));
       const host = document.getElementById("createHost");
@@ -2546,7 +2520,12 @@
     const AV_ACCS = ["👑","👓","🎀","⭐","🎧"];
 
     function renderAvatarCreator() {
-      const av = getActiveChild().avatar;
+      const child = getActiveChild();
+      const nameInput = document.getElementById("profileNameInput");
+      if (nameInput) nameInput.value = child.name || "";
+      document.getElementById("profileNameStatus").textContent = "";
+
+      const av = child.avatar;
       document.getElementById("avFaceView").textContent = av.face;
       document.getElementById("avOutfitView").textContent = av.outfit;
       document.getElementById("avAccView").textContent = av.acc;
@@ -2562,8 +2541,34 @@
       fillBtns("avColorOpts", AV_COLORS, "color", true);
       fillBtns("avAccOpts", AV_ACCS, "acc");
     }
+
+    function saveProfileName() {
+      const inp = document.getElementById("profileNameInput");
+      const nextName = (inp ? inp.value : "").trim();
+      const statusEl = document.getElementById("profileNameStatus");
+      if (!nextName) {
+        statusEl.style.color = "#DC2626";
+        statusEl.textContent = "⚠️ অনুগ্রহ করে একটি নাম লিখুন।";
+        return;
+      }
+      const child = getActiveChild();
+      child.name = nextName;
+      saveAppState();
+      playChime("success");
+      statusEl.style.color = "#15803D";
+      statusEl.textContent = `✅ নাম আপডেট হয়েছে: ${nextName}`;
+    }
+
     function setAvPart(k, v) { getActiveChild().avatar[k] = v; saveAppState(); renderAvatarCreator(); }
-    function saveChildAvatar() { awardStars(1); playChime("success"); goScreen("screenHome"); }
+    function saveChildAvatar() {
+      const inp = document.getElementById("profileNameInput");
+      if (inp && inp.value.trim()) {
+        getActiveChild().name = inp.value.trim();
+      }
+      awardStars(1);
+      playChime("success");
+      goScreen("screenHome");
+    }
 
     function renderProgressScreen() {
       const c = getActiveChild();
@@ -2840,7 +2845,6 @@
       }
     }, 30000);
 
-    // Unregister legacy service workers cleanly without reload loops
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.getRegistrations().then(regs => {
         regs.forEach(r => r.unregister());
